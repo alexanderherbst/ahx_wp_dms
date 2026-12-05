@@ -1,0 +1,684 @@
+# German translation for AHX DMS.
+# Copyright (C) 2025 Alexander Herbst
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AHX DMS 0.1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: ahx-wp-dms\n"
+
+msgid "%1$d document(s) captured, %2$d failed."
+msgstr "%1$d Dokument(e) erfasst, %2$d fehlgeschlagen."
+
+msgid "%1$d file(s) imported, %2$d failed."
+msgstr "%1$d Datei(en) importiert, %2$d fehlgeschlagen."
+
+msgid "%d document(s) captured successfully."
+msgstr "%d Dokument(e) erfolgreich erfasst."
+
+msgid "%d document(s) have passed their retention date and can be reviewed for deletion."
+msgstr "%d Dokument(e) haben ihre Aufbewahrungsfrist überschritten und können zur Löschung geprüft werden."
+
+msgid "%d file(s) imported."
+msgstr "%d Datei(en) importiert."
+
+msgid "(no title)"
+msgstr "(ohne Titel)"
+
+msgid "0 disables the automatic retention period for new documents."
+msgstr "0 deaktiviert die automatische Aufbewahrungsfrist für neue Dokumente."
+
+msgid "A field with this key already exists."
+msgstr "Ein Feld mit diesem Schlüssel existiert bereits."
+
+msgid "AHX DMS"
+msgstr "AHX DMS"
+
+msgid "AHX DMS Settings"
+msgstr "AHX-DMS-Einstellungen"
+
+msgid "AHX DMS audit log"
+msgstr "AHX-DMS-Audit-Protokoll"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add field"
+msgstr "Feld hinzufügen"
+
+msgid "After fetching"
+msgstr "Nach dem Abruf"
+
+msgid "All actions"
+msgstr "Alle Aktionen"
+
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+msgid "All correspondents"
+msgstr "Alle Korrespondenten"
+
+msgid "Allowed file types"
+msgstr "Erlaubte Dateitypen"
+
+msgid "Also store the IP address in audit entries (privacy-relevant)"
+msgstr "IP-Adresse zusätzlich in Audit-Einträgen speichern (datenschutzrelevant)"
+
+msgid "Amount"
+msgstr "Betrag"
+
+msgid "Archiving & privacy"
+msgstr "Archivierung & Datenschutz"
+
+msgid "Assign category to new uploads:"
+msgstr "Kategorie für neue Uploads zuweisen:"
+
+msgid "Attachments only (whole e-mail when none)"
+msgstr "Nur Anhänge (gesamte E-Mail, wenn keine vorhanden)"
+
+msgid "Audit Log"
+msgstr "Audit-Protokoll"
+
+msgid "Audit log"
+msgstr "Audit-Protokoll"
+
+msgid "Audit log entries were anonymized (actions are kept for traceability without the user reference)."
+msgstr "Audit-Einträge wurden anonymisiert (Aktionen bleiben ohne Benutzerbezug zur Nachvollziehbarkeit erhalten)."
+
+msgid "Authentication required."
+msgstr "Anmeldung erforderlich."
+
+msgid "Back to documents"
+msgstr "Zurück zu den Dokumenten"
+
+msgid "Capture"
+msgstr "Erfassen"
+
+msgid "Capture Documents"
+msgstr "Dokumente erfassen"
+
+msgid "Capture new"
+msgstr "Neu erfassen"
+
+msgid "Captured"
+msgstr "Erfasst"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Classic upload form (no JavaScript required)"
+msgstr "Klassisches Upload-Formular (kein JavaScript erforderlich)"
+
+msgid "Comma separated. New names are created automatically."
+msgstr "Kommagetrennt. Neue Namen werden automatisch angelegt."
+
+msgid "Complete e-mail and attachments separately"
+msgstr "Gesamte E-Mail und Anhänge separat"
+
+msgid "Complete e-mail only (.eml)"
+msgstr "Nur gesamte E-Mail (.eml)"
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Correspondent"
+msgstr "Korrespondent"
+
+msgid "Correspondents"
+msgstr "Korrespondenten"
+
+msgid "Currency"
+msgstr "Währung"
+
+msgid "Custom Fields"
+msgstr "Zusatzfelder"
+
+msgid "DMS Manager"
+msgstr "DMS-Manager"
+
+msgid "DMS User"
+msgstr "DMS-Benutzer"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Default category for imported files:"
+msgstr "Standardkategorie für importierte Dateien:"
+
+msgid "Default retention period (years)"
+msgstr "Standard-Aufbewahrungsfrist (Jahre)"
+
+msgid "Define additional index fields that appear on every document."
+msgstr "Definieren Sie zusätzliche Indexfelder, die bei jedem Dokument erscheinen."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete ALL documents, files and settings when the plugin is uninstalled"
+msgstr "Beim Deinstallieren des Plugins ALLE Dokumente, Dateien und Einstellungen löschen"
+
+msgid "Delete message from mailbox"
+msgstr "Nachricht aus dem Postfach löschen"
+
+msgid "Delete permanently"
+msgstr "Endgültig löschen"
+
+msgid "Delete this document permanently?"
+msgstr "Dieses Dokument endgültig löschen?"
+
+msgid "Delete this field definition? Stored document values remain."
+msgstr "Diese Felddefinition löschen? Gespeicherte Dokumentwerte bleiben erhalten."
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Document Categories"
+msgstr "Dokumentkategorien"
+
+msgid "Document Category"
+msgstr "Dokumentkategorie"
+
+msgid "Document ID"
+msgstr "Dokument-ID"
+
+msgid "Document Tag"
+msgstr "Dokument-Schlagwort"
+
+msgid "Document Tags"
+msgstr "Dokument-Schlagwörter"
+
+msgid "Document date"
+msgstr "Dokumentdatum"
+
+msgid "Document deleted permanently."
+msgstr "Dokument endgültig gelöscht."
+
+msgid "Document moved to trash."
+msgstr "Dokument in den Papierkorb verschoben."
+
+msgid "Document not found."
+msgstr "Dokument nicht gefunden."
+
+msgid "Document restored."
+msgstr "Dokument wiederhergestellt."
+
+msgid "Document saved."
+msgstr "Dokument gespeichert."
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Download"
+msgstr "Herunterladen"
+
+msgid "Drag files here or click to select"
+msgstr "Dateien hierher ziehen oder klicken zum Auswählen"
+
+msgid "Drop files here"
+msgstr "Dateien hier ablegen"
+
+msgid "Drop files here or press Enter to choose files"
+msgstr "Dateien hier ablegen oder Eingabetaste drücken, um Dateien auszuwählen"
+
+msgid "Due / follow-up date"
+msgstr "Fälligkeits-/Wiedervorlagedatum"
+
+msgid "E-mail (EML, MSG)"
+msgstr "E-Mail (EML, MSG)"
+
+msgid "E-mail capture (IMAP)"
+msgstr "E-Mail-Erfassung (IMAP)"
+
+msgid "E-mail without subject"
+msgstr "E-Mail ohne Betreff"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit field"
+msgstr "Feld bearbeiten"
+
+msgid "Enable"
+msgstr "Aktivieren"
+
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+msgid "Every fifteen minutes (AHX DMS)"
+msgstr "Alle fünfzehn Minuten (AHX DMS)"
+
+msgid "Every five minutes (AHX DMS)"
+msgstr "Alle fünf Minuten (AHX DMS)"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Fetch documents from a mailbox every fifteen minutes"
+msgstr "Dokumente alle fünfzehn Minuten aus einem Postfach abrufen"
+
+msgid "Fetch now"
+msgstr "Jetzt abrufen"
+
+msgid "Field deleted."
+msgstr "Feld gelöscht."
+
+msgid "Field saved."
+msgstr "Feld gespeichert."
+
+msgid "File"
+msgstr "Datei"
+
+msgid "File is too large."
+msgstr "Die Datei ist zu groß."
+
+msgid "File not found."
+msgstr "Datei nicht gefunden."
+
+msgid "File versions"
+msgstr "Dateiversionen"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Files placed into %s (e.g. by a network scanner) are imported automatically every five minutes."
+msgstr "Dateien, die in %s abgelegt werden (z. B. von einem Netzwerkscanner), werden alle fünf Minuten automatisch importiert."
+
+msgid "Filter"
+msgstr "Filtern"
+
+msgid "IMAP server"
+msgstr "IMAP-Server"
+
+msgid "Images (JPG, PNG, TIFF, WebP)"
+msgstr "Bilder (JPG, PNG, TIFF, WebP)"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Import files automatically from the inbox directory"
+msgstr "Dateien automatisch aus dem Eingangsverzeichnis importieren"
+
+msgid "Import from media library"
+msgstr "Aus der Mediathek importieren"
+
+msgid "Import now"
+msgstr "Jetzt importieren"
+
+msgid "Import selected files"
+msgstr "Ausgewählte Dateien importieren"
+
+msgid "Inbox processed: %1$d imported, %2$d failed."
+msgstr "Eingang verarbeitet: %1$d importiert, %2$d fehlgeschlagen."
+
+msgid "Invalid file extension."
+msgstr "Ungültige Dateiendung."
+
+msgid "Invalid storage path."
+msgstr "Ungültiger Speicherpfad."
+
+msgid "Key"
+msgstr "Schlüssel"
+
+msgid "Label"
+msgstr "Bezeichnung"
+
+msgid "Lowercase letters, numbers and underscores. Cannot be changed later."
+msgstr "Kleinbuchstaben, Zahlen und Unterstriche. Kann später nicht geändert werden."
+
+msgid "Mail fetch finished: %1$d document(s) created, %2$d failed."
+msgstr "Mail-Abruf abgeschlossen: %1$d Dokument(e) erstellt, %2$d fehlgeschlagen."
+
+msgid "Mailbox connection successful (%d messages in mailbox)."
+msgstr "Postfachverbindung erfolgreich (%d Nachrichten im Postfach)."
+
+msgid "Mailbox folder"
+msgstr "Postfach-Ordner"
+
+msgid "Mark message as read"
+msgstr "Nachricht als gelesen markieren"
+
+msgid "Maximum file size (MB)"
+msgstr "Maximale Dateigröße (MB)"
+
+msgid "Maximum file size: %1$d MB. Allowed types: %2$s."
+msgstr "Maximale Dateigröße: %1$d MB. Erlaubte Typen: %2$s."
+
+msgid "Metadata"
+msgstr "Metadaten"
+
+msgid "Move to trash"
+msgstr "In den Papierkorb verschieben"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "No audit entries found."
+msgstr "Keine Audit-Einträge gefunden."
+
+msgid "No custom fields defined yet."
+msgstr "Noch keine Zusatzfelder definiert."
+
+msgid "No documents found."
+msgstr "Keine Dokumente gefunden."
+
+msgid "No file was selected."
+msgstr "Es wurde keine Datei ausgewählt."
+
+msgid "No file was uploaded."
+msgstr "Es wurde keine Datei hochgeladen."
+
+msgid "None (not recommended)"
+msgstr "Keine (nicht empfohlen)"
+
+msgid "Not connected to the mail server."
+msgstr "Keine Verbindung zum Mailserver."
+
+msgid "Notes"
+msgstr "Notizen"
+
+msgid "Number"
+msgstr "Zahl"
+
+msgid "Office (DOCX, XLSX, ODT, ODS)"
+msgstr "Office (DOCX, XLSX, ODT, ODS)"
+
+msgid "Options (one per line, for Selection)"
+msgstr "Optionen (eine pro Zeile, für Auswahl)"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Please provide a field label."
+msgstr "Bitte geben Sie eine Feldbezeichnung an."
+
+msgid "Please provide a valid field key (lowercase letters, numbers, underscores)."
+msgstr "Bitte geben Sie einen gültigen Feldschlüssel an (Kleinbuchstaben, Zahlen, Unterstriche)."
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Possible duplicate of document #"
+msgstr "Mögliches Duplikat von Dokument #"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Recent activity"
+msgstr "Letzte Aktivitäten"
+
+msgid "Reference"
+msgstr "Aktenzeichen"
+
+msgid "Reference number"
+msgstr "Aktenzeichen/Referenznummer"
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Retention until"
+msgstr "Aufbewahrung bis"
+
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+msgid "Save document"
+msgstr "Dokument speichern"
+
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+msgid "Search documents"
+msgstr "Dokumente durchsuchen"
+
+msgid "Security check failed. Please reload the page and try again."
+msgstr "Sicherheitsprüfung fehlgeschlagen. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
+
+msgid "Select all"
+msgstr "Alle auswählen"
+
+msgid "Selection"
+msgstr "Auswahl"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+msgid "Show this field on documents"
+msgstr "Dieses Feld bei Dokumenten anzeigen"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Sort order"
+msgstr "Sortierreihenfolge"
+
+msgid "Stored encrypted. Leave empty to keep the current password."
+msgstr "Wird verschlüsselt gespeichert. Leer lassen, um das aktuelle Passwort zu behalten."
+
+msgid "System"
+msgstr "System"
+
+msgid "Tags"
+msgstr "Schlagwörter"
+
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text (TXT, CSV, MD)"
+msgstr "Text (TXT, CSV, MD)"
+
+msgid "The PDF could not be parsed: %s"
+msgstr "Das PDF konnte nicht verarbeitet werden: %s"
+
+msgid "The PDF parser library is not available."
+msgstr "Die PDF-Parser-Bibliothek ist nicht verfügbar."
+
+msgid "The PHP sodium extension is missing. Mailbox passwords cannot be stored securely, therefore e-mail capture is unavailable."
+msgstr "Die PHP-Erweiterung sodium fehlt. Postfach-Passwörter können nicht sicher gespeichert werden, daher ist die E-Mail-Erfassung nicht verfügbar."
+
+msgid "The TLS handshake with the mail server failed."
+msgstr "Der TLS-Handshake mit dem Mailserver ist fehlgeschlagen."
+
+msgid "The automatic import is currently disabled in the settings."
+msgstr "Der automatische Import ist derzeit in den Einstellungen deaktiviert."
+
+msgid "The document archive could not be opened."
+msgstr "Das Dokumentarchiv konnte nicht geöffnet werden."
+
+msgid "The document could not be deleted."
+msgstr "Das Dokument konnte nicht gelöscht werden."
+
+msgid "The document could not be restored."
+msgstr "Das Dokument konnte nicht wiederhergestellt werden."
+
+msgid "The document could not be saved."
+msgstr "Das Dokument konnte nicht gespeichert werden."
+
+msgid "The field could not be saved. Please check key and label."
+msgstr "Das Feld konnte nicht gespeichert werden. Bitte prüfen Sie Schlüssel und Bezeichnung."
+
+msgid "The file content (%1$s) does not match the file extension \"%2$s\"."
+msgstr "Der Dateiinhalt (%1$s) passt nicht zur Dateiendung „%2$s“."
+
+msgid "The file could not be read for indexing."
+msgstr "Die Datei konnte für die Indizierung nicht gelesen werden."
+
+msgid "The file could not be stored."
+msgstr "Die Datei konnte nicht gespeichert werden."
+
+msgid "The file exceeds the allowed maximum size."
+msgstr "Die Datei überschreitet die zulässige Maximalgröße."
+
+msgid "The file is empty or missing."
+msgstr "Die Datei ist leer oder fehlt."
+
+msgid "The file type \"%s\" is not allowed."
+msgstr "Der Dateityp „%s“ ist nicht erlaubt."
+
+msgid "The file version could not be saved."
+msgstr "Die Dateiversion konnte nicht gespeichert werden."
+
+msgid "The mail fetch failed. Please check the settings."
+msgstr "Der Mail-Abruf ist fehlgeschlagen. Bitte prüfen Sie die Einstellungen."
+
+msgid "The mail server could not be reached."
+msgstr "Der Mailserver konnte nicht erreicht werden."
+
+msgid "The mail server did not respond in time."
+msgstr "Der Mailserver hat nicht rechtzeitig geantwortet."
+
+msgid "The mail server rejected a command."
+msgstr "Der Mailserver hat einen Befehl abgelehnt."
+
+msgid "The mail server rejected the login credentials."
+msgstr "Der Mailserver hat die Zugangsdaten abgelehnt."
+
+msgid "The mail server response was too large."
+msgstr "Die Antwort des Mailservers war zu groß."
+
+msgid "The mail server sent an unexpected greeting."
+msgstr "Der Mailserver hat eine unerwartete Begrüßung gesendet."
+
+msgid "The mailbox connection failed. Please check the settings."
+msgstr "Die Postfachverbindung ist fehlgeschlagen. Bitte prüfen Sie die Einstellungen."
+
+msgid "The mailbox could not be opened."
+msgstr "Das Postfach konnte nicht geöffnet werden."
+
+msgid "The mailbox is not fully configured."
+msgstr "Das Postfach ist nicht vollständig konfiguriert."
+
+msgid "The media file could not be read."
+msgstr "Die Mediendatei konnte nicht gelesen werden."
+
+msgid "The media file was not found."
+msgstr "Die Mediendatei wurde nicht gefunden."
+
+msgid "The media library contains no files."
+msgstr "Die Mediathek enthält keine Dateien."
+
+msgid "The message could not be fetched."
+msgstr "Die Nachricht konnte nicht abgerufen werden."
+
+msgid "The source file is not readable."
+msgstr "Die Quelldatei ist nicht lesbar."
+
+msgid "The storage directory could not be created."
+msgstr "Das Speicherverzeichnis konnte nicht erstellt werden."
+
+msgid "The upload failed. Please try again."
+msgstr "Der Upload ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+
+msgid "The uploaded file could not be read."
+msgstr "Die hochgeladene Datei konnte nicht gelesen werden."
+
+msgid "This document is protected by a retention period until %s and cannot be deleted permanently before that date."
+msgstr "Dieses Dokument ist durch eine Aufbewahrungsfrist bis %s geschützt und kann vorher nicht endgültig gelöscht werden."
+
+msgid "This document is protected by its retention period and cannot be deleted permanently yet."
+msgstr "Dieses Dokument ist durch seine Aufbewahrungsfrist geschützt und kann noch nicht endgültig gelöscht werden."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Too many requests. Please wait a moment."
+msgstr "Zu viele Anfragen. Bitte warten Sie einen Moment."
+
+msgid "Trash"
+msgstr "Papierkorb"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Uninstall"
+msgstr "Deinstallation"
+
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+msgid "Until this date the document cannot be deleted permanently."
+msgstr "Bis zu diesem Datum kann das Dokument nicht endgültig gelöscht werden."
+
+msgid "Untitled document"
+msgstr "Unbenanntes Dokument"
+
+msgid "Update field"
+msgstr "Feld aktualisieren"
+
+msgid "Upload"
+msgstr "Hochladen"
+
+msgid "Upload new version"
+msgstr "Neue Version hochladen"
+
+msgid "Upload version"
+msgstr "Version hochladen"
+
+msgid "Upload without JavaScript"
+msgstr "Upload ohne JavaScript"
+
+msgid "Uploading…"
+msgstr "Wird hochgeladen …"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Watched inbox directory"
+msgstr "Überwachtes Eingangsverzeichnis"
+
+msgid "What to store"
+msgstr "Was gespeichert wird"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "You are not allowed to access this page."
+msgstr "Sie dürfen auf diese Seite nicht zugreifen."
+
+msgid "You are not allowed to download this file."
+msgstr "Sie dürfen diese Datei nicht herunterladen."
+
+msgid "You are not allowed to perform this action."
+msgstr "Sie dürfen diese Aktion nicht ausführen."
+
+msgid "ZIP archives"
+msgstr "ZIP-Archive"
+
+msgid "— none —"
+msgstr "— keine —"

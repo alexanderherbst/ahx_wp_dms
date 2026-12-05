@@ -1,0 +1,23 @@
+# --- Entwicklungsdateien: verbleiben lokal, werden NICHT zu GitHub uebertragen ---
+/vendor/
+/node_modules/
+/tests/
+/tools/
+/phpcs.xml.dist
+/phpunit.xml.dist
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/.phpcs-cache
+/.phpunit.result.cache
+/.phpunit.cache/
+*.log
+*.tmp
+*.bak
+
+# Betriebssystem / Editor
+Thumbs.db
+.DS_Store
+/.idea/
+/.vscode/

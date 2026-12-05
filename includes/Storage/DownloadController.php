@@ -1,0 +1,143 @@
+<?php
+/**
+ * Secure download controller for stored documents.
+ *
+ * @package AHX\DMS
+ */
+
+namespace AHX\DMS\Storage;
+
+use AHX\DMS\Audit\AuditLogger;
+use AHX\DMS\Plugin;
+use AHX\DMS\Security\Capabilities;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Streams stored files to authorized users via admin-post.php.
+ * Files are never exposed by direct URL.
+ */
+final class DownloadController {
+
+	public const ACTION = 'ahx_dms_download';
+	public const NONCE  = 'ahx_dms_download_nonce';
+
+	/**
+	 * Plugin container.
+	 *
+	 * @var Plugin
+	 */
+	private Plugin $plugin;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Plugin $plugin Plugin container.
+	 */
+	public function __construct( Plugin $plugin ) {
+		$this->plugin = $plugin;
+	}
+
+	/**
+	 * Registers the admin-post handler (logged-in users only).
+	 */
+	public function register_hooks(): void {
+		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+	}
+
+	/**
+	 * Builds a nonce-protected download URL.
+	 *
+	 * @param int  $version_id Version id.
+	 * @param bool $inline     Inline display (preview) instead of attachment.
+	 */
+	public static function url( int $version_id, bool $inline = false ): string {
+		$args = array(
+			'action'  => self::ACTION,
+			'version' => $version_id,
+		);
+		if ( $inline ) {
+			$args['disposition'] = 'inline';
+		}
+		return wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), self::NONCE );
+	}
+
+	/**
+	 * Validates the request and streams the file.
+	 */
+	public function handle(): void {
+		if ( ! is_user_logged_in() || ! current_user_can( Capabilities::READ ) ) {
+			wp_die( esc_html__( 'You are not allowed to download this file.', 'ahx-wp-dms' ), 403 );
+		}
+
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
+			wp_die( esc_html__( 'Security check failed. Please reload the page and try again.', 'ahx-wp-dms' ), 403 );
+		}
+
+		$version_id = isset( $_GET['version'] ) ? absint( $_GET['version'] ) : 0;
+		$version    = $version_id > 0 ? $this->plugin->versions()->get( $version_id ) : null;
+		if ( null === $version ) {
+			wp_die( esc_html__( 'File not found.', 'ahx-wp-dms' ), 404 );
+		}
+
+		// IDOR protection: the version must belong to an existing, readable document.
+		$document_id = (int) $version['document_id'];
+		if ( ! $this->plugin->documents()->is_document( $document_id ) ) {
+			wp_die( esc_html__( 'File not found.', 'ahx-wp-dms' ), 404 );
+		}
+
+		$absolute = $this->plugin->storage()->absolute_path( (string) $version['file_path'] );
+		if ( is_wp_error( $absolute ) || ! is_readable( $absolute ) ) {
+			wp_die( esc_html__( 'File not found.', 'ahx-wp-dms' ), 404 );
+		}
+
+		$disposition = 'inline' === ( isset( $_GET['disposition'] ) ? sanitize_key( wp_unslash( $_GET['disposition'] ) ) : '' )
+			? 'inline'
+			: 'attachment';
+		// Only known-safe types may render inline; everything else is forced to download.
+		$inline_safe = array( 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' );
+		$mime        = (string) $version['mime_type'];
+		if ( 'inline' === $disposition && ! in_array( $mime, $inline_safe, true ) ) {
+			$disposition = 'attachment';
+		}
+
+		$this->plugin->audit()->log(
+			AuditLogger::ACTION_DOWNLOADED,
+			$document_id,
+			$version_id,
+			array( 'disposition' => $disposition )
+		);
+
+		$filename = sanitize_file_name( (string) $version['original_filename'] );
+		if ( '' === $filename ) {
+			$filename = 'document-' . $version_id;
+		}
+
+		nocache_headers();
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'Content-Type: ' . $mime );
+		header( 'Content-Length: ' . (string) filesize( $absolute ) );
+		header( "Content-Disposition: {$disposition}; filename=\"{$filename}\"" );
+
+		// Stream in chunks to keep memory usage flat for large files.
+		$handle = fopen( $absolute, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Controlled streaming of a validated plugin-owned file.
+		if ( false !== $handle ) {
+			while ( ! feof( $handle ) ) {
+				$chunk = fread( $handle, 1024 * 1024 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- See above.
+				if ( false === $chunk ) {
+					break;
+				}
+				echo $chunk; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Binary file stream.
+				if ( ob_get_level() > 0 ) {
+					ob_flush();
+				}
+				flush();
+			}
+			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- See above.
+		}
+		exit;
+	}
+}

@@ -1,0 +1,112 @@
+/**
+ * AHX DMS admin styles.
+ *
+ * @package AHX\DMS
+ */
+
+.ahx-dms-wrap .ahx-dms-doc-id {
+	color: #646970;
+	font-size: 0.6em;
+	vertical-align: middle;
+}
+
+/* Layout */
+.ahx-dms-columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.ahx-dms-col-main {
+	flex: 2 1 480px;
+	min-width: 320px;
+}
+
+.ahx-dms-col-side {
+	flex: 1 1 360px;
+	min-width: 280px;
+}
+
+/* Drop zone */
+.ahx-dms-dropzone {
+	align-items: center;
+	background: #fff;
+	border: 2px dashed #8c8f94;
+	border-radius: 4px;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	margin: 16px 0;
+	min-height: 160px;
+	max-width: 720px;
+	transition: border-color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.ahx-dms-dropzone:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: 2px solid transparent;
+}
+
+.ahx-dms-dropzone.is-dragover {
+	background: #f0f6fc;
+	border-color: #2271b1;
+}
+
+.ahx-dms-dropzone-text {
+	color: #50575e;
+	font-size: 14px;
+}
+
+.ahx-dms-visually-hidden {
+	clip: rect(1px, 1px, 1px, 1px);
+	height: 1px;
+	overflow: hidden;
+	position: absolute !important;
+	width: 1px;
+}
+
+/* Upload list */
+.ahx-dms-upload-list {
+	margin: 12px 0;
+	max-width: 720px;
+}
+
+.ahx-dms-upload-item {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 4px;
+	padding: 8px 12px;
+}
+
+.ahx-dms-upload-status.is-done {
+	color: #00a32a;
+}
+
+.ahx-dms-upload-status.is-error {
+	color: #d63638;
+}
+
+/* Audit */
+.ahx-dms-audit-details {
+	font-size: 11px;
+	word-break: break-all;
+}
+
+.ahx-dms-audit-filters label {
+	margin-right: 4px;
+}
+
+.ahx-dms-fallback {
+	margin-top: 24px;
+	max-width: 720px;
+}
+
+@media screen and (max-width: 782px) {
+	.ahx-dms-columns {
+		display: block;
+	}
+}

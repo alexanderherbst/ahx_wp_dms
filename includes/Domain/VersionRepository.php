@@ -1,0 +1,170 @@
+<?php
+/**
+ * Repository for file versions of documents.
+ *
+ * @package AHX\DMS
+ */
+
+namespace AHX\DMS\Domain;
+
+use AHX\DMS\Database\Schema;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Access to the ahx_dms_versions table.
+ */
+final class VersionRepository {
+
+	public const INDEX_PENDING     = 'pending';
+	public const INDEX_DONE        = 'done';
+	public const INDEX_FAILED      = 'failed';
+	public const INDEX_UNSUPPORTED = 'unsupported';
+
+	/**
+	 * Inserts a new version row.
+	 *
+	 * @param int                  $document_id Document id.
+	 * @param array<string, mixed> $data        Version data.
+	 * @return int|\WP_Error New version id.
+	 */
+	public function insert( int $document_id, array $data ) {
+		global $wpdb;
+		$row = array(
+			'document_id'       => $document_id,
+			'version_no'        => $this->next_version_no( $document_id ),
+			'file_path'         => (string) $data['file_path'],
+			'original_filename' => sanitize_file_name( (string) $data['original_filename'] ),
+			'mime_type'         => sanitize_text_field( (string) $data['mime_type'] ),
+			'file_size'         => absint( $data['file_size'] ?? 0 ),
+			'sha256'            => preg_match( '/^[0-9a-f]{64}$/', (string) ( $data['sha256'] ?? '' ) ) ? (string) $data['sha256'] : '',
+			'index_status'      => self::INDEX_PENDING,
+			'created_by'        => get_current_user_id(),
+			'created_at'        => current_time( 'mysql', true ),
+		);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->insert().
+		$result = $wpdb->insert( Schema::table( 'versions' ), $row );
+		if ( false === $result ) {
+			return new \WP_Error( 'ahx_dms_version_insert', __( 'The file version could not be saved.', 'ahx-wp-dms' ) );
+		}
+		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Returns the next version number for a document.
+	 *
+	 * @param int $document_id Document id.
+	 */
+	public function next_version_no( int $document_id ): int {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, value prepared.
+		$max = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(version_no) FROM {$table} WHERE document_id = %d", $document_id ) );
+		return ( (int) $max ) + 1;
+	}
+
+	/**
+	 * Returns one version row or null.
+	 *
+	 * @param int $version_id Version id.
+	 * @return array<string, mixed>|null
+	 */
+	public function get( int $version_id ): ?array {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, value prepared.
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $version_id ), ARRAY_A );
+		return is_array( $row ) ? $row : null;
+	}
+
+	/**
+	 * Returns the latest version of a document or null.
+	 *
+	 * @param int $document_id Document id.
+	 * @return array<string, mixed>|null
+	 */
+	public function latest( int $document_id ): ?array {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, value prepared.
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE document_id = %d ORDER BY version_no DESC LIMIT 1", $document_id ), ARRAY_A );
+		return is_array( $row ) ? $row : null;
+	}
+
+	/**
+	 * Returns all versions of a document, newest first.
+	 *
+	 * @param int $document_id Document id.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function for_document( int $document_id ): array {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, value prepared.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE document_id = %d ORDER BY version_no DESC", $document_id ), ARRAY_A );
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Updates the index status of a version.
+	 *
+	 * @param int    $version_id Version id.
+	 * @param string $status     New status.
+	 */
+	public function set_index_status( int $version_id, string $status ): void {
+		global $wpdb;
+		$valid = array( self::INDEX_PENDING, self::INDEX_DONE, self::INDEX_FAILED, self::INDEX_UNSUPPORTED );
+		if ( ! in_array( $status, $valid, true ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->update().
+		$wpdb->update( Schema::table( 'versions' ), array( 'index_status' => $status ), array( 'id' => $version_id ) );
+	}
+
+	/**
+	 * Returns pending versions for the index queue.
+	 *
+	 * @param int $limit Maximum rows.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function pending( int $limit = 5 ): array {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, values prepared.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE index_status = %s ORDER BY id ASC LIMIT %d", self::INDEX_PENDING, $limit ), ARRAY_A );
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Finds versions with the given file hash (duplicate detection).
+	 *
+	 * @param string $sha256 File hash.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function find_by_hash( string $sha256 ): array {
+		global $wpdb;
+		if ( ! preg_match( '/^[0-9a-f]{64}$/', $sha256 ) ) {
+			return array();
+		}
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, value prepared.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE sha256 = %s", $sha256 ), ARRAY_A );
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Deletes all version rows of a document and returns them.
+	 *
+	 * @param int $document_id Document id.
+	 * @return array<int, array<string, mixed>> The removed rows (for file cleanup).
+	 */
+	public function delete_for_document( int $document_id ): array {
+		global $wpdb;
+		$rows = $this->for_document( $document_id );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->delete().
+		$wpdb->delete( Schema::table( 'versions' ), array( 'document_id' => $document_id ), array( '%d' ) );
+		return $rows;
+	}
+}

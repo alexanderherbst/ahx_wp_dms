@@ -1,0 +1,995 @@
+# Copyright (C) 2025 Alexander Herbst
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AHX DMS 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-01-01T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Domain: ahx-wp-dms\n"
+
+#: includes/Admin/Admin.php:663
+#. translators: 1: succeeded count, 2: failed count
+msgid "%1$d document(s) captured, %2$d failed."
+msgstr ""
+
+#: includes/Admin/Admin.php:677
+#. translators: 1: succeeded count, 2: failed count
+msgid "%1$d file(s) imported, %2$d failed."
+msgstr ""
+
+#: includes/Admin/Admin.php:662
+#. translators: %d: number of documents
+msgid "%d document(s) captured successfully."
+msgstr ""
+
+#: templates/settings-page.php:29
+#. translators: %d: number of documents
+msgid "%d document(s) have passed their retention date and can be reviewed for deletion."
+msgstr ""
+
+#: includes/Admin/Admin.php:676
+#. translators: %d: number of documents
+msgid "%d file(s) imported."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:332
+msgid "(no title)"
+msgstr ""
+
+#: templates/settings-page.php:170
+msgid "0 disables the automatic retention period for new documents."
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:71
+msgid "A field with this key already exists."
+msgstr ""
+
+#: includes/Admin/Admin.php:86
+#: includes/Admin/Admin.php:87
+msgid "AHX DMS"
+msgstr ""
+
+#: templates/settings-page.php:21
+msgid "AHX DMS Settings"
+msgstr ""
+
+#: includes/Privacy.php:51
+#: includes/Privacy.php:65
+#: includes/Privacy.php:92
+msgid "AHX DMS audit log"
+msgstr ""
+
+#: includes/Privacy.php:100
+#: templates/audit-page.php:27
+#: templates/audit-page.php:46
+#: templates/document-edit-page.php:199
+msgid "Action"
+msgstr ""
+
+#: templates/document-edit-page.php:163
+#: templates/fields-page.php:31
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:210
+#: templates/fields-page.php:30
+#: templates/fields-page.php:97
+msgid "Active"
+msgstr ""
+
+#: templates/fields-page.php:59
+#: templates/fields-page.php:106
+msgid "Add field"
+msgstr ""
+
+#: templates/settings-page.php:147
+msgid "After fetching"
+msgstr ""
+
+#: templates/audit-page.php:29
+msgid "All actions"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:235
+msgid "All categories"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:236
+msgid "All correspondents"
+msgstr ""
+
+#: templates/settings-page.php:47
+#: templates/settings-page.php:50
+msgid "Allowed file types"
+msgstr ""
+
+#: templates/settings-page.php:178
+msgid "Also store the IP address in audit entries (privacy-relevant)"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:63
+#: templates/document-edit-page.php:70
+msgid "Amount"
+msgstr ""
+
+#: templates/settings-page.php:164
+msgid "Archiving & privacy"
+msgstr ""
+
+#: templates/upload-page.php:37
+msgid "Assign category to new uploads:"
+msgstr ""
+
+#: templates/settings-page.php:141
+msgid "Attachments only (whole e-mail when none)"
+msgstr ""
+
+#: includes/Admin/Admin.php:128
+#: includes/Admin/Admin.php:129
+#: templates/audit-page.php:20
+msgid "Audit Log"
+msgstr ""
+
+#: templates/settings-page.php:174
+msgid "Audit log"
+msgstr ""
+
+#: includes/Privacy.php:136
+msgid "Audit log entries were anonymized (actions are kept for traceability without the user reference)."
+msgstr ""
+
+#: includes/Rest/Api.php:170
+msgid "Authentication required."
+msgstr ""
+
+#: templates/document-edit-page.php:32
+msgid "Back to documents"
+msgstr ""
+
+#: includes/Admin/Admin.php:105
+#: templates/settings-page.php:44
+msgid "Capture"
+msgstr ""
+
+#: includes/Admin/Admin.php:104
+#: templates/upload-page.php:16
+msgid "Capture Documents"
+msgstr ""
+
+#: templates/documents-page.php:19
+msgid "Capture new"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:65
+#: templates/document-edit-page.php:162
+msgid "Captured"
+msgstr ""
+
+#: includes/Admin/Admin.php:154
+#: templates/document-edit-page.php:82
+msgid "Categories"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:60
+#: templates/upload-page.php:62
+msgid "Category"
+msgstr ""
+
+#: templates/upload-page.php:52
+msgid "Classic upload form (no JavaScript required)"
+msgstr ""
+
+#: templates/document-edit-page.php:97
+msgid "Comma separated. New names are created automatically."
+msgstr ""
+
+#: templates/settings-page.php:140
+msgid "Complete e-mail and attachments separately"
+msgstr ""
+
+#: templates/settings-page.php:142
+msgid "Complete e-mail only (.eml)"
+msgstr ""
+
+#: templates/settings-page.php:156
+msgid "Connection"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:59
+#: includes/Domain/PostTypes.php:102
+msgid "Correspondent"
+msgstr ""
+
+#: includes/Admin/Admin.php:156
+#: includes/Domain/PostTypes.php:101
+#: templates/document-edit-page.php:94
+msgid "Correspondents"
+msgstr ""
+
+#: templates/document-edit-page.php:73
+msgid "Currency"
+msgstr ""
+
+#: includes/Admin/Admin.php:120
+#: includes/Admin/Admin.php:121
+#: templates/fields-page.php:19
+msgid "Custom Fields"
+msgstr ""
+
+#: includes/Security/Capabilities.php:53
+msgid "DMS Manager"
+msgstr ""
+
+#: includes/Security/Capabilities.php:58
+msgid "DMS User"
+msgstr ""
+
+#: includes/Privacy.php:96
+#: templates/audit-page.php:44
+#: templates/document-edit-page.php:197
+#: templates/fields-page.php:82
+#: templates/import-page.php:52
+msgid "Date"
+msgstr ""
+
+#: templates/settings-page.php:82
+msgid "Default category for imported files:"
+msgstr ""
+
+#: templates/settings-page.php:167
+msgid "Default retention period (years)"
+msgstr ""
+
+#: templates/fields-page.php:20
+msgid "Define additional index fields that appear on every document."
+msgstr ""
+
+#: templates/fields-page.php:49
+msgid "Delete"
+msgstr ""
+
+#: templates/settings-page.php:187
+msgid "Delete ALL documents, files and settings when the plugin is uninstalled"
+msgstr ""
+
+#: templates/settings-page.php:151
+msgid "Delete message from mailbox"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:90
+#: includes/Admin/DocumentsListTable.php:326
+msgid "Delete permanently"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:325
+msgid "Delete this document permanently?"
+msgstr ""
+
+#: templates/fields-page.php:48
+msgid "Delete this field definition? Stored document values remain."
+msgstr ""
+
+#: templates/audit-page.php:48
+msgid "Details"
+msgstr ""
+
+#: includes/Admin/Admin.php:145
+#: includes/Admin/Admin.php:146
+#: includes/Domain/PostTypes.php:35
+#: templates/audit-page.php:47
+msgid "Document"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:64
+msgid "Document Categories"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:65
+msgid "Document Category"
+msgstr ""
+
+#: includes/Privacy.php:104
+#: templates/audit-page.php:25
+msgid "Document ID"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:84
+msgid "Document Tag"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:83
+msgid "Document Tags"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:61
+#: templates/document-edit-page.php:62
+msgid "Document date"
+msgstr ""
+
+#: includes/Admin/Admin.php:670
+msgid "Document deleted permanently."
+msgstr ""
+
+#: includes/Admin/Admin.php:668
+msgid "Document moved to trash."
+msgstr ""
+
+#: includes/Admin/Admin.php:256
+#: includes/Admin/Admin.php:416
+#: includes/Admin/Admin.php:461
+#: includes/Capture/UploadService.php:101
+#: includes/Domain/DocumentRepository.php:61
+#: includes/Rest/Api.php:606
+msgid "Document not found."
+msgstr ""
+
+#: includes/Admin/Admin.php:669
+msgid "Document restored."
+msgstr ""
+
+#: includes/Admin/Admin.php:666
+msgid "Document saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:96
+#: includes/Admin/Admin.php:97
+#: includes/Domain/PostTypes.php:34
+#: templates/documents-page.php:17
+msgid "Documents"
+msgstr ""
+
+#: includes/Admin/Admin.php:206
+msgid "Done"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:304
+#: templates/document-edit-page.php:174
+msgid "Download"
+msgstr ""
+
+#: templates/upload-page.php:31
+msgid "Drag files here or click to select"
+msgstr ""
+
+#: includes/Admin/Admin.php:210
+msgid "Drop files here"
+msgstr ""
+
+#: templates/upload-page.php:30
+msgid "Drop files here or press Enter to choose files"
+msgstr ""
+
+#: templates/document-edit-page.php:78
+msgid "Due / follow-up date"
+msgstr ""
+
+#: templates/settings-page.php:57
+msgid "E-mail (EML, MSG)"
+msgstr ""
+
+#: templates/settings-page.php:93
+msgid "E-mail capture (IMAP)"
+msgstr ""
+
+#: includes/Mail/MailFetcher.php:130
+msgid "E-mail without subject"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:298
+#: templates/fields-page.php:45
+msgid "Edit"
+msgstr ""
+
+#: templates/fields-page.php:59
+msgid "Edit field"
+msgstr ""
+
+#: templates/settings-page.php:99
+msgid "Enable"
+msgstr ""
+
+#: templates/settings-page.php:113
+msgid "Encryption"
+msgstr ""
+
+#: includes/Setup/Cron.php:69
+msgid "Every fifteen minutes (AHX DMS)"
+msgstr ""
+
+#: includes/Setup/Cron.php:63
+msgid "Every five minutes (AHX DMS)"
+msgstr ""
+
+#: includes/Admin/Admin.php:207
+msgid "Failed"
+msgstr ""
+
+#: templates/settings-page.php:103
+msgid "Fetch documents from a mailbox every fifteen minutes"
+msgstr ""
+
+#: templates/settings-page.php:159
+msgid "Fetch now"
+msgstr ""
+
+#: includes/Admin/Admin.php:675
+msgid "Field deleted."
+msgstr ""
+
+#: includes/Admin/Admin.php:673
+msgid "Field saved."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:64
+#: templates/document-edit-page.php:160
+#: templates/import-page.php:50
+msgid "File"
+msgstr ""
+
+#: includes/Admin/Admin.php:208
+msgid "File is too large."
+msgstr ""
+
+#: includes/Storage/DownloadController.php:83
+#: includes/Storage/DownloadController.php:89
+#: includes/Storage/DownloadController.php:94
+msgid "File not found."
+msgstr ""
+
+#: templates/document-edit-page.php:155
+msgid "File versions"
+msgstr ""
+
+#: templates/upload-page.php:58
+msgid "Files"
+msgstr ""
+
+#: templates/import-page.php:23
+#. translators: %s: directory path
+msgid "Files placed into %s (e.g. by a network scanner) are imported automatically every five minutes."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:237
+#: templates/audit-page.php:37
+msgid "Filter"
+msgstr ""
+
+#: templates/settings-page.php:108
+msgid "IMAP server"
+msgstr ""
+
+#: templates/settings-page.php:54
+msgid "Images (JPG, PNG, TIFF, WebP)"
+msgstr ""
+
+#: includes/Admin/Admin.php:112
+#: includes/Admin/Admin.php:113
+#: templates/import-page.php:16
+msgid "Import"
+msgstr ""
+
+#: templates/settings-page.php:79
+msgid "Import files automatically from the inbox directory"
+msgstr ""
+
+#: templates/import-page.php:39
+msgid "Import from media library"
+msgstr ""
+
+#: templates/import-page.php:33
+msgid "Import now"
+msgstr ""
+
+#: templates/import-page.php:68
+msgid "Import selected files"
+msgstr ""
+
+#: includes/Admin/Admin.php:678
+#. translators: 1: succeeded count, 2: failed count
+msgid "Inbox processed: %1$d imported, %2$d failed."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:83
+msgid "Invalid file extension."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:119
+msgid "Invalid storage path."
+msgstr ""
+
+#: templates/fields-page.php:28
+#: templates/fields-page.php:72
+msgid "Key"
+msgstr ""
+
+#: templates/fields-page.php:27
+#: templates/fields-page.php:68
+msgid "Label"
+msgstr ""
+
+#: templates/fields-page.php:75
+msgid "Lowercase letters, numbers and underscores. Cannot be changed later."
+msgstr ""
+
+#: includes/Admin/Admin.php:681
+#. translators: 1: documents created, 2: failed count
+msgid "Mail fetch finished: %1$d document(s) created, %2$d failed."
+msgstr ""
+
+#: includes/Admin/Admin.php:679
+#. translators: %d: number of messages
+msgid "Mailbox connection successful (%d messages in mailbox)."
+msgstr ""
+
+#: templates/settings-page.php:133
+msgid "Mailbox folder"
+msgstr ""
+
+#: templates/settings-page.php:150
+msgid "Mark message as read"
+msgstr ""
+
+#: templates/settings-page.php:71
+msgid "Maximum file size (MB)"
+msgstr ""
+
+#: templates/upload-page.php:22
+#. translators: 1: maximum file size in MB, 2: allowed extensions
+msgid "Maximum file size: %1$d MB. Allowed types: %2$s."
+msgstr ""
+
+#: templates/document-edit-page.php:51
+msgid "Metadata"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:94
+msgid "Move to trash"
+msgstr ""
+
+#: templates/fields-page.php:43
+msgid "No"
+msgstr ""
+
+#: templates/audit-page.php:53
+msgid "No audit entries found."
+msgstr ""
+
+#: templates/fields-page.php:36
+msgid "No custom fields defined yet."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:426
+msgid "No documents found."
+msgstr ""
+
+#: includes/Admin/Admin.php:664
+msgid "No file was selected."
+msgstr ""
+
+#: includes/Rest/Api.php:296
+#: includes/Rest/Api.php:439
+msgid "No file was uploaded."
+msgstr ""
+
+#: templates/settings-page.php:117
+msgid "None (not recommended)"
+msgstr ""
+
+#: includes/Mail/ImapClient.php:195
+msgid "Not connected to the mail server."
+msgstr ""
+
+#: templates/document-edit-page.php:105
+msgid "Notes"
+msgstr ""
+
+#: templates/fields-page.php:82
+msgid "Number"
+msgstr ""
+
+#: templates/settings-page.php:55
+msgid "Office (DOCX, XLSX, ODT, ODS)"
+msgstr ""
+
+#: templates/fields-page.php:89
+msgid "Options (one per line, for Selection)"
+msgstr ""
+
+#: templates/settings-page.php:53
+msgid "PDF"
+msgstr ""
+
+#: templates/settings-page.php:126
+msgid "Password"
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:121
+msgid "Please provide a field label."
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:118
+msgid "Please provide a valid field key (lowercase letters, numbers, underscores)."
+msgstr ""
+
+#: templates/settings-page.php:111
+msgid "Port"
+msgstr ""
+
+#: includes/Admin/Admin.php:209
+msgid "Possible duplicate of document #"
+msgstr ""
+
+#: templates/document-edit-page.php:176
+msgid "Preview"
+msgstr ""
+
+#: templates/document-edit-page.php:193
+msgid "Recent activity"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:62
+msgid "Reference"
+msgstr ""
+
+#: templates/document-edit-page.php:66
+msgid "Reference number"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:89
+#: includes/Admin/DocumentsListTable.php:319
+msgid "Restore"
+msgstr ""
+
+#: templates/document-edit-page.php:138
+msgid "Retention until"
+msgstr ""
+
+#: templates/settings-page.php:115
+msgid "SSL/TLS"
+msgstr ""
+
+#: templates/settings-page.php:116
+msgid "STARTTLS"
+msgstr ""
+
+#: templates/document-edit-page.php:148
+msgid "Save document"
+msgstr ""
+
+#: templates/settings-page.php:193
+msgid "Save settings"
+msgstr ""
+
+#: templates/documents-page.php:34
+msgid "Search documents"
+msgstr ""
+
+#: includes/Storage/DownloadController.php:77
+msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: templates/import-page.php:49
+msgid "Select all"
+msgstr ""
+
+#: templates/fields-page.php:82
+msgid "Selection"
+msgstr ""
+
+#: includes/Admin/Admin.php:136
+#: includes/Admin/Admin.php:137
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:672
+msgid "Settings saved."
+msgstr ""
+
+#: templates/fields-page.php:101
+msgid "Show this field on documents"
+msgstr ""
+
+#: templates/document-edit-page.php:161
+msgid "Size"
+msgstr ""
+
+#: templates/fields-page.php:93
+msgid "Sort order"
+msgstr ""
+
+#: templates/settings-page.php:129
+msgid "Stored encrypted. Leave empty to keep the current password."
+msgstr ""
+
+#: templates/audit-page.php:61
+#: templates/document-edit-page.php:209
+msgid "System"
+msgstr ""
+
+#: includes/Admin/Admin.php:155
+#: templates/document-edit-page.php:101
+msgid "Tags"
+msgstr ""
+
+#: templates/settings-page.php:158
+msgid "Test connection"
+msgstr ""
+
+#: templates/fields-page.php:82
+msgid "Text"
+msgstr ""
+
+#: templates/settings-page.php:56
+msgid "Text (TXT, CSV, MD)"
+msgstr ""
+
+#: includes/Indexing/PdfExtractor.php:55
+#. translators: %s: technical error message
+msgid "The PDF could not be parsed: %s"
+msgstr ""
+
+#: includes/Indexing/PdfExtractor.php:42
+msgid "The PDF parser library is not available."
+msgstr ""
+
+#: templates/settings-page.php:95
+msgid "The PHP sodium extension is missing. Mailbox passwords cannot be stored securely, therefore e-mail capture is unavailable."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:78
+msgid "The TLS handshake with the mail server failed."
+msgstr ""
+
+#: templates/import-page.php:28
+msgid "The automatic import is currently disabled in the settings."
+msgstr ""
+
+#: includes/Indexing/OfficeExtractor.php:47
+msgid "The document archive could not be opened."
+msgstr ""
+
+#: includes/Rest/Api.php:382
+msgid "The document could not be deleted."
+msgstr ""
+
+#: includes/Rest/Api.php:399
+msgid "The document could not be restored."
+msgstr ""
+
+#: includes/Admin/Admin.php:667
+msgid "The document could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:674
+msgid "The field could not be saved. Please check key and label."
+msgstr ""
+
+#: includes/Security/MimeValidator.php:153
+#. translators: 1: detected MIME type, 2: file extension
+msgid "The file content (%1$s) does not match the file extension \"%2$s\"."
+msgstr ""
+
+#: includes/Indexing/EmlExtractor.php:37
+#: includes/Indexing/PlainTextExtractor.php:35
+msgid "The file could not be read for indexing."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:103
+msgid "The file could not be stored."
+msgstr ""
+
+#: includes/Capture/UploadService.php:142
+msgid "The file exceeds the allowed maximum size."
+msgstr ""
+
+#: includes/Capture/UploadService.php:139
+msgid "The file is empty or missing."
+msgstr ""
+
+#: includes/Security/MimeValidator.php:126
+#. translators: %s: file extension
+msgid "The file type \"%s\" is not allowed."
+msgstr ""
+
+#: includes/Domain/VersionRepository.php:50
+msgid "The file version could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:682
+msgid "The mail fetch failed. Please check the settings."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:59
+msgid "The mail server could not be reached."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:216
+msgid "The mail server did not respond in time."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:233
+msgid "The mail server rejected a command."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:94
+msgid "The mail server rejected the login credentials."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:236
+msgid "The mail server response was too large."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:67
+msgid "The mail server sent an unexpected greeting."
+msgstr ""
+
+#: includes/Admin/Admin.php:680
+msgid "The mailbox connection failed. Please check the settings."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:108
+msgid "The mailbox could not be opened."
+msgstr ""
+
+#: includes/Mail/MailFetcher.php:234
+msgid "The mailbox is not fully configured."
+msgstr ""
+
+#: includes/Capture/MediaLibraryImporter.php:52
+msgid "The media file could not be read."
+msgstr ""
+
+#: includes/Capture/MediaLibraryImporter.php:48
+msgid "The media file was not found."
+msgstr ""
+
+#: templates/import-page.php:41
+msgid "The media library contains no files."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:146
+msgid "The message could not be fetched."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:79
+msgid "The source file is not readable."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:89
+msgid "The storage directory could not be created."
+msgstr ""
+
+#: includes/Rest/Api.php:299
+msgid "The upload failed. Please try again."
+msgstr ""
+
+#: includes/Security/MimeValidator.php:133
+msgid "The uploaded file could not be read."
+msgstr ""
+
+#: templates/document-edit-page.php:41
+#. translators: %s: retention end date
+msgid "This document is protected by a retention period until %s and cannot be deleted permanently before that date."
+msgstr ""
+
+#: includes/Admin/Admin.php:671
+#: includes/Rest/Api.php:373
+msgid "This document is protected by its retention period and cannot be deleted permanently yet."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:58
+#: templates/document-edit-page.php:58
+msgid "Title"
+msgstr ""
+
+#: includes/Admin/Admin.php:665
+#: includes/Rest/Api.php:290
+#: includes/Rest/Api.php:430
+#: includes/Rest/Api.php:511
+msgid "Too many requests. Please wait a moment."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:217
+#: includes/Admin/DocumentsListTable.php:311
+msgid "Trash"
+msgstr ""
+
+#: templates/fields-page.php:29
+#: templates/fields-page.php:79
+#: templates/import-page.php:51
+msgid "Type"
+msgstr ""
+
+#: templates/settings-page.php:183
+msgid "Uninstall"
+msgstr ""
+
+#: includes/Admin/Admin.php:484
+msgid "Unknown action."
+msgstr ""
+
+#: templates/document-edit-page.php:141
+msgid "Until this date the document cannot be deleted permanently."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:40
+msgid "Untitled document"
+msgstr ""
+
+#: templates/fields-page.php:106
+msgid "Update field"
+msgstr ""
+
+#: templates/upload-page.php:73
+msgid "Upload"
+msgstr ""
+
+#: templates/document-edit-page.php:185
+msgid "Upload new version"
+msgstr ""
+
+#: templates/document-edit-page.php:188
+msgid "Upload version"
+msgstr ""
+
+#: templates/upload-page.php:49
+msgid "Upload without JavaScript"
+msgstr ""
+
+#: includes/Admin/Admin.php:205
+msgid "Uploading…"
+msgstr ""
+
+#: templates/audit-page.php:45
+#: templates/document-edit-page.php:198
+msgid "User"
+msgstr ""
+
+#: templates/settings-page.php:122
+msgid "Username"
+msgstr ""
+
+#: templates/document-edit-page.php:159
+msgid "Version"
+msgstr ""
+
+#: templates/import-page.php:18
+#: templates/settings-page.php:75
+msgid "Watched inbox directory"
+msgstr ""
+
+#: templates/settings-page.php:137
+msgid "What to store"
+msgstr ""
+
+#: templates/fields-page.php:43
+msgid "Yes"
+msgstr ""
+
+#: includes/Admin/Admin.php:750
+msgid "You are not allowed to access this page."
+msgstr ""
+
+#: includes/Storage/DownloadController.php:72
+msgid "You are not allowed to download this file."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:108
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+#: templates/settings-page.php:58
+msgid "ZIP archives"
+msgstr ""
+
+#: templates/document-edit-page.php:121
+#: templates/settings-page.php:84
+#: templates/upload-page.php:39
+#: templates/upload-page.php:65
+msgid "— none —"
+msgstr ""
+
