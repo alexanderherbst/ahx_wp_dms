@@ -1,6 +1,6 @@
 # AHX DMS
 
-**Version:** v1.1.0
+**Version:** v1.2.0
 **Autor:** Alexander Herbst
 **Lizenz:** GPL-2.0-or-later
 **Voraussetzungen:** WordPress ≥ 7.0, PHP ≥ 8.3 (mit `zip`, `mbstring`, `fileinfo`; `sodium` für E-Mail-Abruf), MySQL ≥ 8.0 / MariaDB ≥ 10.6
@@ -44,6 +44,8 @@ AHX DMS ist ein Dokumentenmanagementsystem für WordPress: Erfassung, Indizierun
 5. Für die Frontend-Ansicht den Shortcode `[ahx_dms]` auf einer Seite einfügen. Berechtigte angemeldete Benutzer können Ordner und Dokumente anzeigen; abhängig von ihren DMS-Rechten auch hochladen, bearbeiten und zuordnen. Bei Auswahl eines Dokuments wird dessen Vorschau auf breiten Ansichten rechts, auf schmalen darunter angezeigt. Unter **Weitere Filter → Ist einem Ordner zugewiesen** lassen sich alle, zugeordnete oder nicht zugeordnete Dokumente anzeigen; der Filter wird mit der aktuellen Ordneransicht und den anderen Filtern kombiniert. Seltener benötigte Filter, Upload, Metadaten und Zuordnungen sind in aufklappbaren Bereichen gruppiert. Drag-and-drop ergänzt eine Zuordnung; alternativ kann sie über die Dokumentdetails hinzugefügt werden. Nur Website-Administratoren dürfen leere Ordner löschen, damit verborgene Dokument- oder Unterordnerbeziehungen nicht offengelegt werden; auch Zuordnungen zu Dokumenten im Papierkorb zählen.
 6. Für zentrale IMAP-Postfächer **AHX DMS → Zentrale Postfächer** öffnen. Ein vorhandenes ursprüngliches Postfach erscheint dort zusammen mit den weiteren Postfächern und kann dort bearbeitet oder nach Bestätigung entfernt werden. Für jedes Postfach Verbindung testen und den automatischen Abruf ausdrücklich einschalten. Für externe Auslösung siehe [Externen Mail-Cron einrichten](#externen-mail-cron-einrichten). Verwenden Sie zunächst ausschließlich Testpostfächer und Kopien.
 7. Unter **AHX DMS → Persönliches Postfach** können Benutzer mit Lese- und Uploadrecht ein eigenes Postfach konfigurieren, Nachrichten mit optionalem Ungelesenfilter anzeigen und die Anhänge einzelner Nachrichten prüfen. Ein Import ist noch nicht verfügbar; das Postfach wird nicht automatisch abgerufen.
+
+Die Einstellungen melden bei erkanntem Apache, ob die AHX-DMS-`.htaccess`-Regeln vorhanden sind. Das Plugin erstellt die Datei bei Aktivierung und Speicherwechsel, sofern noch keine existiert; eine fehlende Datei kann dort nachträglich erstellt werden. Abweichende Dateien werden nicht überschrieben. Die Anzeige prüft nicht, ob Apache die Datei tatsächlich auswertet: Ein unangemeldeter Direktabruf einer harmlosen Testdatei muss für den aktuellen Speicher und mögliche Aliase beziehungsweise Unterverzeichnisse unabhängig geprüft werden. Auch alte Kopien und Backups müssen geschützt sein.
 
 Unter **AHX DMS → Dashboard** sehen WordPress-Administratoren die Website-Domain, Plugin- und WordPress-Version, Umgebungstyp und Zeitzone sowie Hostname, Webserver-, PHP- und Datenbankversion und die Upload-Grenzen von WordPress und DMS. Ein Webserver oder Proxy kann Uploads zusätzlich begrenzen. Die Serverangaben beziehen sich auf den Server der jeweiligen Anfrage; bei mehreren Servern können sie wechseln. Zugangsdaten und Dateipfade werden nicht angezeigt.
 

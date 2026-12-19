@@ -19,6 +19,10 @@ final class FileStorage {
 
 	public const LOCATION_OPTION = 'ahx_dms_storage_location';
 
+	private const APACHE_RULES = "# AHX DMS - protected storage\n"
+		. "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
+		. "<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n";
+
 	/**
 	 * Shared request lock.
 	 *
@@ -167,6 +171,62 @@ final class FileStorage {
 	}
 
 	/**
+	 * Reports the local Apache rule file, not its server-side effectiveness.
+	 */
+	public function apache_protection_status(): string {
+		$path = $this->base_dir() . '/.htaccess';
+		clearstatcache( true, $path );
+		if ( is_link( $path ) ) {
+			return 'unreadable';
+		}
+		if ( ! file_exists( $path ) ) {
+			return 'missing';
+		}
+		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+			return 'unreadable';
+		}
+		$size = filesize( $path );
+		if ( false === $size ) {
+			return 'unreadable';
+		}
+		if ( strlen( self::APACHE_RULES ) !== $size ) {
+			return 'custom';
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local protection file.
+		$content = file_get_contents( $path );
+		if ( ! is_string( $content ) ) {
+			return 'unreadable';
+		}
+		return self::APACHE_RULES === $content ? 'managed' : 'custom';
+	}
+
+	/**
+	 * Creates the Apache rules without replacing an existing file.
+	 *
+	 * @param string|null $location Optional alternate storage location.
+	 * @return true|\WP_Error
+	 */
+	public function create_apache_protection( ?string $location = null ): true|\WP_Error {
+		$base = null === $location ? $this->base_dir() : $location;
+		$path = $base . '/.htaccess';
+		if ( ! is_dir( $base ) || is_link( $path ) || file_exists( $path ) ) {
+			return $this->preparation_error();
+		}
+		$handle = fopen( $path, 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Exclusive creation must not overwrite existing rules.
+		if ( false === $handle ) {
+			return $this->preparation_error();
+		}
+		$written = fwrite( $handle, self::APACHE_RULES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Writes a new local protection file.
+		$closed  = fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the protection file.
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Verify the complete file after writing.
+		$content = file_get_contents( $path );
+		if ( strlen( self::APACHE_RULES ) !== $written || ! $closed || self::APACHE_RULES !== $content || is_link( $path ) ) {
+			return $this->preparation_error();
+		}
+		return true;
+	}
+
+	/**
 	 * Creates the storage directories and access protection files.
 	 *
 	 * @param string|null $location Optional alternate storage location.
@@ -197,13 +257,9 @@ final class FileStorage {
 			return $this->preparation_error();
 		}
 		if ( ! file_exists( $htaccess ) && ! is_link( $htaccess ) ) {
-			// Apache 2.4 and 2.2 directives: deny all direct access.
-			$rules = "# AHX DMS - protected storage\n"
-				. "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
-				. "<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n";
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writing protection file inside plugin-owned directory.
-			if ( false === file_put_contents( $htaccess, $rules ) ) {
-				return $this->preparation_error();
+			$created = $this->create_apache_protection( $base );
+			if ( is_wp_error( $created ) ) {
+				return $created;
 			}
 		}
 

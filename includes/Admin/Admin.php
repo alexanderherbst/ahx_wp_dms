@@ -84,6 +84,7 @@ final class Admin {
 			'ahx_dms_doc_action'      => 'handle_doc_action',
 			'ahx_dms_save_settings'   => 'handle_save_settings',
 			'ahx_dms_storage_move'    => 'handle_storage_move',
+			'ahx_dms_storage_apache'  => 'handle_storage_apache',
 			'ahx_dms_field_save'      => 'handle_field_save',
 			'ahx_dms_field_delete'    => 'handle_field_delete',
 			'ahx_dms_type_save'       => 'handle_type_save',
@@ -654,6 +655,7 @@ final class Admin {
 	 */
 	public function render_settings_page(): void {
 		$this->require_cap( Capabilities::MANAGE_SETTINGS );
+		$server = isset( $_SERVER['SERVER_SOFTWARE'] ) && is_string( $_SERVER['SERVER_SOFTWARE'] ) ? wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) : '';
 		$this->render_template(
 			'settings-page',
 			array(
@@ -661,6 +663,8 @@ final class Admin {
 				'categories'       => $this->term_choices( PostTypes::TAX_CATEGORY ),
 				'inbox_dir'        => $this->plugin->storage()->inbox_dir(),
 				'storage_dir'      => $this->plugin->storage()->base_dir(),
+				'apache_reported'  => 1 === preg_match( '/\bApache(?:\/|\s|$)/i', $server ),
+				'apache_status'    => $this->plugin->storage()->apache_protection_status(),
 				'retention_review' => $this->plugin->retention()->review_list(),
 				'mail_pending'     => $this->plugin->mail()->pending(),
 			)
@@ -1266,6 +1270,29 @@ final class Admin {
 	}
 
 	/**
+	 * Creates a missing Apache protection file under the storage lock.
+	 */
+	public function handle_storage_apache(): void {
+		$this->require_cap( Capabilities::MANAGE_SETTINGS );
+		check_admin_referer( 'ahx_dms_storage_apache', 'ahx_dms_nonce' );
+		$lock = $this->plugin->storage()->lock( LOCK_EX );
+		if ( is_wp_error( $lock ) ) {
+			wp_die( esc_html( $lock->get_error_message() ), '', array( 'response' => 409, 'back_link' => true ) );
+		}
+		try {
+			$result = $this->plugin->storage()->create_apache_protection();
+		} finally {
+			flock( $lock, LOCK_UN );
+			fclose( $lock ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the storage lock.
+		}
+		if ( is_wp_error( $result ) ) {
+			wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400, 'back_link' => true ) );
+		}
+		$logged = $this->plugin->audit()->log( AuditLogger::ACTION_SETTINGS_SAVED, 0, 0, array( 'apache_rules_created' => true ) );
+		$this->redirect_with( self::PAGE_SETTINGS, $logged ? 'storage_apache_created' : 'storage_apache_audit_failed' );
+	}
+
+	/**
 	 * Copies registered versions and switches to the selected storage directory.
 	 */
 	public function handle_storage_move(): void {
@@ -1538,6 +1565,8 @@ final class Admin {
 			'settings_saved'            => array( 'success', __( 'Settings saved.', 'ahx-wp-dms' ) ),
 			'settings_audit_failed'     => array( 'warning', __( 'The settings were saved, but their audit entry could not be saved.', 'ahx-wp-dms' ) ),
 			'storage_moved'             => array( 'success', __( 'Storage location changed. Old files remain in the previous location; protect them and update the scanner path.', 'ahx-wp-dms' ) ),
+			'storage_apache_created'    => array( 'warning', __( 'The Apache rules file was created. Its effectiveness must still be verified independently.', 'ahx-wp-dms' ) ),
+			'storage_apache_audit_failed' => array( 'warning', __( 'The Apache rules file was created, but the audit entry could not be saved. Its effectiveness must still be verified independently.', 'ahx-wp-dms' ) ),
 			'field_saved'               => array( 'success', __( 'Field saved.', 'ahx-wp-dms' ) ),
 			'invoice_fields_saved'      => array( 'success', __( 'Invoice fields and their conditional rule were created.', 'ahx-wp-dms' ) ),
 			'field_failed'              => array( 'error', __( 'The field could not be saved. Please check key and label.', 'ahx-wp-dms' ) ),

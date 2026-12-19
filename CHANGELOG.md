@@ -4,6 +4,7 @@ Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 
 ## Nicht veröffentlicht
 ### Verbessert
+- Die Einstellungen zeigen bei erkanntem Apache den Status der `.htaccess` und erlauben das Anlegen einer fehlenden Schutzdatei; eine unabhängige Wirksamkeitsprüfung bleibt erforderlich.
 - Ein Administrator-Dashboard zeigt zentrale Installations- und Serverinformationen.
 - Ein separat zu übertragender Windows-Monitor prüft geplante zentrale Abrufe und protokolliert deren Ergebnisse lokal; Benachrichtigungen sind noch nicht enthalten.
 - Geplante zentrale Mailabrufe zeigen ihren letzten Laufstatus mit Warnung bei überalterten oder möglicherweise unterbrochenen Läufen; parallele Gesamtläufe werden gesperrt.

@@ -11,6 +11,36 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ahx-wp-dms\n"
 
+msgid "The server reports Apache."
+msgstr "Der Server meldet Apache."
+
+msgid "The AHX DMS .htaccess rules are present in the current storage directory."
+msgstr "Die .htaccess-Regeln von AHX DMS sind im aktuellen Ablageverzeichnis vorhanden."
+
+msgid "The .htaccess file is missing from the current storage directory."
+msgstr "Die .htaccess-Datei fehlt im aktuellen Ablageverzeichnis."
+
+msgid "An existing .htaccess differs from the AHX DMS rules and has not been changed. Have its protection checked by the server administrator."
+msgstr "Eine vorhandene .htaccess-Datei weicht von den AHX-DMS-Regeln ab und wurde nicht verändert. Lassen Sie ihre Schutzwirkung durch die Serveradministration prüfen."
+
+msgid "The .htaccess file is not a readable regular file or is a symbolic link. Check it with the server administrator."
+msgstr "Die .htaccess-Datei ist keine lesbare reguläre Datei oder ein symbolischer Link. Prüfen Sie dies mit der Serveradministration."
+
+msgid "The file alone does not prove protection. Verify that Apache applies the rules and that unauthenticated direct access to a harmless test file is denied, including through aliases and subdirectories. Protect old copies and backups separately."
+msgstr "Die Datei allein belegt keinen Schutz. Prüfen Sie, ob Apache die Regeln auswertet und der direkte Zugriff ohne Anmeldung auf eine harmlose Testdatei verweigert wird, auch über Aliase und in Unterverzeichnissen. Schützen Sie alte Kopien und Sicherungen gesondert."
+
+msgid "Create Apache rules file"
+msgstr "Apache-Schutzdatei erstellen"
+
+msgid "Apache was not identified from the server information. Verify storage protection for the actual web server independently."
+msgstr "Anhand der Serverinformationen wurde Apache nicht erkannt. Prüfen Sie den Schutz des Ablageverzeichnisses für den tatsächlich eingesetzten Webserver unabhängig."
+
+msgid "The Apache rules file was created. Its effectiveness must still be verified independently."
+msgstr "Die Apache-Schutzdatei wurde erstellt. Ihre Wirksamkeit muss weiterhin unabhängig geprüft werden."
+
+msgid "The Apache rules file was created, but the audit entry could not be saved. Its effectiveness must still be verified independently."
+msgstr "Die Apache-Schutzdatei wurde erstellt, der Audit-Eintrag konnte jedoch nicht gespeichert werden. Ihre Wirksamkeit muss weiterhin unabhängig geprüft werden."
+
 msgid "Dashboard"
 msgstr "Dashboard"
 

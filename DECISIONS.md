@@ -27,6 +27,8 @@ Der derzeitige Code verwendet `wp-content/uploads/ahx-dms/JJJJ/MM/` mit zufälli
 
 Ein Administrator kann ein vorhandenes leeres Zielverzeichnis wählen. Beim Wechsel werden registrierte Dateiversionen kopiert und mit SHA-256 geprüft; erst danach wird die Einstellung geändert. Eine gemeinsame `flock()`-Sperre koordiniert DMS-Schreibvorgänge und Migration; der Scanner muss separat angehalten werden. Der bisherige Speicher wird nicht automatisch gelöscht. Der neue Speicherort und das Scanner-Eingangsverzeichnis müssen gegen direkten Webzugriff geschützt sein; ein Pfad außerhalb des WordPress-Verzeichnisses ist nicht automatisch außerhalb aller vom Server veröffentlichten Pfade. Vor dem Einsatz ist der tatsächliche Schutz zu prüfen. Die Integration auf dem Zielserver ist noch zu verifizieren.
 
+Die Apache-Regeldatei wird unabhängig von der gemeldeten Serversoftware beim Vorbereiten des Speichers angelegt, sofern sie fehlt. Einstellungen zeigen für gemeldeten Apache den lokalen Dateistatus und erlauben eine nonce- und berechtigungsgeprüfte Nachinstallation unter der Speichersperre; vorhandene Dateien und Symlinks werden nicht überschrieben. Die Erkennung und der Vergleich beweisen weder die Wirksamkeit der Serverregeln noch den Schutz über alternative Pfade. Der Betreiber muss den Zugriff unabhängig prüfen.
+
 ## D-004: ahx_wp_core-Integration
 `ahx_wp_core` darf vorausgesetzt werden, das DMS nutzt dessen Logging (`ahx_wp_core_log`), bleibt aber ohne Core lauffähig (Fallback auf `error_log` nur bei `WP_DEBUG`). Dadurch bleibt das Plugin eigenständig publizierbar.
 

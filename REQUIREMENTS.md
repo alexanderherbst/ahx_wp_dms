@@ -12,6 +12,7 @@ Abgestimmter Funktionsumfang (Befragung vom 05.12.2025). Status: A = abgenommen.
 
 ## R-02 Speicherung & Datenmodell
 - **R-02.1 (A)** Der Speicherort der Dokumente ist in den Einstellungen festlegbar. Er muss gegen direkten Webzugriff geschützt sein; bevorzugt ist ein hierfür geprüftes Verzeichnis außerhalb aller öffentlich erreichbaren Web-Verzeichnisse. Auslieferung erfolgt über den rechtegeprüften Download-Controller.
+- **R-02.1 (Ergänzung)** Bei gemeldetem Apache zeigen die Einstellungen den lokalen `.htaccess`-Status. Fehlende AHX-DMS-Regeln können dort berechtigt angelegt werden; vorhandene abweichende Dateien bleiben unverändert. Die Wirksamkeit der Webserversperre ist unabhängig nachzuweisen.
 - **R-02.4 (A)** Beim Wechsel des Speicherorts werden bestehende Dateien kontrolliert übertragen und überprüft. Bei Fehlern dürfen Dokumente weder verloren gehen noch unzugänglich werden.
 - **R-02.2 (A)** Hybrid-Datenmodell: CPT `ahx_dms_doc` + Postmeta; eigene Tabellen für Versionen, Audit, Volltext, Felddefinitionen.
 - **R-02.3 (A)** SHA-256-Hash je Dateiversion, Duplikat-Hinweis beim Erfassen.

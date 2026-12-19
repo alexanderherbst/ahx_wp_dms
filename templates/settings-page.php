@@ -7,6 +7,8 @@
  * @var array<int, string>   $categories
  * @var string               $inbox_dir
  * @var string               $storage_dir
+ * @var bool                 $apache_reported
+ * @var string               $apache_status
  * @var int[]                $retention_review
  * @var mixed                $mail_pending
  */
@@ -23,6 +25,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<h2><?php esc_html_e( 'Document storage', 'ahx-wp-dms' ); ?></h2>
 	<p><?php esc_html_e( 'Current storage location:', 'ahx-wp-dms' ); ?> <code><?php echo esc_html( $storage_dir ); ?></code></p>
+	<?php if ( $apache_reported ) : ?>
+		<div class="notice notice-warning inline">
+			<p><strong><?php esc_html_e( 'The server reports Apache.', 'ahx-wp-dms' ); ?></strong>
+				<?php if ( 'managed' === $apache_status ) : ?>
+					<?php esc_html_e( 'The AHX DMS .htaccess rules are present in the current storage directory.', 'ahx-wp-dms' ); ?>
+				<?php elseif ( 'missing' === $apache_status ) : ?>
+					<?php esc_html_e( 'The .htaccess file is missing from the current storage directory.', 'ahx-wp-dms' ); ?>
+				<?php elseif ( 'custom' === $apache_status ) : ?>
+					<?php esc_html_e( 'An existing .htaccess differs from the AHX DMS rules and has not been changed. Have its protection checked by the server administrator.', 'ahx-wp-dms' ); ?>
+				<?php else : ?>
+					<?php esc_html_e( 'The .htaccess file is not a readable regular file or is a symbolic link. Check it with the server administrator.', 'ahx-wp-dms' ); ?>
+				<?php endif; ?>
+			</p>
+			<p><?php esc_html_e( 'The file alone does not prove protection. Verify that Apache applies the rules and that unauthenticated direct access to a harmless test file is denied, including through aliases and subdirectories. Protect old copies and backups separately.', 'ahx-wp-dms' ); ?></p>
+			<?php if ( 'missing' === $apache_status ) : ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="ahx_dms_storage_apache" />
+					<?php wp_nonce_field( 'ahx_dms_storage_apache', 'ahx_dms_nonce' ); ?>
+					<?php submit_button( __( 'Create Apache rules file', 'ahx-wp-dms' ), 'secondary', 'submit', false ); ?>
+				</form>
+			<?php endif; ?>
+		</div>
+	<?php else : ?>
+		<div class="notice notice-warning inline"><p><?php esc_html_e( 'Apache was not identified from the server information. Verify storage protection for the actual web server independently.', 'ahx-wp-dms' ); ?></p></div>
+	<?php endif; ?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="ahx_dms_storage_move" />
 		<?php wp_nonce_field( 'ahx_dms_storage_move', 'ahx_dms_nonce' ); ?>
