@@ -202,7 +202,7 @@ final class Admin {
 			array( $this, 'render_personal_mail_page' )
 		);
 		// Hidden detail page (no menu entry).
-		$this->screen_hooks[] = (string) add_submenu_page(
+		$document_hook = add_submenu_page(
 			'',
 			__( 'Document', 'ahx-wp-dms' ),
 			__( 'Document', 'ahx-wp-dms' ),
@@ -210,6 +210,10 @@ final class Admin {
 			self::PAGE_DOCUMENT,
 			array( $this, 'render_document_page' )
 		);
+		if ( false !== $document_hook ) {
+			$this->screen_hooks[] = $document_hook;
+			add_action( 'load-' . $document_hook, array( $this, 'set_document_screen_title' ) );
+		}
 
 		// Taxonomy management links.
 		foreach ( array(
@@ -298,6 +302,16 @@ final class Admin {
 	 * Page rendering
 	 * ------------------------------------------------------------------
 	 */
+
+	/**
+	 * Supplies the title for the hidden document screen before the admin header.
+	 */
+	public function set_document_screen_title(): void {
+		global $title;
+		if ( empty( $title ) ) {
+			$title = __( 'Document', 'ahx-wp-dms' );
+		}
+	}
 
 	/**
 	 * Displays installation details only to site administrators.

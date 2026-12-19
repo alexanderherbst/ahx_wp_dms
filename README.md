@@ -1,6 +1,6 @@
 # AHX DMS
 
-**Version:** v1.2.0
+**Version:** v1.2.1
 **Autor:** Alexander Herbst
 **Lizenz:** GPL-2.0-or-later
 **Voraussetzungen:** WordPress ≥ 7.0, PHP ≥ 8.3 (mit `zip`, `mbstring`, `fileinfo`; `sodium` für E-Mail-Abruf), MySQL ≥ 8.0 / MariaDB ≥ 10.6

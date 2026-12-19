@@ -3,6 +3,9 @@
 Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 
 ## Nicht veröffentlicht
+### Behoben
+- Die versteckte Dokumentdetailseite setzt ihren Titel vor dem WordPress-Admin-Header und vermeidet dadurch PHP-Deprecated- und Folge-Warnungen.
+
 ### Verbessert
 - Die Einstellungen zeigen bei erkanntem Apache den Status der `.htaccess` und erlauben das Anlegen einer fehlenden Schutzdatei; eine unabhängige Wirksamkeitsprüfung bleibt erforderlich.
 - Ein Administrator-Dashboard zeigt zentrale Installations- und Serverinformationen.
