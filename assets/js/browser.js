@@ -382,7 +382,8 @@
 			previewMessage.hidden = false;
 			previewMessage.textContent = doc ? strings.previewUnavailable : strings.previewSelect;
 			const version = doc && doc.latest_version;
-			if ( version && [ 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' ].includes( version.mime_type ) ) {
+			const isEmail = version && typeof version.original_filename === 'string' && /\.eml$/i.test( version.original_filename );
+			if ( version && ( isEmail || [ 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' ].includes( version.mime_type ) ) ) {
 				let url;
 				let base;
 				try {
@@ -401,7 +402,7 @@
 					previewMessage.textContent = strings.previewInvalid;
 					return;
 				}
-				if ( version.mime_type === 'application/pdf' ) {
+				if ( ! isEmail && version.mime_type === 'application/pdf' ) {
 					previewMessage.textContent = strings.previewLoading;
 					previewController = new AbortController();
 					fetch( url.href, { credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: previewController.signal } )

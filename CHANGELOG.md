@@ -7,6 +7,7 @@ Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 - Die versteckte Dokumentdetailseite setzt ihren Titel vor dem WordPress-Admin-Header und vermeidet dadurch PHP-Deprecated- und Folge-Warnungen.
 
 ### Verbessert
+- EML-Dateien werden im Frontend als geschützte Textvorschau mit ausgewählten Kopfzeilen und Anhangsnamen angezeigt; der Originaldownload bleibt erhalten.
 - Die Einstellungen zeigen bei erkanntem Apache den Status der `.htaccess` und erlauben das Anlegen einer fehlenden Schutzdatei; eine unabhängige Wirksamkeitsprüfung bleibt erforderlich.
 - Ein Administrator-Dashboard zeigt zentrale Installations- und Serverinformationen.
 - Ein separat zu übertragender Windows-Monitor prüft geplante zentrale Abrufe und protokolliert deren Ergebnisse lokal; Benachrichtigungen sind noch nicht enthalten.

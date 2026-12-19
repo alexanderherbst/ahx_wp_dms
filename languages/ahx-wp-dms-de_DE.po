@@ -11,6 +11,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ahx-wp-dms\n"
 
+msgid "To"
+msgstr "An"
+
+msgid "Attachments:"
+msgstr "Anhänge:"
+
+msgid "The e-mail preview could not be read."
+msgstr "Die E-Mail-Vorschau konnte nicht gelesen werden."
+
+msgid "This e-mail is too large for the preview. Download the original file to view it."
+msgstr "Diese E-Mail ist für die Vorschau zu groß. Laden Sie die Originaldatei herunter, um sie anzusehen."
+
+msgid "The e-mail could not be fully interpreted. The preview may be incomplete; download the original to check it."
+msgstr "Die E-Mail konnte nicht vollständig verarbeitet werden. Die Vorschau ist möglicherweise unvollständig; laden Sie zur Prüfung das Original herunter."
+
+msgid "No readable message text is available."
+msgstr "Es ist kein lesbarer Nachrichtentext verfügbar."
+
 msgid "The server reports Apache."
 msgstr "Der Server meldet Apache."
 

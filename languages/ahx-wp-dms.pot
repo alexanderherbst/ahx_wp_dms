@@ -337,6 +337,10 @@ msgstr ""
 msgid "Attachments only (whole e-mail when none)"
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:70
+msgid "Attachments:"
+msgstr ""
+
 #: includes/Admin/Admin.php:174
 #: includes/Admin/Admin.php:175
 #: templates/audit-page.php:20
@@ -704,6 +708,7 @@ msgstr ""
 msgid "Database server version"
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:53
 #: includes/Privacy.php:130
 #: includes/Privacy.php:370
 #: templates/audit-page.php:44
@@ -1162,9 +1167,9 @@ msgstr ""
 msgid "File is too large."
 msgstr ""
 
-#: includes/Storage/DownloadController.php:90
-#: includes/Storage/DownloadController.php:96
-#: includes/Storage/DownloadController.php:101
+#: includes/Storage/DownloadController.php:91
+#: includes/Storage/DownloadController.php:97
+#: includes/Storage/DownloadController.php:102
 msgid "File not found."
 msgstr ""
 
@@ -1259,6 +1264,7 @@ msgstr ""
 msgid "For a payment status field, use the stored value open, partial or paid."
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:51
 #: templates/personal-mail-page.php:31
 #: templates/personal-mail-page.php:63
 msgid "From"
@@ -1708,6 +1714,10 @@ msgstr ""
 msgid "No proposed paths; existing automatic assignments would be preserved."
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:67
+msgid "No readable message text is available."
+msgstr ""
+
 #: templates/mailboxes-page.php:45
 msgid "No scheduled mail run has been recorded yet."
 msgstr ""
@@ -2155,7 +2165,7 @@ msgstr ""
 msgid "Search documents"
 msgstr ""
 
-#: includes/Storage/DownloadController.php:84
+#: includes/Storage/DownloadController.php:85
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
@@ -2318,6 +2328,7 @@ msgstr ""
 msgid "Stored encrypted. Leave empty to keep the current password."
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:50
 #: templates/personal-mail-page.php:32
 #: templates/personal-mail-page.php:64
 msgid "Subject"
@@ -2644,8 +2655,16 @@ msgstr ""
 msgid "The document was uploaded, but the folder assignment or its confirmation failed. Check the folder or All documents before retrying; do not upload it again."
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:45
+msgid "The e-mail could not be fully interpreted. The preview may be incomplete; download the original to check it."
+msgstr ""
+
 #: templates/browser.php:202
 msgid "The e-mail could not be moved to the trash, or the result is uncertain. Check the trash before retrying."
+msgstr ""
+
+#: includes/Mail/MessagePreview.php:37
+msgid "The e-mail preview could not be read."
 msgstr ""
 
 #: templates/browser.php:201
@@ -3197,6 +3216,11 @@ msgstr ""
 msgid "This document type changed. Reload the page before saving."
 msgstr ""
 
+#: includes/Mail/MessagePreview.php:32
+#: includes/Mail/MessagePreview.php:40
+msgid "This e-mail is too large for the preview. Download the original file to view it."
+msgstr ""
+
 #: templates/document-edit-page.php:98
 msgid "This is a read-only preview. It does not create folders or change document assignments."
 msgstr ""
@@ -3235,6 +3259,10 @@ msgstr ""
 
 #: templates/types-page.php:187
 msgid "Title template"
+msgstr ""
+
+#: includes/Mail/MessagePreview.php:52
+msgid "To"
 msgstr ""
 
 #: includes/Admin/Admin.php:1558
@@ -3410,7 +3438,7 @@ msgstr ""
 msgid "You are not allowed to create private documents."
 msgstr ""
 
-#: includes/Storage/DownloadController.php:79
+#: includes/Storage/DownloadController.php:80
 msgid "You are not allowed to download this file."
 msgstr ""
 

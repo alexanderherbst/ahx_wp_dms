@@ -8,6 +8,7 @@
 namespace AHX\DMS\Storage;
 
 use AHX\DMS\Audit\AuditLogger;
+use AHX\DMS\Mail\MessagePreview;
 use AHX\DMS\Plugin;
 use AHX\DMS\Security\Capabilities;
 
@@ -101,11 +102,24 @@ final class DownloadController {
 			wp_die( esc_html__( 'File not found.', 'ahx-wp-dms' ), 404 );
 		}
 
+		$email_preview = null;
+		if ( $inline_requested && 'eml' === strtolower( pathinfo( (string) $version['file_path'], PATHINFO_EXTENSION ) ) ) {
+			$email_preview = ( new MessagePreview() )->render( $absolute );
+			if ( is_wp_error( $email_preview ) ) {
+				$error_data = $email_preview->get_error_data();
+				wp_die(
+					esc_html( $email_preview->get_error_message() ),
+					'',
+					array( 'response' => is_array( $error_data ) ? (int) ( $error_data['status'] ?? 500 ) : 500 )
+				);
+			}
+		}
+
 		$disposition = $inline_requested ? 'inline' : 'attachment';
 		// Only known-safe types may render inline; everything else is forced to download.
 		$inline_safe = array( 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' );
 		$mime        = (string) $version['mime_type'];
-		if ( 'inline' === $disposition && ! in_array( $mime, $inline_safe, true ) ) {
+		if ( 'inline' === $disposition && null === $email_preview && ! in_array( $mime, $inline_safe, true ) ) {
 			$disposition = 'attachment';
 		}
 
@@ -123,6 +137,13 @@ final class DownloadController {
 
 		nocache_headers();
 		header( 'X-Content-Type-Options: nosniff' );
+		if ( null !== $email_preview ) {
+			header( 'Content-Type: text/plain; charset=UTF-8' );
+			header( 'Content-Length: ' . strlen( $email_preview ) );
+			header( 'Content-Disposition: inline; filename="email-preview.txt"' );
+			echo $email_preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Served as text/plain with nosniff and a restrictive CSP.
+			exit;
+		}
 		header( 'Content-Type: ' . $mime );
 		header( 'Content-Length: ' . (string) filesize( $absolute ) );
 		header( "Content-Disposition: {$disposition}; filename=\"{$filename}\"" );
