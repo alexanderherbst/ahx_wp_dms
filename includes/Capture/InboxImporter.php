@@ -44,12 +44,18 @@ final class InboxImporter {
 	 * @return array{imported: int, failed: int, skipped: int}
 	 */
 	public function run(): array {
-		$dir    = $this->plugin->storage()->inbox_dir();
 		$result = array(
 			'imported' => 0,
 			'failed'   => 0,
 			'skipped'  => 0,
 		);
+		$locked = $this->plugin->storage()->begin_write();
+		if ( is_wp_error( $locked ) ) {
+			$this->plugin->log( 'warning', $locked->get_error_message() );
+			$result['failed'] = 1;
+			return $result;
+		}
+		$dir = $this->plugin->storage()->inbox_dir();
 		if ( ! is_dir( $dir ) || ! is_readable( $dir ) ) {
 			return $result;
 		}

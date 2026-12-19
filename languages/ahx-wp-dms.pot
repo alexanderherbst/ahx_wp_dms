@@ -11,112 +11,292 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: ahx-wp-dms\n"
 
-#: includes/Admin/Admin.php:663
+#: includes/Admin/Admin.php:1473
 #. translators: 1: succeeded count, 2: failed count
 msgid "%1$d document(s) captured, %2$d failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:677
+#: includes/Admin/Admin.php:1504
 #. translators: 1: succeeded count, 2: failed count
 msgid "%1$d file(s) imported, %2$d failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:662
+#: includes/Admin/Admin.php:1472
 #. translators: %d: number of documents
 msgid "%d document(s) captured successfully."
 msgstr ""
 
-#: templates/settings-page.php:29
+#: templates/settings-page.php:105
 #. translators: %d: number of documents
 msgid "%d document(s) have passed their retention date and can be reviewed for deletion."
 msgstr ""
 
-#: includes/Admin/Admin.php:676
+#: includes/Admin/Admin.php:1503
 #. translators: %d: number of documents
 msgid "%d file(s) imported."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:332
+#: templates/browser.php:133
+msgid "(Shared documents only)"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:382
 msgid "(no title)"
 msgstr ""
 
-#: templates/settings-page.php:170
+#: templates/browser.php:14
+#: templates/document-edit-page.php:200
+msgid "* Required field"
+msgstr ""
+
+#: templates/settings-page.php:199
 msgid "0 disables the automatic retention period for new documents."
+msgstr ""
+
+#: templates/mailboxes-page.php:92
+msgid "A bearer secret is configured."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:119
+#: includes/Storage/StorageMigration.php:130
+#: includes/Storage/StorageMigration.php:135
+#: includes/Storage/StorageMigration.php:142
+msgid "A document could not be copied. The storage location was not changed."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:115
+msgid "A document failed its integrity check. The storage location was not changed."
+msgstr ""
+
+#: includes/Admin/Admin.php:1136
+#: includes/Domain/DocumentRepository.php:217
+#: includes/Domain/DocumentRepository.php:221
+#: includes/Domain/DocumentTypeRules.php:161
+#: includes/Domain/DocumentTypeRules.php:182
+#: includes/Domain/DocumentTypeRules.php:193
+msgid "A document field has an invalid value."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:85
+msgid "A document type field rule is missing."
 msgstr ""
 
 #: includes/Domain/FieldRepository.php:71
 msgid "A field with this key already exists."
 msgstr ""
 
-#: includes/Admin/Admin.php:86
-#: includes/Admin/Admin.php:87
+#: includes/Domain/FilingService.php:445
+#: includes/Domain/FilingService.php:452
+msgid "A filing rule refers to a folder that is not available for shared documents."
+msgstr ""
+
+#: includes/Domain/FilingPreview.php:91
+msgid "A filing rule refers to a folder that is not available to you."
+msgstr ""
+
+#: includes/Domain/FilingService.php:495
+msgid "A folder path could not be created. Check its name and existing folder visibility."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:265
+msgid "A folder used as an automatic filing root cannot be deleted."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:111
+msgid "A registered document file is missing or unreadable. The storage location was not changed."
+msgstr ""
+
+#: includes/Admin/Admin.php:114
+#: includes/Admin/Admin.php:115
 msgid "AHX DMS"
 msgstr ""
 
-#: templates/settings-page.php:21
+#: templates/settings-page.php:22
 msgid "AHX DMS Settings"
 msgstr ""
 
 #: includes/Privacy.php:51
-#: includes/Privacy.php:65
-#: includes/Privacy.php:92
+#: includes/Privacy.php:73
+#: includes/Privacy.php:109
+#: includes/Privacy.php:126
 msgid "AHX DMS audit log"
 msgstr ""
 
-#: includes/Privacy.php:100
+#: includes/Plugin.php:221
+#: includes/Setup/Activator.php:29
+msgid "AHX DMS could not update its database tables. Check the database permissions and server logs."
+msgstr ""
+
+#: includes/Privacy.php:59
+#: includes/Privacy.php:81
+#: includes/Privacy.php:329
+#: includes/Privacy.php:346
+msgid "AHX DMS message reservations"
+msgstr ""
+
+#: includes/Privacy.php:55
+#: includes/Privacy.php:77
+#: includes/Privacy.php:256
+msgid "AHX DMS personal mailbox"
+msgstr ""
+
+#: includes/Privacy.php:134
 #: templates/audit-page.php:27
 #: templates/audit-page.php:46
-#: templates/document-edit-page.php:199
+#: templates/document-edit-page.php:391
 msgid "Action"
 msgstr ""
 
-#: templates/document-edit-page.php:163
+#: templates/document-edit-page.php:355
 #: templates/fields-page.php:31
+#: templates/mailboxes-page.php:117
 msgid "Actions"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:210
+#: includes/Admin/DocumentsListTable.php:242
 #: templates/fields-page.php:30
-#: templates/fields-page.php:97
+#: templates/fields-page.php:135
 msgid "Active"
 msgstr ""
 
-#: templates/fields-page.php:59
-#: templates/fields-page.php:106
+#: templates/browser.php:188
+msgid "Active filters:"
+msgstr ""
+
+#: templates/browser.php:145
+msgid "Add assignment"
+msgstr ""
+
+#: templates/mailboxes-page.php:155
+msgid "Add central mailbox"
+msgstr ""
+
+#: templates/browser.php:133
+msgid "Add correspondent by name"
+msgstr ""
+
+#: templates/types-page.php:159
+#: templates/types-page.php:172
+msgid "Add document type"
+msgstr ""
+
+#: templates/fields-page.php:86
+#: templates/fields-page.php:144
 msgid "Add field"
 msgstr ""
 
-#: templates/settings-page.php:147
+#: templates/types-page.php:106
+msgid "Add filing rule"
+msgstr ""
+
+#: templates/types-page.php:108
+msgid "Add folder level"
+msgstr ""
+
+#: templates/browser.php:144
+msgid "Add to folder"
+msgstr ""
+
+#: templates/browser.php:111
+msgid "Additional fields"
+msgstr ""
+
+#: templates/settings-page.php:77
+msgid "After an interrupted import, check the document storage for leftover mail temporary files. Stop mail processing before removing them."
+msgstr ""
+
+#: templates/settings-page.php:85
+msgid "After checking this message"
+msgstr ""
+
+#: includes/Privacy.php:247
+#: templates/mailboxes-page.php:202
+#: templates/personal-mail-page.php:148
 msgid "After fetching"
+msgstr ""
+
+#: templates/browser.php:49
+#: templates/browser.php:50
+#: templates/browser.php:51
+#: templates/browser.php:54
+msgid "All"
 msgstr ""
 
 #: templates/audit-page.php:29
 msgid "All actions"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:235
+#: templates/types-page.php:102
+msgid "All assigned correspondents"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:280
 msgid "All categories"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:236
+#: includes/Admin/DocumentsListTable.php:281
 msgid "All correspondents"
 msgstr ""
 
-#: templates/settings-page.php:47
-#: templates/settings-page.php:50
+#: templates/browser.php:21
+#: templates/browser.php:41
+#: templates/browser.php:165
+msgid "All documents"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:285
+msgid "All filing statuses"
+msgstr ""
+
+#: templates/mailboxes-page.php:29
+msgid "All mailboxes share one review lock. If an import needs review, all fetches and changes to these mailboxes pause until the review is resolved in the general settings. Configure each mailbox only once to reduce duplicate imports."
+msgstr ""
+
+#: templates/personal-mail-page.php:51
+msgid "All messages"
+msgstr ""
+
+#: templates/settings-page.php:87
+msgid "Allow this message to be imported again. This can create duplicates."
+msgstr ""
+
+#: templates/settings-page.php:135
+#: templates/settings-page.php:138
 msgid "Allowed file types"
 msgstr ""
 
-#: templates/settings-page.php:178
+#: templates/settings-page.php:207
 msgid "Also store the IP address in audit entries (privacy-relevant)"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:63
-#: templates/document-edit-page.php:70
+#: includes/Admin/DocumentsListTable.php:65
+#: templates/browser.php:104
+#: templates/document-edit-page.php:236
+#: templates/types-page.php:24
 msgid "Amount"
 msgstr ""
 
-#: templates/settings-page.php:164
+#: includes/Domain/FilingService.php:344
+msgid "An earlier automatic folder assignment could not be verified. No folder assignments were changed."
+msgstr ""
+
+#: templates/settings-page.php:78
+msgid "An interrupted import can also leave stored files without a document record. Check references and backups before removing any files."
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:159
+msgid "An invoice field key is already in use by a field, document value or type rule. No fields were changed."
+msgstr ""
+
+#: templates/settings-page.php:188
+msgid "Applies to all central mailboxes. Earlier imports are not recognized. If the server does not supply a valid UIDVALIDITY, messages are imported without this protection and a warning is recorded. Disabling protection permits repeat imports."
+msgstr ""
+
+#: templates/types-page.php:135
+msgid "Archived e-mails needing filing attention"
+msgstr ""
+
+#: templates/settings-page.php:193
 msgid "Archiving & privacy"
 msgstr ""
 
@@ -124,38 +304,121 @@ msgstr ""
 msgid "Assign category to new uploads:"
 msgstr ""
 
-#: templates/settings-page.php:141
+#: templates/browser.php:52
+msgid "Assigned to a folder"
+msgstr ""
+
+#: includes/Rest/Api.php:723
+msgid "Assignments are busy. Please try again later."
+msgstr ""
+
+#: templates/personal-mail-page.php:34
+msgid "Attachments"
+msgstr ""
+
+#: templates/mailboxes-page.php:196
+#: templates/personal-mail-page.php:145
 msgid "Attachments only (whole e-mail when none)"
 msgstr ""
 
-#: includes/Admin/Admin.php:128
-#: includes/Admin/Admin.php:129
+#: includes/Admin/Admin.php:164
+#: includes/Admin/Admin.php:165
 #: templates/audit-page.php:20
 msgid "Audit Log"
 msgstr ""
 
-#: templates/settings-page.php:174
+#: templates/settings-page.php:203
 msgid "Audit log"
 msgstr ""
 
-#: includes/Privacy.php:136
+#: includes/Privacy.php:186
 msgid "Audit log entries were anonymized (actions are kept for traceability without the user reference)."
 msgstr ""
 
-#: includes/Rest/Api.php:170
+#: includes/Rest/Api.php:292
+#: includes/Rest/Api.php:305
+#: includes/Rest/FolderApi.php:121
 msgid "Authentication required."
 msgstr ""
 
-#: templates/document-edit-page.php:32
+#: templates/document-edit-page.php:145
+msgid "Automatic assignment suppressed by a manual removal. A manual assignment, if any, remains unaffected."
+msgstr ""
+
+#: templates/mailboxes-page.php:116
+#: templates/mailboxes-page.php:168
+msgid "Automatic fetch"
+msgstr ""
+
+#: includes/Admin/Admin.php:1479
+msgid "Automatic filing could not be completed. Review the document and its folders."
+msgstr ""
+
+#: includes/Domain/FilingService.php:50
+msgid "Automatic filing failed and its attention status could not be recorded. Check the document and its folders."
+msgstr ""
+
+#: templates/document-edit-page.php:66
+msgid "Automatic filing is not applied to private documents yet. No automatic folder assignments were changed."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:286
+#: includes/Admin/DocumentsListTable.php:384
+msgid "Automatic filing needs attention"
+msgstr ""
+
+#: templates/document-edit-page.php:69
+msgid "Automatic filing needs attention. Review the preview, correct the issue, then run reconciliation again."
+msgstr ""
+
+#: templates/document-edit-page.php:97
+msgid "Automatic filing preview"
+msgstr ""
+
+#: templates/types-page.php:194
+msgid "Automatic filing rules"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:283
+msgid "Automatic filing status"
+msgstr ""
+
+#: includes/Domain/FilingService.php:62
+msgid "Automatic filing was applied, but its attention status could not be cleared. Check the document before retrying."
+msgstr ""
+
+#: includes/Domain/FilingService.php:418
+#: includes/Domain/FilingService.php:425
+msgid "Automatic filing was applied, but its audit entry could not be saved. Contact an administrator before retrying."
+msgstr ""
+
+#: includes/Admin/Admin.php:1477
+msgid "Automatic filing was checked for this document."
+msgstr ""
+
+#: templates/browser.php:93
+msgid "Back to document"
+msgstr ""
+
+#: templates/browser.php:88
+#: templates/browser.php:155
+msgid "Back to document list"
+msgstr ""
+
+#: templates/document-edit-page.php:45
 msgid "Back to documents"
 msgstr ""
 
-#: includes/Admin/Admin.php:105
-#: templates/settings-page.php:44
+#: templates/mailboxes-page.php:220
+msgid "Cancel"
+msgstr ""
+
+#: includes/Admin/Admin.php:133
+#: templates/settings-page.php:132
 msgid "Capture"
 msgstr ""
 
-#: includes/Admin/Admin.php:104
+#: includes/Admin/Admin.php:132
 #: templates/upload-page.php:16
 msgid "Capture Documents"
 msgstr ""
@@ -164,60 +427,236 @@ msgstr ""
 msgid "Capture new"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:65
-#: templates/document-edit-page.php:162
+#: includes/Admin/DocumentsListTable.php:67
+#: templates/document-edit-page.php:354
 msgid "Captured"
 msgstr ""
 
-#: includes/Admin/Admin.php:154
-#: templates/document-edit-page.php:82
+#: includes/Admin/Admin.php:206
+#: templates/browser.php:122
+#: templates/document-edit-page.php:90
+#: templates/document-edit-page.php:250
 msgid "Categories"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:60
-#: templates/upload-page.php:62
+#: templates/browser.php:119
+msgid "Categories, tags and folder assignments"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:62
+#: templates/browser.php:49
+#: templates/types-page.php:90
+#: templates/upload-page.php:69
 msgid "Category"
 msgstr ""
 
-#: templates/upload-page.php:52
+#: templates/browser.php:121
+msgid "Category assignments"
+msgstr ""
+
+#: includes/Admin/Admin.php:1520
+msgid "Central mailbox removed."
+msgstr ""
+
+#: includes/Admin/Admin.php:1519
+msgid "Central mailbox saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:180
+#: includes/Admin/Admin.php:181
+#: templates/mailboxes-page.php:28
+msgid "Central mailboxes"
+msgstr ""
+
+#: includes/Domain/PrimaryCorrespondent.php:206
+msgid "Change or clear the primary correspondent before removing its assignment."
+msgstr ""
+
+#: templates/browser.php:187
+msgid "Changes in hidden fields were not saved. Switch back to their document type to review them."
+msgstr ""
+
+#: templates/document-edit-page.php:77
+msgid "Check and apply filing rules for this document without changing its metadata."
+msgstr ""
+
+#: templates/settings-page.php:76
+msgid "Check the mailbox and the DMS, including the trash, for already imported parts. Before resuming, resolve the message in the mailbox or ensure that importing it again is safe. A retry can create duplicates."
+msgstr ""
+
+#: includes/Domain/DocumentTypes.php:115
+msgid "Choose an existing folder visible to you as the automatic filing root."
+msgstr ""
+
+#: templates/settings-page.php:31
+msgid "Choose an existing, empty, writable directory outside every publicly served path. Verify that aliases, other sites and backups cannot expose it. The check cannot detect every web server configuration."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:120
+msgid "Choose two enabled custom fields and an existing selection option for the conditional requirement."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:124
+#: includes/Domain/DocumentTypeRules.php:129
+msgid "Choose two enabled custom fields and existing selection options for the conditional requirement."
+msgstr ""
+
+#: templates/upload-page.php:59
 msgid "Classic upload form (no JavaScript required)"
 msgstr ""
 
-#: templates/document-edit-page.php:97
+#: templates/document-edit-page.php:265
 msgid "Comma separated. New names are created automatically."
 msgstr ""
 
-#: templates/settings-page.php:140
+#: includes/Domain/DocumentTypeRules.php:187
+#: includes/Domain/DocumentTypeRules.php:211
+msgid "Complete all required fields for the selected document type."
+msgstr ""
+
+#: templates/mailboxes-page.php:195
+#: templates/personal-mail-page.php:146
 msgid "Complete e-mail and attachments separately"
 msgstr ""
 
-#: templates/settings-page.php:142
+#: templates/mailboxes-page.php:197
 msgid "Complete e-mail only (.eml)"
 msgstr ""
 
-#: templates/settings-page.php:156
-msgid "Connection"
+#: includes/Privacy.php:374
+msgid "Completed at"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:59
-#: includes/Domain/PostTypes.php:102
+#: includes/Privacy.php:427
+msgid "Completed message reservations were removed; these messages can be imported again."
+msgstr ""
+
+#: templates/types-page.php:238
+msgid "Conditional required field"
+msgstr ""
+
+#: includes/Admin/Admin.php:902
+msgid "Configure a scheduled HTTPS POST request in cron-job.org. Never put the secret in the URL."
+msgstr ""
+
+#: templates/mailboxes-page.php:90
+msgid "Configure cron-job.org to send HTTPS POST requests to this endpoint with the header Authorization: Bearer <secret>. The secret is displayed only once; store it securely. The endpoint processes enabled central mailboxes and is limited to one request per minute."
+msgstr ""
+
+#: includes/Mail/PersonalMailbox.php:268
+msgid "Configure your personal mailbox first."
+msgstr ""
+
+#: templates/mailboxes-page.php:109
+msgid "Configured mailboxes"
+msgstr ""
+
+#: templates/mailboxes-page.php:145
+#: templates/personal-mail-page.php:169
+msgid "Confirm removal"
+msgstr ""
+
+#: templates/mailboxes-page.php:104
+msgid "Confirm revocation"
+msgstr ""
+
+#: includes/Admin/Admin.php:1234
+msgid "Confirm that the destination is private and the scanner is stopped."
+msgstr ""
+
+#: includes/Admin/Admin.php:730
+#: includes/Admin/Admin.php:806
+msgid "Confirm that the mailbox should be removed."
+msgstr ""
+
+#: templates/types-page.php:146
+msgid "Continue automatic filing reconciliation"
+msgstr ""
+
+#: templates/settings-page.php:34
+msgid "Copy files and change storage location"
+msgstr ""
+
+#: includes/Admin/Admin.php:899
+msgid "Copy this bearer secret now. It is shown only once; generating another secret revokes this one."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:61
+#: includes/Domain/PostTypes.php:121
+#: templates/browser.php:51
+#: templates/browser.php:191
+#: templates/types-page.php:89
 msgid "Correspondent"
 msgstr ""
 
-#: includes/Admin/Admin.php:156
-#: includes/Domain/PostTypes.php:101
-#: templates/document-edit-page.php:94
+#: templates/browser.php:131
+msgid "Correspondent assignments"
+msgstr ""
+
+#: includes/Admin/Admin.php:208
+#: includes/Domain/PostTypes.php:120
+#: templates/browser.php:132
+#: templates/document-edit-page.php:89
+#: templates/document-edit-page.php:262
 msgid "Correspondents"
 msgstr ""
 
-#: templates/document-edit-page.php:73
+#: templates/types-page.php:101
+msgid "Correspondents to use"
+msgstr ""
+
+#: templates/browser.php:29
+msgid "Create in selected folder"
+msgstr ""
+
+#: templates/types-page.php:165
+msgid "Create invoice payment fields and require the settlement date for partial or full payment. Existing field keys and conditions are not overwritten."
+msgstr ""
+
+#: templates/browser.php:105
+#: templates/document-edit-page.php:242
+#: templates/types-page.php:25
 msgid "Currency"
 msgstr ""
 
-#: includes/Admin/Admin.php:120
-#: includes/Admin/Admin.php:121
+#: templates/settings-page.php:25
+msgid "Current storage location:"
+msgstr ""
+
+#: includes/Admin/Admin.php:148
+#: includes/Admin/Admin.php:149
 #: templates/fields-page.php:19
 msgid "Custom Fields"
+msgstr ""
+
+#: includes/Domain/FilingPreview.php:52
+msgid "Custom field definitions could not be loaded."
+msgstr ""
+
+#: includes/Domain/FilingService.php:242
+msgid "Custom field definitions could not be loaded. No folder assignments were changed."
+msgstr ""
+
+#: includes/Admin/Admin.php:1283
+#: includes/Admin/Admin.php:1320
+#: includes/Domain/DocumentTypes.php:241
+#: includes/Domain/FieldRepository.php:111
+msgid "Custom field not found."
+msgstr ""
+
+#: templates/types-page.php:166
+msgid "Custom fields are available to all documents by default. Hide them in other document types if needed."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:230
+#: includes/Domain/DocumentRepository.php:312
+#: includes/Domain/DocumentTypes.php:96
+#: includes/Domain/DocumentTypes.php:230
+#: includes/Domain/FieldRepository.php:108
+#: includes/Domain/InvoiceFieldSetup.php:96
+#: includes/Domain/InvoiceFieldSetup.php:111
+#: includes/Rest/Api.php:1046
+msgid "Custom fields could not be loaded."
 msgstr ""
 
 #: includes/Security/Capabilities.php:53
@@ -228,19 +667,30 @@ msgstr ""
 msgid "DMS User"
 msgstr ""
 
-#: includes/Privacy.php:96
+#: templates/types-page.php:100
+msgid "Data source"
+msgstr ""
+
+#: includes/Privacy.php:130
+#: includes/Privacy.php:370
 #: templates/audit-page.php:44
-#: templates/document-edit-page.php:197
-#: templates/fields-page.php:82
+#: templates/document-edit-page.php:389
+#: templates/fields-page.php:113
 #: templates/import-page.php:52
+#: templates/personal-mail-page.php:30
+#: templates/personal-mail-page.php:62
 msgid "Date"
 msgstr ""
 
-#: templates/settings-page.php:82
+#: templates/types-page.php:233
+msgid "Default"
+msgstr ""
+
+#: templates/settings-page.php:170
 msgid "Default category for imported files:"
 msgstr ""
 
-#: templates/settings-page.php:167
+#: templates/settings-page.php:196
 msgid "Default retention period (years)"
 msgstr ""
 
@@ -248,114 +698,269 @@ msgstr ""
 msgid "Define additional index fields that appear on every document."
 msgstr ""
 
-#: templates/fields-page.php:49
+#: templates/fields-page.php:76
 msgid "Delete"
 msgstr ""
 
-#: templates/settings-page.php:187
-msgid "Delete ALL documents, files and settings when the plugin is uninstalled"
+#: templates/settings-page.php:216
+msgid "Delete documents, registered files and settings when the plugin is uninstalled. Old copies and inbox files are not removed."
 msgstr ""
 
-#: templates/settings-page.php:151
+#: templates/mailboxes-page.php:205
+#: templates/personal-mail-page.php:152
 msgid "Delete message from mailbox"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:90
-#: includes/Admin/DocumentsListTable.php:326
+#: includes/Admin/DocumentsListTable.php:92
+#: includes/Admin/DocumentsListTable.php:377
 msgid "Delete permanently"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:325
+#: templates/browser.php:37
+msgid "Delete selected empty folder"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:376
 msgid "Delete this document permanently?"
 msgstr ""
 
-#: templates/fields-page.php:48
+#: templates/browser.php:194
+msgid "Delete this empty folder?"
+msgstr ""
+
+#: templates/fields-page.php:75
 msgid "Delete this field definition? Stored document values remain."
 msgstr ""
 
+#: templates/mailboxes-page.php:209
+msgid "Deletion requires UIDPLUS. Moving uses UID MOVE or a UIDPLUS-safe copy and delete; check both folders after any failed operation."
+msgstr ""
+
+#: includes/Privacy.php:146
 #: templates/audit-page.php:48
+#: templates/personal-mail-page.php:65
 msgid "Details"
 msgstr ""
 
-#: includes/Admin/Admin.php:145
-#: includes/Admin/Admin.php:146
-#: includes/Domain/PostTypes.php:35
+#: templates/mailboxes-page.php:30
+msgid "Directly matching additional mailboxes are rejected, including disabled ones. A disabled original central mailbox does not block another mailbox, but cannot be fetched manually or enabled while a matching additional mailbox exists. Server and account aliases cannot be detected automatically."
+msgstr ""
+
+#: includes/Mail/MailboxSettings.php:69
+msgid "Disable automatic mail fetch and leave the password empty before removing the stored password."
+msgstr ""
+
+#: templates/mailboxes-page.php:125
+msgid "Disabled"
+msgstr ""
+
+#: includes/Admin/Admin.php:197
+#: includes/Admin/Admin.php:198
+#: includes/Domain/PostTypes.php:36
 #: templates/audit-page.php:47
 msgid "Document"
 msgstr ""
 
-#: includes/Domain/PostTypes.php:64
+#: includes/Domain/DocumentRepository.php:192
+#. translators: 1: document ID, 2: filing error message
+msgid "Document #%1$d was saved, but automatic filing could not be completed: %2$s"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:83
 msgid "Document Categories"
 msgstr ""
 
-#: includes/Domain/PostTypes.php:65
+#: includes/Domain/PostTypes.php:84
 msgid "Document Category"
 msgstr ""
 
-#: includes/Privacy.php:104
+#: includes/Privacy.php:138
 #: templates/audit-page.php:25
 msgid "Document ID"
 msgstr ""
 
-#: includes/Domain/PostTypes.php:84
+#: templates/browser.php:183
+msgid "Document ID:"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:103
 msgid "Document Tag"
 msgstr ""
 
-#: includes/Domain/PostTypes.php:83
+#: includes/Domain/PostTypes.php:102
 msgid "Document Tags"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:61
-#: templates/document-edit-page.php:62
+#: templates/browser.php:13
+msgid "Document archive"
+msgstr ""
+
+#: includes/Security/DocumentAccessPolicy.php:228
+msgid "Document counts could not be loaded. Please try again later."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:63
+#: templates/browser.php:102
+#: templates/browser.php:190
+#: templates/document-edit-page.php:84
+#: templates/document-edit-page.php:228
+#: templates/types-page.php:22
+#: templates/types-page.php:36
 msgid "Document date"
 msgstr ""
 
-#: includes/Admin/Admin.php:670
+#: includes/Admin/Admin.php:1493
 msgid "Document deleted permanently."
 msgstr ""
 
-#: includes/Admin/Admin.php:668
+#: templates/browser.php:86
+msgid "Document details"
+msgstr ""
+
+#: includes/Rest/Api.php:733
+#: includes/Rest/Api.php:749
+#: includes/Rest/Api.php:774
+#: includes/Rest/Api.php:792
+#: includes/Rest/Api.php:1023
+#: includes/Security/DocumentAccessPolicy.php:133
+msgid "Document filters could not be loaded."
+msgstr ""
+
+#: includes/Security/DocumentAccessPolicy.php:283
+#: includes/Security/DocumentAccessPolicy.php:345
+#: includes/Security/DocumentAccessPolicy.php:382
+msgid "Document filters could not be loaded. Please try again later."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:270
+#: includes/Domain/DocumentRepository.php:276
+msgid "Document metadata could not be saved. Other changes may have been saved; reload and check the document."
+msgstr ""
+
+#: includes/Admin/Admin.php:1490
 msgid "Document moved to trash."
 msgstr ""
 
-#: includes/Admin/Admin.php:256
-#: includes/Admin/Admin.php:416
-#: includes/Admin/Admin.php:461
-#: includes/Capture/UploadService.php:101
-#: includes/Domain/DocumentRepository.php:61
-#: includes/Rest/Api.php:606
+#: includes/Admin/Admin.php:326
+#: includes/Admin/Admin.php:994
+#: includes/Admin/Admin.php:1025
+#: includes/Admin/Admin.php:1034
+#: includes/Admin/Admin.php:1055
+#: includes/Admin/Admin.php:1109
+#: includes/Admin/Admin.php:1160
+#: includes/Capture/UploadService.php:117
+#: includes/Domain/DocumentRepository.php:116
+#: includes/Domain/DocumentRepository.php:124
+#: includes/Domain/FilingExceptionRelease.php:52
+#: includes/Rest/Api.php:1177
 msgid "Document not found."
 msgstr ""
 
-#: includes/Admin/Admin.php:669
+#: templates/browser.php:152
+#: templates/browser.php:153
+#: templates/browser.php:160
+msgid "Document preview"
+msgstr ""
+
+#: includes/Admin/Admin.php:1492
 msgid "Document restored."
 msgstr ""
 
-#: includes/Admin/Admin.php:666
+#: includes/Admin/Admin.php:1476
 msgid "Document saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:96
-#: includes/Admin/Admin.php:97
-#: includes/Domain/PostTypes.php:34
+#: templates/settings-page.php:24
+msgid "Document storage"
+msgstr ""
+
+#: templates/browser.php:99
+#: templates/browser.php:193
+#: templates/document-edit-page.php:87
+#: templates/document-edit-page.php:209
+#: templates/types-page.php:88
+msgid "Document type"
+msgstr ""
+
+#: templates/types-page.php:120
+msgid "Document type changes apply to existing documents when they are next edited. Use the filing reconciliation below to apply filing rules to existing shared documents. Hidden values are preserved."
+msgstr ""
+
+#: includes/Admin/Admin.php:437
+#: includes/Domain/DocumentTypes.php:40
+#: includes/Domain/DocumentTypes.php:44
+#: includes/Domain/DocumentTypes.php:47
+#: includes/Domain/DocumentTypes.php:58
+#: includes/Domain/DocumentTypes.php:62
+#: includes/Domain/DocumentTypes.php:141
+#: includes/Domain/DocumentTypes.php:145
+#: includes/Domain/DocumentTypes.php:188
+#: includes/Domain/DocumentTypes.php:195
+#: includes/Domain/DocumentTypes.php:246
+#: includes/Domain/DocumentTypes.php:258
+#: includes/Domain/DocumentTypes.php:263
+#: includes/Domain/DocumentTypes.php:267
+#: includes/Domain/InvoiceFieldSetup.php:68
+#: includes/Domain/InvoiceFieldSetup.php:86
+#: includes/Rest/FolderApi.php:262
+msgid "Document type definitions could not be loaded."
+msgstr ""
+
+#: includes/Domain/FilingService.php:231
+#: includes/Domain/FilingService.php:234
+msgid "Document type definitions could not be loaded. No folder assignments were changed."
+msgstr ""
+
+#: includes/Domain/DocumentTypes.php:120
+msgid "Document type definitions could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:441
+#: includes/Domain/DocumentRepository.php:304
+msgid "Document type not found."
+msgstr ""
+
+#: includes/Admin/Admin.php:156
+#: includes/Admin/Admin.php:157
+#: templates/types-page.php:119
+msgid "Document types"
+msgstr ""
+
+#: templates/browser.php:68
+#: templates/upload-page.php:46
+#: templates/upload-page.php:80
+msgid "Document visibility"
+msgstr ""
+
+#: includes/Admin/Admin.php:124
+#: includes/Admin/Admin.php:125
+#: includes/Domain/PostTypes.php:35
 #: templates/documents-page.php:17
 msgid "Documents"
 msgstr ""
 
-#: includes/Admin/Admin.php:206
+#: templates/types-page.php:133
+msgid "Documents needing filing attention"
+msgstr ""
+
+#: includes/Admin/Admin.php:276
 msgid "Done"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:304
-#: templates/document-edit-page.php:174
+#: includes/Admin/DocumentsListTable.php:356
+#: templates/document-edit-page.php:366
 msgid "Download"
+msgstr ""
+
+#: templates/browser.php:91
+msgid "Download document"
 msgstr ""
 
 #: templates/upload-page.php:31
 msgid "Drag files here or click to select"
 msgstr ""
 
-#: includes/Admin/Admin.php:210
+#: includes/Admin/Admin.php:280
 msgid "Drop files here"
 msgstr ""
 
@@ -363,88 +968,177 @@ msgstr ""
 msgid "Drop files here or press Enter to choose files"
 msgstr ""
 
-#: templates/document-edit-page.php:78
+#: templates/browser.php:106
+#: templates/document-edit-page.php:85
+#: templates/document-edit-page.php:246
+#: templates/types-page.php:26
+#: templates/types-page.php:37
 msgid "Due / follow-up date"
 msgstr ""
 
-#: templates/settings-page.php:57
+#: templates/settings-page.php:185
+msgid "Duplicate protection"
+msgstr ""
+
+#: templates/settings-page.php:145
 msgid "E-mail (EML, MSG)"
 msgstr ""
 
-#: templates/settings-page.php:93
+#: includes/Admin/DocumentsListTable.php:249
+#: templates/browser.php:22
+#: templates/browser.php:166
+msgid "E-mail archive"
+msgstr ""
+
+#: templates/settings-page.php:181
 msgid "E-mail capture (IMAP)"
 msgstr ""
 
-#: includes/Mail/MailFetcher.php:130
+#: templates/mailboxes-page.php:31
+msgid "E-mail capture is not yet verified for production: MIME support is incomplete and failures may create duplicates or leave mailbox status uncertain. Test only with a disposable mailbox and copies of messages."
+msgstr ""
+
+#: includes/Mail/MessageIngestor.php:29
 msgid "E-mail without subject"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:298
-#: templates/fields-page.php:45
+#: includes/Admin/DocumentsListTable.php:350
+#: templates/fields-page.php:57
+#: templates/mailboxes-page.php:127
 msgid "Edit"
 msgstr ""
 
-#: templates/fields-page.php:59
+#: templates/mailboxes-page.php:155
+msgid "Edit central mailbox"
+msgstr ""
+
+#: templates/types-page.php:172
+msgid "Edit document type"
+msgstr ""
+
+#: templates/fields-page.php:86
 msgid "Edit field"
 msgstr ""
 
-#: templates/settings-page.php:99
-msgid "Enable"
+#: templates/mailboxes-page.php:125
+msgid "Enabled"
 msgstr ""
 
-#: templates/settings-page.php:113
+#: includes/Privacy.php:231
+#: templates/mailboxes-page.php:174
+#: templates/personal-mail-page.php:130
 msgid "Encryption"
 msgstr ""
 
-#: includes/Setup/Cron.php:69
+#: includes/Admin/Admin.php:900
+#: templates/mailboxes-page.php:91
+msgid "Endpoint:"
+msgstr ""
+
+#: templates/types-page.php:202
+msgid "Enter a JSON list of up to 16 rules. Each rule has a unique id, a root folder ID and up to 8 ordered levels. Available roots:"
+msgstr ""
+
+#: includes/Rest/FolderApi.php:167
+#: includes/Rest/FolderApi.php:207
+msgid "Enter a folder name."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:292
+#: includes/Domain/DocumentTypes.php:79
+msgid "Enter a valid document type key."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:62
+msgid "Enter a valid document type name and title template."
+msgstr ""
+
+#: templates/types-page.php:270
+msgid "Enter one existing option per line. The field is required if any option matches. To remove the condition, clear all three inputs."
+msgstr ""
+
+#: includes/Mail/MailboxSettings.php:74
+#: includes/Mail/MailboxSettings.php:137
+#: templates/mailboxes-page.php:187
+#: templates/personal-mail-page.php:140
+msgid "Enter the password again when changing the server, port, encryption or username."
+msgstr ""
+
+#: includes/Setup/Cron.php:71
 msgid "Every fifteen minutes (AHX DMS)"
 msgstr ""
 
-#: includes/Setup/Cron.php:63
+#: includes/Setup/Cron.php:65
 msgid "Every five minutes (AHX DMS)"
 msgstr ""
 
-#: includes/Admin/Admin.php:207
+#: templates/types-page.php:209
+msgid "Example rule: {\"id\":\"invoice-year\",\"root\":12,\"levels\":[{\"type\":\"year\",\"source\":\"doc_date\"},{\"type\":\"month\",\"source\":\"doc_date\"},{\"type\":\"correspondent\",\"mode\":\"all\"}]}. Replace root with an available folder ID."
+msgstr ""
+
+#: templates/mailboxes-page.php:89
+msgid "External cron-job.org trigger"
+msgstr ""
+
+#: includes/Rest/Api.php:389
+msgid "External mail cron authentication failed."
+msgstr ""
+
+#: includes/Admin/Admin.php:898
+#: includes/Admin/Admin.php:904
+msgid "External mail cron secret"
+msgstr ""
+
+#: includes/Admin/Admin.php:277
 msgid "Failed"
 msgstr ""
 
-#: templates/settings-page.php:103
+#: templates/mailboxes-page.php:169
 msgid "Fetch documents from a mailbox every fifteen minutes"
 msgstr ""
 
-#: templates/settings-page.php:159
+#: templates/mailboxes-page.php:131
 msgid "Fetch now"
 msgstr ""
 
-#: includes/Admin/Admin.php:675
+#: templates/types-page.php:215
+msgid "Field"
+msgstr ""
+
+#: includes/Admin/Admin.php:1502
 msgid "Field deleted."
 msgstr ""
 
-#: includes/Admin/Admin.php:673
+#: templates/types-page.php:213
+msgid "Field rules"
+msgstr ""
+
+#: includes/Admin/Admin.php:1499
 msgid "Field saved."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:64
-#: templates/document-edit-page.php:160
+#: includes/Admin/DocumentsListTable.php:66
+#: templates/browser.php:67
+#: templates/document-edit-page.php:352
 #: templates/import-page.php:50
 msgid "File"
 msgstr ""
 
-#: includes/Admin/Admin.php:208
+#: includes/Admin/Admin.php:278
 msgid "File is too large."
 msgstr ""
 
-#: includes/Storage/DownloadController.php:83
-#: includes/Storage/DownloadController.php:89
-#: includes/Storage/DownloadController.php:94
+#: includes/Storage/DownloadController.php:90
+#: includes/Storage/DownloadController.php:96
+#: includes/Storage/DownloadController.php:101
 msgid "File not found."
 msgstr ""
 
-#: templates/document-edit-page.php:155
+#: templates/document-edit-page.php:347
 msgid "File versions"
 msgstr ""
 
-#: templates/upload-page.php:58
+#: templates/upload-page.php:65
 msgid "Files"
 msgstr ""
 
@@ -453,26 +1147,143 @@ msgstr ""
 msgid "Files placed into %s (e.g. by a network scanner) are imported automatically every five minutes."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:237
+#: templates/types-page.php:95
+msgid "Filing rule"
+msgstr ""
+
+#: templates/types-page.php:210
+msgid "Filing rules JSON"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:289
 #: templates/audit-page.php:37
 msgid "Filter"
 msgstr ""
 
-#: templates/settings-page.php:108
+#: templates/types-page.php:85
+msgid "Fixed folder name"
+msgstr ""
+
+#: includes/Domain/PostTypes.php:66
+msgid "Folder"
+msgstr ""
+
+#: templates/browser.php:26
+msgid "Folder actions"
+msgstr ""
+
+#: templates/document-edit-page.php:176
+msgid "Folder exists"
+msgstr ""
+
+#: templates/types-page.php:97
+msgid "Folder level"
+msgstr ""
+
+#: templates/types-page.php:99
+msgid "Folder name"
+msgstr ""
+
+#: includes/Rest/FolderApi.php:505
+msgid "Folder or document not found."
+msgstr ""
+
+#: templates/types-page.php:112
+msgid "Folder structure"
+msgstr ""
+
+#: includes/Domain/FilingService.php:533
+msgid "Folder visibility could not be checked. No folder assignments were changed."
+msgstr ""
+
+#: includes/Domain/PostTypes.php:65
+#: templates/browser.php:20
+#: templates/browser.php:23
+msgid "Folders"
+msgstr ""
+
+#: includes/Rest/FolderApi.php:467
+msgid "Folders are busy. Please try again later."
+msgstr ""
+
+#: includes/Domain/FilingService.php:469
+msgid "Folders could not be checked for automatic filing. No folder assignments were changed."
+msgstr ""
+
+#: includes/Domain/FilingPreview.php:119
+msgid "Folders could not be checked for the filing preview."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:147
+#: includes/Rest/FolderApi.php:250
+#: includes/Rest/FolderApi.php:255
+#: includes/Rest/FolderApi.php:481
+msgid "Folders could not be loaded."
+msgstr ""
+
+#: templates/types-page.php:273
+msgid "For a payment status field, use the stored value open, partial or paid."
+msgstr ""
+
+#: templates/personal-mail-page.php:31
+#: templates/personal-mail-page.php:63
+msgid "From"
+msgstr ""
+
+#: templates/mailboxes-page.php:37
+msgid "General settings"
+msgstr ""
+
+#: templates/mailboxes-page.php:97
+msgid "Generate bearer secret"
+msgstr ""
+
+#: templates/browser.php:156
+msgid "Go to document details"
+msgstr ""
+
+#: templates/browser.php:89
+msgid "Go to preview"
+msgstr ""
+
+#: templates/types-page.php:30
+msgid "Hidden"
+msgstr ""
+
+#: templates/settings-page.php:90
+msgid "I have checked the message and understand the risk of duplicate imports."
+msgstr ""
+
+#: templates/settings-page.php:33
+msgid "I verified the destination is private and stopped the scanner."
+msgstr ""
+
+#: templates/fields-page.php:115
+msgid "IBAN"
+msgstr ""
+
+#: templates/fields-page.php:122
+msgid "IBAN fields check the general format and checksum locally, but do not check country-specific formats or account details."
+msgstr ""
+
+#: includes/Privacy.php:223
+#: templates/mailboxes-page.php:114
+#: templates/mailboxes-page.php:170
+#: templates/personal-mail-page.php:126
 msgid "IMAP server"
 msgstr ""
 
-#: templates/settings-page.php:54
+#: templates/settings-page.php:142
 msgid "Images (JPG, PNG, TIFF, WebP)"
 msgstr ""
 
-#: includes/Admin/Admin.php:112
-#: includes/Admin/Admin.php:113
+#: includes/Admin/Admin.php:140
+#: includes/Admin/Admin.php:141
 #: templates/import-page.php:16
 msgid "Import"
 msgstr ""
 
-#: templates/settings-page.php:79
+#: templates/settings-page.php:167
 msgid "Import files automatically from the inbox directory"
 msgstr ""
 
@@ -488,52 +1299,216 @@ msgstr ""
 msgid "Import selected files"
 msgstr ""
 
-#: includes/Admin/Admin.php:678
+#: includes/Domain/DocumentTypeRules.php:79
+msgid "Inactive custom fields cannot be enabled in a document type."
+msgstr ""
+
+#: includes/Admin/Admin.php:1505
 #. translators: 1: succeeded count, 2: failed count
 msgid "Inbox processed: %1$d imported, %2$d failed."
 msgstr ""
 
-#: includes/Storage/FileStorage.php:83
+#: templates/document-edit-page.php:120
+msgid "Incomplete"
+msgstr ""
+
+#: includes/Rest/Api.php:706
+#: includes/Rest/Api.php:709
+#: includes/Rest/Api.php:714
+#: includes/Rest/Api.php:718
+#: includes/Rest/Api.php:745
+#: includes/Rest/Api.php:752
+msgid "Invalid document terms."
+msgstr ""
+
+#: includes/Admin/Admin.php:474
+#: includes/Admin/Admin.php:503
+#: includes/Admin/Admin.php:527
+#: includes/Domain/DocumentTypeRules.php:57
+msgid "Invalid document type definition."
+msgstr ""
+
+#: includes/Admin/Admin.php:941
+#: includes/Domain/DocumentRepository.php:61
+msgid "Invalid document visibility."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:274
 msgid "Invalid file extension."
 msgstr ""
 
-#: includes/Storage/FileStorage.php:119
+#: includes/Storage/FileStorage.php:310
+#: includes/Storage/FileStorage.php:314
 msgid "Invalid storage path."
 msgstr ""
 
+#: includes/Domain/InvoiceFieldSetup.php:136
+msgid "Invoice field setup could not be confirmed. Check the document type and custom fields before retrying."
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:154
+msgid "Invoice field setup failed and some new fields could not be removed. Check the custom fields before retrying."
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:155
+msgid "Invoice field setup failed. No document type was changed; check the custom fields before retrying."
+msgstr ""
+
+#: includes/Admin/Admin.php:1500
+msgid "Invoice fields and their conditional rule were created."
+msgstr ""
+
+#: templates/types-page.php:170
+msgid "Invoice fields are already configured."
+msgstr ""
+
+#: templates/browser.php:16
+msgid "JavaScript is required for the document archive."
+msgstr ""
+
+#: templates/settings-page.php:86
+msgid "Keep the repeat-import block. Resolve the unread message in the mailbox before resuming."
+msgstr ""
+
 #: templates/fields-page.php:28
-#: templates/fields-page.php:72
+#: templates/fields-page.php:99
+#: templates/types-page.php:179
 msgid "Key"
 msgstr ""
 
 #: templates/fields-page.php:27
-#: templates/fields-page.php:68
+#: templates/fields-page.php:95
+#: templates/types-page.php:183
 msgid "Label"
 msgstr ""
 
-#: templates/fields-page.php:75
+#: templates/types-page.php:190
+msgid "Leave empty for a manual title. Use field placeholders, for example Invoice {reference}."
+msgstr ""
+
+#: templates/personal-mail-page.php:150
+msgid "Leave message unchanged"
+msgstr ""
+
+#: templates/types-page.php:98
+msgid "Level type"
+msgstr ""
+
+#: templates/types-page.php:208
+msgid "Level types: fixed (value), year/month (source), document_type, correspondent (mode all or primary), category, tag, and choice (source). Date sources are doc_date, due_date, retention_until or an active custom date field. Choice sources are active custom selection or payment-status fields."
+msgstr ""
+
+#: templates/mailboxes-page.php:200
+msgid "Link the original e-mail to its attachments and show it in the e-mail archive instead of the document list."
+msgstr ""
+
+#: templates/personal-mail-page.php:54
+msgid "Load messages"
+msgstr ""
+
+#: templates/browser.php:15
+msgid "Loading document archive..."
+msgstr ""
+
+#: templates/browser.php:172
+msgid "Loading preview..."
+msgstr ""
+
+#: templates/fields-page.php:102
 msgid "Lowercase letters, numbers and underscores. Cannot be changed later."
 msgstr ""
 
-#: includes/Admin/Admin.php:681
+#: includes/Admin/Admin.php:1508
 #. translators: 1: documents created, 2: failed count
 msgid "Mail fetch finished: %1$d document(s) created, %2$d failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:679
+#: includes/Admin/Admin.php:1517
+msgid "Mail fetch has been released. Check the mailbox before the next fetch."
+msgstr ""
+
+#: includes/Admin/Admin.php:1514
+#: includes/Mail/CentralMailboxes.php:192
+#: includes/Mail/CentralMailboxes.php:306
+#: includes/Mail/CentralMailboxes.php:357
+#: includes/Mail/MailFetcher.php:194
+#: templates/mailboxes-page.php:37
+#: templates/settings-page.php:39
+msgid "Mail fetch is paused until the previous message has been checked."
+msgstr ""
+
+#: includes/Admin/Admin.php:1516
+msgid "Mail fetch remains paused. Reload the page and check the review confirmation."
+msgstr ""
+
+#: includes/Admin/Admin.php:1518
+msgid "Mail fetch was released, but the audit entry could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:1509
+#. translators: 1: documents created, 2: failed count
+msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Check the mailbox and any paused mail review in the general settings."
+msgstr ""
+
+#: includes/Admin/Admin.php:1510
+#. translators: 1: documents created, 2: failed count
+msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Repeat-import protection was unavailable because UIDVALIDITY was not verified."
+msgstr ""
+
+#: templates/audit-page.php:34
+#: templates/audit-page.php:64
+msgid "Mail review released"
+msgstr ""
+
+#: templates/settings-page.php:74
+msgid "Mailbox UIDVALIDITY is unavailable. The UID alone may no longer identify the same message."
+msgstr ""
+
+#: templates/settings-page.php:68
+#. translators: %s: IMAP UIDVALIDITY
+msgid "Mailbox UIDVALIDITY: %s. Verify that it still matches before using the UID to identify the message."
+msgstr ""
+
+#: includes/Admin/Admin.php:1506
 #. translators: %d: number of messages
 msgid "Mailbox connection successful (%d messages in mailbox)."
 msgstr ""
 
-#: templates/settings-page.php:133
+#: includes/Privacy.php:239
+#: templates/mailboxes-page.php:191
+#: templates/personal-mail-page.php:141
 msgid "Mailbox folder"
 msgstr ""
 
-#: templates/settings-page.php:150
+#: includes/Privacy.php:350
+msgid "Mailbox identifier hash"
+msgstr ""
+
+#: includes/Mail/MailboxSettings.php:78
+#: includes/Mail/MailboxSettings.php:131
+#: includes/Mail/MailboxSettings.php:141
+msgid "Mailbox passwords cannot be stored securely."
+msgstr ""
+
+#: templates/personal-mail-page.php:118
+msgid "Mailbox settings"
+msgstr ""
+
+#: templates/mailboxes-page.php:76
+#. translators: 1: attempted mailboxes, 2: fetched messages, 3: documents, 4: failures, 5: unprotected mailboxes
+msgid "Mailboxes attempted: %1$d; messages fetched: %2$d; documents created: %3$d; failures: %4$d; mailboxes without verified repeat protection: %5$d."
+msgstr ""
+
+#: templates/settings-page.php:182
+msgid "Manage central mailboxes"
+msgstr ""
+
+#: templates/mailboxes-page.php:204
+#: templates/personal-mail-page.php:151
 msgid "Mark message as read"
 msgstr ""
 
-#: templates/settings-page.php:71
+#: templates/settings-page.php:159
 msgid "Maximum file size (MB)"
 msgstr ""
 
@@ -542,251 +1517,1111 @@ msgstr ""
 msgid "Maximum file size: %1$d MB. Allowed types: %2$s."
 msgstr ""
 
-#: templates/document-edit-page.php:51
+#: includes/Privacy.php:358
+msgid "Message UID"
+msgstr ""
+
+#: templates/settings-page.php:48
+#. translators: 1: UID, 2: server, 3: account, 4: mailbox, 5: UTC start time
+msgid "Message UID %1$d; server: %2$s; account: %3$s; mailbox: %4$s; started: %5$s UTC."
+msgstr ""
+
+#: includes/Privacy.php:354
+msgid "Message identifier hash"
+msgstr ""
+
+#: templates/personal-mail-page.php:24
+msgid "Messages"
+msgstr ""
+
+#: templates/browser.php:97
+#: templates/document-edit-page.php:198
 msgid "Metadata"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:94
+#: templates/document-edit-page.php:123
+msgid "Missing data:"
+msgstr ""
+
+#: templates/types-page.php:87
+msgid "Month"
+msgstr ""
+
+#: templates/browser.php:47
+msgid "More filters"
+msgstr ""
+
+#: includes/Domain/FilingPreview.php:129
+#: includes/Domain/FilingService.php:485
+msgid "More than one visible folder has the same name at this filing level. Rename a folder before continuing."
+msgstr ""
+
+#: templates/mailboxes-page.php:211
+msgid "Move destination folder"
+msgstr ""
+
+#: templates/browser.php:94
+#: templates/browser.php:195
+msgid "Move document to trash"
+msgstr ""
+
+#: templates/types-page.php:111
+msgid "Move down"
+msgstr ""
+
+#: templates/browser.php:196
+msgid "Move e-mail to trash"
+msgstr ""
+
+#: templates/mailboxes-page.php:207
+msgid "Move message to another IMAP folder"
+msgstr ""
+
+#: templates/browser.php:200
+msgid "Move this archived e-mail to the trash? Its attachments will remain in the DMS. The message on the mail server is not affected."
+msgstr ""
+
+#: templates/browser.php:197
+msgid "Move this document to the trash? Other documents and messages on the mail server are not affected."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:96
 msgid "Move to trash"
 msgstr ""
 
+#: templates/types-page.php:110
+msgid "Move up"
+msgstr ""
+
+#: templates/mailboxes-page.php:113
+#: templates/mailboxes-page.php:165
+msgid "Name"
+msgstr ""
+
+#: templates/settings-page.php:29
+msgid "New absolute storage directory"
+msgstr ""
+
+#: includes/Rest/Api.php:729
+msgid "New correspondents cannot be created from private documents. Select an existing correspondent instead."
+msgstr ""
+
+#: templates/browser.php:28
+msgid "New folder name"
+msgstr ""
+
+#: templates/browser.php:83
+#: templates/personal-mail-page.php:112
+msgid "Next page"
+msgstr ""
+
+#: templates/browser.php:56
 #: templates/fields-page.php:43
 msgid "No"
+msgstr ""
+
+#: templates/browser.php:189
+msgid "No active filters."
 msgstr ""
 
 #: templates/audit-page.php:53
 msgid "No audit entries found."
 msgstr ""
 
+#: templates/mailboxes-page.php:92
+msgid "No bearer secret is configured; the external endpoint is disabled."
+msgstr ""
+
 #: templates/fields-page.php:36
 msgid "No custom fields defined yet."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:426
+#: includes/Admin/DocumentsListTable.php:496
+#: templates/browser.php:175
 msgid "No documents found."
 msgstr ""
 
-#: includes/Admin/Admin.php:664
+#: includes/Admin/Admin.php:1474
 msgid "No file was selected."
 msgstr ""
 
-#: includes/Rest/Api.php:296
-#: includes/Rest/Api.php:439
+#: includes/Rest/Api.php:534
+#: includes/Rest/Api.php:934
 msgid "No file was uploaded."
 msgstr ""
 
-#: templates/settings-page.php:117
+#: templates/types-page.php:113
+msgid "No folder levels; the root folder is used directly."
+msgstr ""
+
+#: templates/document-edit-page.php:178
+msgid "No matching visible folder"
+msgstr ""
+
+#: templates/personal-mail-page.php:69
+msgid "No messages on this page."
+msgstr ""
+
+#: templates/browser.php:170
+msgid "No preview is available for this document."
+msgstr ""
+
+#: templates/document-edit-page.php:121
+msgid "No proposed paths; existing automatic assignments would be preserved."
+msgstr ""
+
+#: templates/mailboxes-page.php:45
+msgid "No scheduled mail run has been recorded yet."
+msgstr ""
+
+#: templates/types-page.php:197
+msgid "No visible folders are available. Create a folder before configuring a rule."
+msgstr ""
+
+#: templates/mailboxes-page.php:179
 msgid "None (not recommended)"
 msgstr ""
 
-#: includes/Mail/ImapClient.php:195
+#: templates/browser.php:99
+#: templates/browser.php:138
+#: templates/document-edit-page.php:212
+#: templates/document-edit-page.php:331
+msgid "Not assigned"
+msgstr ""
+
+#: includes/Mail/ImapClient.php:454
+#: includes/Mail/ImapClient.php:538
 msgid "Not connected to the mail server."
 msgstr ""
 
-#: templates/document-edit-page.php:105
+#: templates/browser.php:107
+#: templates/document-edit-page.php:273
+#: templates/types-page.php:27
 msgid "Notes"
 msgstr ""
 
-#: templates/fields-page.php:82
+#: templates/fields-page.php:112
 msgid "Number"
 msgstr ""
 
-#: templates/settings-page.php:55
+#: templates/settings-page.php:143
 msgid "Office (DOCX, XLSX, ODT, ODS)"
 msgstr ""
 
-#: templates/fields-page.php:89
+#: templates/mailboxes-page.php:201
+msgid "Only applies when storing the complete e-mail and attachments separately. E-mails without attachments remain in the document list."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:258
+msgid "Only empty folders can be deleted."
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:184
+msgid "Open"
+msgstr ""
+
+#: templates/types-page.php:31
+msgid "Optional"
+msgstr ""
+
+#: templates/types-page.php:239
+msgid "Optionally require a custom field when a selection field has any of the specified options. Both fields must have an explicit visible rule above."
+msgstr ""
+
+#: templates/fields-page.php:127
 msgid "Options (one per line, for Selection)"
 msgstr ""
 
-#: templates/settings-page.php:53
+#: includes/Admin/Admin.php:639
+#: templates/mailboxes-page.php:157
+msgid "Original central mailbox"
+msgstr ""
+
+#: templates/browser.php:92
+#: templates/document-edit-page.php:48
+#: templates/mailboxes-page.php:199
+msgid "Original e-mail"
+msgstr ""
+
+#: templates/settings-page.php:141
 msgid "PDF"
 msgstr ""
 
-#: templates/settings-page.php:126
+#: templates/browser.php:203
+msgid "Page"
+msgstr ""
+
+#: templates/personal-mail-page.php:94
+#. translators: 1: current page, 2: matching message count
+msgid "Page %1$d; %2$d matching messages."
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:186
+msgid "Paid"
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:185
+msgid "Partially paid"
+msgstr ""
+
+#: templates/mailboxes-page.php:184
+#: templates/personal-mail-page.php:137
 msgid "Password"
 msgstr ""
 
-#: includes/Domain/FieldRepository.php:121
+#: includes/Domain/InvoiceFieldSetup.php:80
+msgid "Payee IBAN"
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:81
+msgid "Payee bank"
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:78
+#: templates/fields-page.php:116
+msgid "Payment status"
+msgstr ""
+
+#: templates/fields-page.php:123
+msgid "Payment status has fixed options; the selection options below do not apply."
+msgstr ""
+
+#: includes/Admin/Admin.php:188
+#: includes/Admin/Admin.php:189
+#: templates/browser.php:42
+#: templates/personal-mail-page.php:20
+msgid "Personal mailbox"
+msgstr ""
+
+#: includes/Admin/Admin.php:1525
+msgid "Personal mailbox removed."
+msgstr ""
+
+#: includes/Admin/Admin.php:1524
+msgid "Personal mailbox saved."
+msgstr ""
+
+#: templates/personal-mail-page.php:21
+msgid "Personal messages and their attachments can be inspected, but cannot yet be imported. This mailbox is not fetched automatically."
+msgstr ""
+
+#: templates/types-page.php:215
+msgid "Placeholder"
+msgstr ""
+
+#: includes/Admin/Admin.php:769
+msgid "Please check the central mailbox settings."
+msgstr ""
+
+#: includes/Mail/CentralMailboxes.php:205
+#: includes/Mail/CentralMailboxes.php:215
+#: includes/Mail/MailboxSettings.php:66
+#: includes/Mail/MailboxSettings.php:99
+msgid "Please check the mailbox settings."
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:148
 msgid "Please provide a field label."
 msgstr ""
 
-#: includes/Domain/FieldRepository.php:118
+#: includes/Domain/FieldRepository.php:145
 msgid "Please provide a valid field key (lowercase letters, numbers, underscores)."
 msgstr ""
 
-#: templates/settings-page.php:111
+#: templates/browser.php:186
+msgid "Please wait until saving is complete."
+msgstr ""
+
+#: includes/Privacy.php:227
+#: templates/mailboxes-page.php:172
+#: templates/personal-mail-page.php:128
 msgid "Port"
 msgstr ""
 
-#: includes/Admin/Admin.php:209
+#: includes/Admin/Admin.php:279
 msgid "Possible duplicate of document #"
 msgstr ""
 
-#: templates/document-edit-page.php:176
+#: templates/browser.php:184
+msgid "Possible duplicate of document IDs:"
+msgstr ""
+
+#: templates/document-edit-page.php:368
 msgid "Preview"
 msgstr ""
 
-#: templates/document-edit-page.php:193
+#: templates/browser.php:81
+#: templates/personal-mail-page.php:112
+msgid "Previous page"
+msgstr ""
+
+#: templates/browser.php:138
+#: templates/document-edit-page.php:88
+#: templates/document-edit-page.php:323
+#: templates/document-edit-page.php:329
+#: templates/types-page.php:103
+msgid "Primary correspondent"
+msgstr ""
+
+#: templates/browser.php:71
+#: templates/upload-page.php:49
+#: templates/upload-page.php:84
+msgid "Private to me and site administrators"
+msgstr ""
+
+#: templates/types-page.php:126
+#. translators: %d: maximum number of documents in one batch
+msgid "Process up to %d published shared documents per request. Private documents are always excluded; failed documents remain marked for attention."
+msgstr ""
+
+#: templates/settings-page.php:187
+msgid "Protect new central imports against repeat imports."
+msgstr ""
+
+#: templates/personal-mail-page.php:73
+msgid "Read"
+msgstr ""
+
+#: templates/document-edit-page.php:133
+msgid "Ready"
+msgstr ""
+
+#: templates/document-edit-page.php:385
 msgid "Recent activity"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:62
+#: includes/Domain/DocumentTypeRules.php:28
+msgid "Rechnung"
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:29
+msgid "Rechnung {reference}"
+msgstr ""
+
+#: templates/document-edit-page.php:76
+msgid "Reconcile automatic filing"
+msgstr ""
+
+#: templates/types-page.php:121
+msgid "Reconcile existing shared documents"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:64
+#: templates/browser.php:103
 msgid "Reference"
 msgstr ""
 
-#: templates/document-edit-page.php:66
+#: templates/document-edit-page.php:232
+#: templates/types-page.php:23
 msgid "Reference number"
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:89
-#: includes/Admin/DocumentsListTable.php:319
+#: templates/mailboxes-page.php:146
+#: templates/personal-mail-page.php:170
+msgid "Remove"
+msgstr ""
+
+#: templates/document-edit-page.php:154
+msgid "Remove exception and reconcile"
+msgstr ""
+
+#: templates/document-edit-page.php:161
+#. translators: %s: filing path
+msgid "Remove exception and reconcile: %s"
+msgstr ""
+
+#: templates/types-page.php:107
+msgid "Remove filing rule"
+msgstr ""
+
+#: templates/types-page.php:109
+msgid "Remove folder level"
+msgstr ""
+
+#: templates/browser.php:146
+msgid "Remove from selected folder"
+msgstr ""
+
+#: templates/mailboxes-page.php:189
+msgid "Remove the stored mailbox password (automatic fetch must be disabled)."
+msgstr ""
+
+#: includes/Admin/Admin.php:1290
+#: includes/Admin/Admin.php:1327
+msgid "Remove this field from document type rules before disabling or deleting it."
+msgstr ""
+
+#: templates/document-edit-page.php:100
+msgid "Removing an exception affects every rule for that path and immediately reconciles the entire document."
+msgstr ""
+
+#: templates/browser.php:34
+msgid "Rename"
+msgstr ""
+
+#: templates/browser.php:33
+msgid "Rename selected folder"
+msgstr ""
+
+#: includes/Admin/Admin.php:901
+msgid "Request header:"
+msgstr ""
+
+#: templates/types-page.php:32
+msgid "Required"
+msgstr ""
+
+#: templates/types-page.php:242
+msgid "Required field"
+msgstr ""
+
+#: templates/mailboxes-page.php:213
+msgid "Required only when moving messages. A missing destination folder is created in the same IMAP account if permitted by the server. Only printable ASCII folder names up to 255 bytes are supported."
+msgstr ""
+
+#: templates/browser.php:62
+msgid "Reset filters"
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:91
+#: includes/Admin/DocumentsListTable.php:370
 msgid "Restore"
 msgstr ""
 
-#: templates/document-edit-page.php:138
+#: templates/document-edit-page.php:110
+msgid "Result"
+msgstr ""
+
+#: templates/settings-page.php:91
+msgid "Resume mail fetch"
+msgstr ""
+
+#: templates/browser.php:108
+#: templates/document-edit-page.php:86
+#: templates/document-edit-page.php:309
+#: templates/types-page.php:38
 msgid "Retention until"
 msgstr ""
 
-#: templates/settings-page.php:115
+#: includes/Admin/Admin.php:903
+msgid "Return to central mailboxes"
+msgstr ""
+
+#: templates/mailboxes-page.php:62
+msgid "Review is required: check the mail review state and server logs."
+msgstr ""
+
+#: templates/mailboxes-page.php:105
+msgid "Revoke bearer secret"
+msgstr ""
+
+#: templates/document-edit-page.php:109
+#: templates/types-page.php:96
+msgid "Root folder"
+msgstr ""
+
+#: templates/mailboxes-page.php:97
+msgid "Rotate bearer secret"
+msgstr ""
+
+#: templates/types-page.php:215
+msgid "Rule"
+msgstr ""
+
+#: templates/document-edit-page.php:108
+msgid "Rule ID"
+msgstr ""
+
+#: templates/types-page.php:195
+msgid "Rules are applied when shared documents are created or saved. Missing source data preserves earlier automatic assignments. Private documents are not automatically filed yet; existing documents are reconciled on their next save."
+msgstr ""
+
+#: templates/mailboxes-page.php:176
+#: templates/personal-mail-page.php:132
 msgid "SSL/TLS"
 msgstr ""
 
-#: templates/settings-page.php:116
+#: templates/mailboxes-page.php:177
+#: templates/personal-mail-page.php:133
 msgid "STARTTLS"
 msgstr ""
 
-#: templates/document-edit-page.php:148
+#: templates/browser.php:123
+#: templates/browser.php:128
+#: templates/browser.php:134
+msgid "Save assignments"
+msgstr ""
+
+#: templates/browser.php:139
+#: templates/document-edit-page.php:339
+msgid "Save correspondent assignments first. Change or clear the primary correspondent before removing its assignment."
+msgstr ""
+
+#: templates/document-edit-page.php:319
 msgid "Save document"
 msgstr ""
 
-#: templates/settings-page.php:193
+#: templates/document-edit-page.php:339
+msgid "Save document changes before using this separate form."
+msgstr ""
+
+#: templates/types-page.php:274
+msgid "Save document type"
+msgstr ""
+
+#: templates/mailboxes-page.php:216
+#: templates/personal-mail-page.php:155
+msgid "Save mailbox"
+msgstr ""
+
+#: templates/browser.php:114
+msgid "Save metadata"
+msgstr ""
+
+#: templates/browser.php:140
+#: templates/document-edit-page.php:341
+msgid "Save primary correspondent"
+msgstr ""
+
+#: templates/settings-page.php:222
 msgid "Save settings"
 msgstr ""
 
-#: templates/documents-page.php:34
+#: templates/browser.php:176
+msgid "Saved."
+msgstr ""
+
+#: templates/mailboxes-page.php:40
+msgid "Scheduled mail run status"
+msgstr ""
+
+#: templates/browser.php:45
+msgid "Search"
+msgstr ""
+
+#: templates/browser.php:168
+msgid "Search archived e-mails"
+msgstr ""
+
+#: templates/browser.php:44
+#: templates/browser.php:167
+#: templates/documents-page.php:40
 msgid "Search documents"
 msgstr ""
 
-#: includes/Storage/DownloadController.php:77
+#: includes/Storage/DownloadController.php:84
 msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: includes/Admin/Admin.php:988
+#: includes/Domain/PrimaryCorrespondent.php:215
+#: includes/Rest/Api.php:632
+msgid "Select a correspondent assigned to this document."
+msgstr ""
+
+#: templates/browser.php:159
+#: templates/browser.php:169
+msgid "Select a document to view its preview."
+msgstr ""
+
+#: templates/browser.php:180
+msgid "Select a folder first."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:240
+msgid "Select a valid payment status."
 msgstr ""
 
 #: templates/import-page.php:49
 msgid "Select all"
 msgstr ""
 
-#: templates/fields-page.php:82
+#: templates/browser.php:120
+msgid "Select existing terms. New correspondents can be added here; manage categories and tags in the administration area."
+msgstr ""
+
+#: templates/personal-mail-page.php:28
+msgid "Selected message"
+msgstr ""
+
+#: templates/fields-page.php:114
 msgid "Selection"
 msgstr ""
 
-#: includes/Admin/Admin.php:136
-#: includes/Admin/Admin.php:137
+#: templates/types-page.php:92
+#: templates/types-page.php:254
+msgid "Selection field"
+msgstr ""
+
+#: templates/types-page.php:266
+msgid "Selection options"
+msgstr ""
+
+#: templates/settings-page.php:58
+#. translators: %d: IMAP server port
+msgid "Server port: %d."
+msgstr ""
+
+#: templates/types-page.php:167
+msgid "Set up invoice fields"
+msgstr ""
+
+#: includes/Admin/Admin.php:172
+#: includes/Admin/Admin.php:173
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:672
+#: includes/Admin/Admin.php:1496
 msgid "Settings saved."
 msgstr ""
 
-#: templates/fields-page.php:101
+#: includes/Domain/InvoiceFieldSetup.php:79
+msgid "Settlement date"
+msgstr ""
+
+#: includes/Domain/FilingService.php:154
+#: includes/Domain/FilingService.php:160
+#: includes/Domain/FilingService.php:173
+msgid "Shared documents could not be loaded for automatic filing reconciliation."
+msgstr ""
+
+#: templates/browser.php:70
+#: templates/upload-page.php:48
+#: templates/upload-page.php:83
+msgid "Shared with DMS users"
+msgstr ""
+
+#: templates/personal-mail-page.php:82
+msgid "Show details"
+msgstr ""
+
+#: templates/personal-mail-page.php:49
+msgid "Show messages"
+msgstr ""
+
+#: templates/fields-page.php:139
 msgid "Show this field on documents"
 msgstr ""
 
-#: templates/document-edit-page.php:161
+#: templates/mailboxes-page.php:41
+msgid "Shows the latest WP-Cron or external scheduled run, not manual mailbox fetches. Check this page and configure independent monitoring; this display does not send alerts."
+msgstr ""
+
+#: includes/Frontend/Browser.php:39
+msgid "Sign in with a DMS account to view documents."
+msgstr ""
+
+#: templates/document-edit-page.php:353
 msgid "Size"
 msgstr ""
 
-#: templates/fields-page.php:93
+#: templates/browser.php:181
+msgid "Some assigned terms are missing from the list. Reload the page before changing these assignments."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:135
+msgid "Some documents could not be moved to the trash. Check the document list and trash before retrying."
+msgstr ""
+
+#: templates/fields-page.php:131
 msgid "Sort order"
 msgstr ""
 
-#: templates/settings-page.php:129
+#: templates/types-page.php:147
+msgid "Start automatic filing reconciliation"
+msgstr ""
+
+#: includes/Privacy.php:113
+#: includes/Privacy.php:216
+#: includes/Privacy.php:333
+#: includes/Privacy.php:366
+#: templates/personal-mail-page.php:61
+msgid "Status"
+msgstr ""
+
+#: templates/settings-page.php:32
+msgid "Stop the scanner and empty the current inbox first. Files are copied and checked before switching; the old files remain and must be protected. After a failed or interrupted copy, use another empty destination or clean the incomplete copy manually."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:140
+msgid "Storage is busy. Please try again later."
+msgstr ""
+
+#: includes/Admin/Admin.php:1498
+msgid "Storage location changed. Old files remain in the previous location; protect them and update the scanner path."
+msgstr ""
+
+#: templates/mailboxes-page.php:186
+#: templates/personal-mail-page.php:139
 msgid "Stored encrypted. Leave empty to keep the current password."
 msgstr ""
 
+#: templates/personal-mail-page.php:32
+#: templates/personal-mail-page.php:64
+msgid "Subject"
+msgstr ""
+
 #: templates/audit-page.php:61
-#: templates/document-edit-page.php:209
+#: templates/document-edit-page.php:401
 msgid "System"
 msgstr ""
 
-#: includes/Admin/Admin.php:155
-#: templates/document-edit-page.php:101
+#: templates/browser.php:50
+#: templates/types-page.php:91
+msgid "Tag"
+msgstr ""
+
+#: templates/browser.php:126
+msgid "Tag assignments"
+msgstr ""
+
+#: includes/Admin/Admin.php:207
+#: templates/browser.php:127
+#: templates/document-edit-page.php:91
+#: templates/document-edit-page.php:269
 msgid "Tags"
 msgstr ""
 
-#: templates/settings-page.php:158
+#: templates/mailboxes-page.php:130
+#: templates/personal-mail-page.php:163
 msgid "Test connection"
 msgstr ""
 
-#: templates/fields-page.php:82
+#: templates/fields-page.php:111
 msgid "Text"
 msgstr ""
 
-#: templates/settings-page.php:56
+#: templates/settings-page.php:144
 msgid "Text (TXT, CSV, MD)"
 msgstr ""
 
-#: includes/Indexing/PdfExtractor.php:55
+#: includes/Domain/DocumentRepository.php:245
+#: includes/Domain/DocumentRepository.php:249
+#: includes/Domain/DocumentTypeRules.php:191
+msgid "The IBAN has an invalid format or checksum."
+msgstr ""
+
+#: includes/Indexing/PdfExtractor.php:61
 #. translators: %s: technical error message
 msgid "The PDF could not be parsed: %s"
 msgstr ""
 
-#: includes/Indexing/PdfExtractor.php:42
+#: includes/Indexing/PdfExtractor.php:48
 msgid "The PDF parser library is not available."
 msgstr ""
 
-#: templates/settings-page.php:95
+#: templates/mailboxes-page.php:33
 msgid "The PHP sodium extension is missing. Mailbox passwords cannot be stored securely, therefore e-mail capture is unavailable."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:78
+#: includes/Mail/ImapClient.php:100
 msgid "The TLS handshake with the mail server failed."
+msgstr ""
+
+#: includes/Rest/Api.php:740
+msgid "The assignments changed elsewhere. Reload the document before retrying."
+msgstr ""
+
+#: includes/Rest/Api.php:826
+#. translators: 1: document ID, 2: filing error message
+msgid "The assignments changed for document #%1$d, but automatic filing could not be updated: %2$s"
+msgstr ""
+
+#: includes/Rest/Api.php:810
+msgid "The assignments could not be confirmed. Refresh the document before retrying."
+msgstr ""
+
+#: includes/Rest/Api.php:818
+msgid "The assignments were changed, but their audit entry could not be saved. Contact an administrator before retrying."
+msgstr ""
+
+#: includes/Audit/AuditRepository.php:99
+#: includes/Audit/AuditRepository.php:112
+#: includes/Audit/AuditRepository.php:159
+#: includes/Audit/AuditRepository.php:184
+msgid "The audit log could not be read."
+msgstr ""
+
+#: includes/Audit/AuditRepository.php:133
+#: includes/Audit/AuditRepository.php:143
+msgid "The audit log could not be updated."
+msgstr ""
+
+#: includes/Domain/FilingService.php:83
+#: includes/Domain/FilingService.php:91
+msgid "The automatic filing attention status could not be recorded."
+msgstr ""
+
+#: includes/Domain/FilingExceptionRelease.php:104
+msgid "The automatic filing attention status could not be recorded. No exception was changed."
+msgstr ""
+
+#: includes/Admin/Admin.php:1075
+#: includes/Domain/FilingService.php:110
+msgid "The automatic filing batch cursor is invalid."
+msgstr ""
+
+#: includes/Domain/DocumentTypes.php:112
+msgid "The automatic filing root could not be checked. Try again."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:102
+#: includes/Domain/FilingPlan.php:253
+#: includes/Domain/FilingRuleValidator.php:98
+msgid "The automatic filing rule is invalid."
+msgstr ""
+
+#: includes/Admin/Admin.php:528
+msgid "The automatic filing rules exceed the allowed size."
+msgstr ""
+
+#: includes/Admin/Admin.php:539
+#: includes/Admin/Admin.php:550
+msgid "The automatic filing rules must be a valid JSON list."
+msgstr ""
+
+#: includes/Domain/FilingStateRepository.php:203
+msgid "The automatic filing state changed. Reload the document before retrying."
+msgstr ""
+
+#: includes/Domain/FilingPreview.php:69
+#: includes/Domain/FilingStateRepository.php:199
+msgid "The automatic filing state could not be loaded. No folder assignments were changed."
+msgstr ""
+
+#: includes/Domain/FilingStateRepository.php:92
+msgid "The automatic filing state could not be saved. Check the document before retrying."
+msgstr ""
+
+#: includes/Domain/FilingFolderChanges.php:36
+#: includes/Domain/FilingReconciliation.php:175
+#: includes/Domain/FilingStateRepository.php:195
+msgid "The automatic filing state is invalid. No folder assignments were changed."
 msgstr ""
 
 #: templates/import-page.php:28
 msgid "The automatic import is currently disabled in the settings."
 msgstr ""
 
-#: includes/Indexing/OfficeExtractor.php:47
+#: includes/Mail/CentralMailboxes.php:233
+#: includes/Mail/CentralMailboxes.php:327
+#: includes/Mail/CentralMailboxes.php:335
+#: includes/Mail/CentralMailboxes.php:368
+msgid "The central mailbox could not be saved."
+msgstr ""
+
+#: includes/Mail/MailFetcher.php:201
+msgid "The central mailbox is disabled."
+msgstr ""
+
+#: includes/Mail/CentralMailboxes.php:53
+#: includes/Mail/CentralMailboxes.php:57
+#: includes/Mail/CentralMailboxes.php:61
+#: includes/Mail/CentralMailboxes.php:65
+#: includes/Mail/CentralMailboxes.php:68
+#: includes/Mail/CentralMailboxes.php:71
+msgid "The central mailbox settings are invalid. Please contact an administrator."
+msgstr ""
+
+#: includes/Admin/Admin.php:847
+#: includes/Admin/Admin.php:864
+#: includes/Mail/CentralMailboxes.php:89
+#: includes/Mail/CentralMailboxes.php:197
+#: includes/Mail/CentralMailboxes.php:313
+#: includes/Mail/CentralMailboxes.php:364
+msgid "The central mailbox was not found."
+msgstr ""
+
+#: templates/mailboxes-page.php:35
+msgid "The complete encoded e-mail is limited to 32 MiB, regardless of the file size setting. Larger messages remain unread."
+msgstr ""
+
+#: includes/Rest/Api.php:786
+#: includes/Rest/Api.php:795
+msgid "The correspondent could not be added."
+msgstr ""
+
+#: includes/Rest/Api.php:808
+msgid "The correspondent or its assignment could not be confirmed. Reload and check before retrying."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:92
+msgid "The current inbox must be empty before changing the storage location."
+msgstr ""
+
+#: includes/Admin/Admin.php:1330
+msgid "The custom field could not be deleted."
+msgstr ""
+
+#: includes/Domain/FieldRepository.php:92
+msgid "The custom field could not be saved."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:86
+msgid "The destination directory must be empty."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:174
+msgid "The destination mailbox could not be created or opened."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:159
+#: includes/Mail/ImapClient.php:353
+msgid "The destination mailbox is invalid."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:81
+msgid "The destination must not overlap WordPress, uploads, the web document root, or the current storage directory."
+msgstr ""
+
+#: includes/Indexing/OfficeExtractor.php:53
 msgid "The document archive could not be opened."
 msgstr ""
 
-#: includes/Rest/Api.php:382
+#: includes/Rest/Api.php:852
+msgid "The document cannot be moved to the trash. Check that the trash is enabled and the document is active."
+msgstr ""
+
+#: includes/Domain/FilingExceptionRelease.php:49
+#: includes/Domain/FilingExceptionRelease.php:61
+#: includes/Domain/FilingService.php:203
+#: includes/Domain/FilingService.php:206
+#: includes/Domain/FilingService.php:211
+#: includes/Domain/FilingService.php:217
+#: includes/Domain/FilingService.php:223
+msgid "The document could not be checked for automatic filing."
+msgstr ""
+
+#: includes/Admin/Admin.php:1494
+#: includes/Rest/Api.php:869
 msgid "The document could not be deleted."
 msgstr ""
 
-#: includes/Rest/Api.php:399
+#: templates/browser.php:199
+msgid "The document could not be moved to the trash, or the result is uncertain. Check the trash before retrying."
+msgstr ""
+
+#: includes/Admin/Admin.php:1491
+msgid "The document could not be moved to the trash. Check that the trash is enabled."
+msgstr ""
+
+#: includes/Rest/Api.php:891
 msgid "The document could not be restored."
 msgstr ""
 
-#: includes/Admin/Admin.php:667
+#: includes/Admin/Admin.php:1489
 msgid "The document could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:674
+#: includes/Domain/FilingPlan.php:257
+msgid "The document data for automatic filing is invalid. Check the document and its field definitions."
+msgstr ""
+
+#: includes/Domain/FilingService.php:549
+#: includes/Domain/FilingService.php:553
+msgid "The document folders could not be loaded. No automatic folder assignments were changed."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:76
+msgid "The document type contains an unknown field or invalid field rule."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:172
+msgid "The document type could not be saved. Other changes may have been saved; reload and check the document."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:104
+msgid "The document versions could not be read."
+msgstr ""
+
+#: includes/Capture/UploadService.php:92
+msgid "The document was created, but its audit entry could not be saved."
+msgstr ""
+
+#: includes/Capture/UploadService.php:89
+msgid "The document was created, but its default retention period could not be verified."
+msgstr ""
+
+#: templates/browser.php:198
+msgid "The document was moved to the trash."
+msgstr ""
+
+#: includes/Domain/FilingService.php:383
+msgid "The document was saved, but automatic folder assignments could not be added. Reload the document and check its folders."
+msgstr ""
+
+#: includes/Domain/FilingService.php:403
+msgid "The document was saved, but its folder assignments could not be verified. Reload the document and check its folders."
+msgstr ""
+
+#: includes/Domain/FilingService.php:390
+msgid "The document was saved, but outdated automatic folder assignments could not be removed. Reload the document and check its folders."
+msgstr ""
+
+#: templates/browser.php:178
+msgid "The document was uploaded, but the folder assignment or its confirmation failed. Check the folder or All documents before retrying; do not upload it again."
+msgstr ""
+
+#: templates/browser.php:202
+msgid "The e-mail could not be moved to the trash, or the result is uncertain. Check the trash before retrying."
+msgstr ""
+
+#: templates/browser.php:201
+msgid "The e-mail was moved to the trash. Its attachments remain in the DMS."
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:105
+msgid "The existing invoice definition cannot be preserved safely. Review it before setting up invoice fields."
+msgstr ""
+
+#: includes/Rest/Api.php:381
+msgid "The external mail cron endpoint requires HTTPS."
+msgstr ""
+
+#: includes/Mail/CentralMailboxes.php:250
+msgid "The external mail cron secret could not be generated."
+msgstr ""
+
+#: includes/Admin/Admin.php:1523
+#: includes/Mail/CentralMailboxes.php:289
+msgid "The external mail cron secret could not be revoked."
+msgstr ""
+
+#: includes/Mail/CentralMailboxes.php:254
+msgid "The external mail cron secret could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:1522
+msgid "The external mail cron secret was revoked."
+msgstr ""
+
+#: includes/Admin/Admin.php:1501
 msgid "The field could not be saved. Please check key and label."
 msgstr ""
 
-#: includes/Security/MimeValidator.php:153
+#: includes/Security/MimeValidator.php:156
 #. translators: 1: detected MIME type, 2: file extension
 msgid "The file content (%1$s) does not match the file extension \"%2$s\"."
 msgstr ""
 
-#: includes/Indexing/EmlExtractor.php:37
-#: includes/Indexing/PlainTextExtractor.php:35
+#: includes/Security/MimeValidator.php:149
+msgid "The file content type could not be determined."
+msgstr ""
+
+#: includes/Indexing/EmlExtractor.php:43
+#: includes/Indexing/PlainTextExtractor.php:41
 msgid "The file could not be read for indexing."
 msgstr ""
 
-#: includes/Storage/FileStorage.php:103
+#: includes/Storage/FileStorage.php:294
 msgid "The file could not be stored."
 msgstr ""
 
-#: includes/Capture/UploadService.php:142
+#: includes/Capture/UploadService.php:158
 msgid "The file exceeds the allowed maximum size."
 msgstr ""
 
-#: includes/Capture/UploadService.php:139
+#: includes/Capture/UploadService.php:155
 msgid "The file is empty or missing."
 msgstr ""
 
@@ -799,44 +2634,195 @@ msgstr ""
 msgid "The file version could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:682
+#: includes/Domain/FilingExceptionRelease.php:114
+msgid "The filing exception change could not be confirmed. Reload and check the document before retrying."
+msgstr ""
+
+#: includes/Domain/FilingExceptionRelease.php:130
+msgid "The filing exception or document changed. Reload the document before retrying."
+msgstr ""
+
+#: includes/Admin/Admin.php:1478
+msgid "The filing exception was removed and automatic filing was checked."
+msgstr ""
+
+#: includes/Domain/FilingExceptionRelease.php:122
+msgid "The filing exception was removed, but automatic filing could not be completed. Check the document and its folders before retrying."
+msgstr ""
+
+#: includes/Domain/FilingExceptionRelease.php:118
+msgid "The filing exception was removed, but the audit entry could not be saved. Check the document before reconciling."
+msgstr ""
+
+#: includes/Domain/FilingPlan.php:87
+msgid "The filing rule produces too many paths. Narrow the rule or its document assignments."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:378
+#: includes/Rest/FolderApi.php:392
+msgid "The folder assignment could not be changed."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:400
+msgid "The folder assignment could not be confirmed. Reload the document before retrying."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:428
+#: includes/Rest/FolderApi.php:433
+msgid "The folder assignment failed and its previous automatic filing state could not be restored. Contact an administrator before retrying."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:455
+msgid "The folder change was made, but its audit entry could not be saved. Contact an administrator before retrying."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:177
+msgid "The folder could not be created. Check its name and parent."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:269
+msgid "The folder could not be deleted."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:211
+msgid "The folder could not be renamed."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:185
+msgid "The folder was created but could not be loaded. Refresh before retrying."
+msgstr ""
+
+#: includes/Rest/FolderApi.php:219
+msgid "The folder was renamed but could not be loaded. Refresh before retrying."
+msgstr ""
+
+#: includes/Domain/VersionRepository.php:139
+msgid "The indexing queue could not be read."
+msgstr ""
+
+#: includes/Domain/VersionRepository.php:165
+msgid "The indexing version could not be read."
+msgstr ""
+
+#: includes/Domain/InvoiceFieldSetup.php:75
+msgid "The invoice type already has a conditional rule. Adjust it before setting up invoice fields."
+msgstr ""
+
+#: templates/mailboxes-page.php:58
+#. translators: %s: local date and time
+msgid "The latest scheduled run finished at %s."
+msgstr ""
+
+#: templates/mailboxes-page.php:56
+#. translators: %s: local date and time
+msgid "The latest scheduled run started at %s. It may still be running or may have been interrupted."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:115
+msgid "The mail credentials must not contain line breaks or null bytes."
+msgstr ""
+
+#: includes/Rest/Api.php:406
+msgid "The mail fetch could not be completed."
+msgstr ""
+
+#: includes/Admin/Admin.php:1513
 msgid "The mail fetch failed. Please check the settings."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:59
+#: includes/Mail/MailFetcher.php:257
+#: includes/Mail/MailFetcher.php:504
+#: includes/Mail/MailFetcher.php:565
+msgid "The mail review state could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:1515
+msgid "The mail review state could not be saved. Documents or mailbox changes may already exist; check both before retrying."
+msgstr ""
+
+#: includes/Mail/MailFetcher.php:248
+#: includes/Mail/MailFetcher.php:274
+msgid "The mail review state has changed. Reload the settings page."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:465
+msgid "The mail server connection could not be written."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:78
 msgid "The mail server could not be reached."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:216
+#: includes/Mail/ImapClient.php:506
+#: includes/Mail/ImapClient.php:545
 msgid "The mail server did not respond in time."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:233
+#: includes/Admin/Admin.php:1511
+#: includes/Mail/ImapClient.php:403
+#: includes/Mail/MailFetcher.php:366
+msgid "The mail server does not support safe UID-specific deletion."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:521
 msgid "The mail server rejected a command."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:94
+#: includes/Mail/ImapClient.php:119
 msgid "The mail server rejected the login credentials."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:236
+#: includes/Mail/ImapClient.php:492
+#: includes/Mail/ImapClient.php:499
+#: includes/Mail/ImapClient.php:528
+#: includes/Mail/ImapClient.php:550
 msgid "The mail server response was too large."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:67
+#: includes/Mail/ImapClient.php:268
+#: includes/Mail/ImapClient.php:294
+msgid "The mail server returned an ambiguous or unsupported message response."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:215
+msgid "The mail server returned an invalid search response."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:524
+#: includes/Mail/ImapClient.php:556
+msgid "The mail server sent an invalid response."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:89
 msgid "The mail server sent an unexpected greeting."
 msgstr ""
 
-#: includes/Admin/Admin.php:680
+#: includes/Mail/ImapClient.php:369
+#: includes/Mail/MailFetcher.php:390
+msgid "The mail server supports neither UID MOVE nor safe UID-specific deletion."
+msgstr ""
+
+#: includes/Admin/Admin.php:1507
 msgid "The mailbox connection failed. Please check the settings."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:108
+#: includes/Mail/ImapClient.php:138
 msgid "The mailbox could not be opened."
 msgstr ""
 
-#: includes/Mail/MailFetcher.php:234
+#: includes/Mail/ImapClient.php:62
+#: includes/Mail/MailboxSettings.php:85
+#: includes/Mail/MailFetcher.php:672
 msgid "The mailbox is not fully configured."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:134
+msgid "The mailbox name must not contain line breaks or null bytes."
+msgstr ""
+
+#: includes/Admin/Admin.php:1521
+#: includes/Admin/Admin.php:1526
+msgid "The mailbox was changed, but the audit entry could not be saved."
 msgstr ""
 
 #: includes/Capture/MediaLibraryImporter.php:52
@@ -851,145 +2837,504 @@ msgstr ""
 msgid "The media library contains no files."
 msgstr ""
 
-#: includes/Mail/ImapClient.php:146
-msgid "The message could not be fetched."
+#: includes/Mail/MailFetcher.php:159
+msgid "The message could not be displayed because its MIME structure is unsupported or invalid."
 msgstr ""
 
-#: includes/Storage/FileStorage.php:79
+#: includes/Mail/ImapClient.php:361
+msgid "The message could not be moved. Check the mailbox before retrying."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:386
+msgid "The message could not be removed from its original folder. Check both folders before retrying."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:413
+msgid "The message deletion status is uncertain. Check the mailbox before retrying."
+msgstr ""
+
+#: includes/Mail/MessageReceiptRepository.php:43
+#: includes/Mail/MessageReceiptRepository.php:79
+#: includes/Mail/MessageReceiptRepository.php:114
+#: includes/Mail/MessageReceiptRepository.php:313
+#: includes/Mail/MessageReceiptRepository.php:335
+#: includes/Mail/MessageReceiptRepository.php:372
+msgid "The message identity is invalid."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:378
+msgid "The message may have been copied but could not be removed from its original folder. Check both folders before retrying."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:384
+msgid "The message move status is uncertain. Check both folders before retrying."
+msgstr ""
+
+#: includes/Mail/MessageReceiptRepository.php:169
+#: includes/Mail/MessageReceiptRepository.php:319
+#: includes/Mail/MessageReceiptRepository.php:341
+msgid "The message reservation could not be read."
+msgstr ""
+
+#: includes/Mail/MessageReceiptRepository.php:262
+#: includes/Mail/MessageReceiptRepository.php:270
+#: includes/Mail/MessageReceiptRepository.php:289
+#: includes/Mail/MessageReceiptRepository.php:300
+#: includes/Mail/MessageReceiptRepository.php:353
+msgid "The message reservation could not be released."
+msgstr ""
+
+#: includes/Mail/MessageReceiptRepository.php:147
+msgid "The message reservation could not be saved."
+msgstr ""
+
+#: includes/Mail/MessageReceiptRepository.php:219
+#: includes/Mail/MessageReceiptRepository.php:242
+#: includes/Mail/MessageReceiptRepository.php:384
+msgid "The message reservation could not be updated."
+msgstr ""
+
+#: includes/Mail/MessageReceiptRepository.php:63
+msgid "The message reservation table is not available or is invalid."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:148
+msgid "The new inbox directory could not be created."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:156
+msgid "The new storage location could not be saved."
+msgstr ""
+
+#: includes/Mail/PersonalMailbox.php:56
+#: includes/Mail/PersonalMailbox.php:65
+#: includes/Mail/PersonalMailbox.php:105
+msgid "The personal mailbox could not be read."
+msgstr ""
+
+#: includes/Mail/PersonalMailbox.php:333
+msgid "The personal mailbox could not be removed."
+msgstr ""
+
+#: includes/Mail/PersonalMailbox.php:150
+msgid "The personal mailbox could not be saved."
+msgstr ""
+
+#: includes/Mail/PersonalMailbox.php:111
+#: includes/Mail/PersonalMailbox.php:115
+#: includes/Mail/PersonalMailbox.php:119
+msgid "The personal mailbox settings are invalid. Remove and configure the mailbox again."
+msgstr ""
+
+#: templates/browser.php:171
+msgid "The preview address is invalid. Reload the page and try again."
+msgstr ""
+
+#: templates/browser.php:173
+msgid "The preview could not be loaded. Please reload the page and try again."
+msgstr ""
+
+#: templates/browser.php:192
+#: templates/document-edit-page.php:337
+msgid "The previously selected correspondent is no longer assigned. Select an assigned correspondent or save Not assigned."
+msgstr ""
+
+#: includes/Rest/Api.php:662
+#. translators: 1: document ID, 2: filing error message
+msgid "The primary correspondent changed for document #%1$d, but automatic filing could not be updated: %2$s"
+msgstr ""
+
+#: includes/Domain/PrimaryCorrespondent.php:112
+msgid "The primary correspondent changed. Reload the document before retrying."
+msgstr ""
+
+#: includes/Domain/PrimaryCorrespondent.php:224
+msgid "The primary correspondent could not be loaded."
+msgstr ""
+
+#: includes/Domain/PrimaryCorrespondent.php:133
+msgid "The primary correspondent could not be saved. Reload and check the document before retrying."
+msgstr ""
+
+#: includes/Admin/Admin.php:1007
+#: includes/Rest/Api.php:654
+msgid "The primary correspondent was changed, but its audit entry could not be saved. Contact an administrator before retrying."
+msgstr ""
+
+#: includes/Rest/Api.php:671
+msgid "The primary correspondent was saved, but its current status could not be confirmed. Reload and check the document before retrying."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:256
+msgid "The protected storage could not be prepared. Check directory permissions and try again."
+msgstr ""
+
+#: templates/mailboxes-page.php:69
+msgid "The recorded time is more than one hour old or in the future. Check scheduling, the server clock and whether the run was interrupted."
+msgstr ""
+
+#: templates/browser.php:177
+msgid "The request failed. Please try again."
+msgstr ""
+
+#: includes/Admin/Admin.php:678
+#: includes/Mail/PersonalMailbox.php:193
+msgid "The requested mailbox page is invalid."
+msgstr ""
+
+#: templates/settings-page.php:94
+msgid "The review state is invalid and requires administrator investigation before mail fetch can resume."
+msgstr ""
+
+#: templates/mailboxes-page.php:60
+msgid "The run failed. Check the server logs."
+msgstr ""
+
+#: templates/mailboxes-page.php:64
+msgid "The run reported no errors."
+msgstr ""
+
+#: includes/Setup/Cron.php:156
+#: includes/Setup/Cron.php:168
+msgid "The scheduled mail run status could not be saved."
+msgstr ""
+
+#: includes/Setup/Cron.php:192
+msgid "The scheduled mail run status is invalid. Check the database and logs."
+msgstr ""
+
+#: includes/Mail/MailFetcher.php:379
+msgid "The selected mailbox changed. Reload the mailbox and try again."
+msgstr ""
+
+#: includes/Mail/ImapClient.php:247
+#: includes/Mail/ImapClient.php:261
+#: includes/Mail/MailFetcher.php:97
+#: includes/Mail/MessageSelection.php:101
+msgid "The selected message cannot be verified. Reload the mailbox and select it again."
+msgstr ""
+
+#: includes/Admin/Admin.php:1220
+msgid "The settings could not be saved."
+msgstr ""
+
+#: includes/Admin/Admin.php:1497
+msgid "The settings were saved, but their audit entry could not be saved."
+msgstr ""
+
+#: includes/Storage/StorageMigration.php:66
+#: includes/Storage/StorageMigration.php:71
+msgid "The source and destination must be existing accessible directories; the destination must be writable."
+msgstr ""
+
+#: includes/Storage/FileStorage.php:270
 msgid "The source file is not readable."
 msgstr ""
 
-#: includes/Storage/FileStorage.php:89
+#: includes/Storage/FileStorage.php:280
 msgid "The storage directory could not be created."
 msgstr ""
 
-#: includes/Rest/Api.php:299
+#: includes/Storage/FileStorage.php:126
+#: includes/Storage/FileStorage.php:130
+#: includes/Storage/FileStorage.php:136
+msgid "The storage lock is unavailable."
+msgstr ""
+
+#: templates/browser.php:100
+#: templates/document-edit-page.php:220
+msgid "The title is generated automatically when saving."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:97
+msgid "The title template contains an unknown or hidden field."
+msgstr ""
+
+#: includes/Domain/DocumentTypeRules.php:222
+msgid "The title template produced an empty title."
+msgstr ""
+
+#: includes/Rest/Api.php:537
 msgid "The upload failed. Please try again."
+msgstr ""
+
+#: templates/browser.php:179
+msgid "The upload result is uncertain. Check All documents before attempting another upload."
 msgstr ""
 
 #: includes/Security/MimeValidator.php:133
 msgid "The uploaded file could not be read."
 msgstr ""
 
-#: templates/document-edit-page.php:41
+#: templates/types-page.php:114
+msgid "The visual editor cannot display these rules. The original JSON remains available below."
+msgstr ""
+
+#: templates/browser.php:185
+msgid "There are unsaved changes. Discard them?"
+msgstr ""
+
+#: templates/personal-mail-page.php:153
+msgid "These import settings are saved for a future feature and currently have no effect."
+msgstr ""
+
+#: includes/Admin/Admin.php:1484
+#. translators: 1: shared documents checked in this batch, 2: documents needing attention
+msgid "This batch checked %1$d shared document(s); %2$d need attention."
+msgstr ""
+
+#: includes/Domain/DocumentTypes.php:254
+msgid "This change would invalidate a document type condition. Adjust the condition first."
+msgstr ""
+
+#: includes/Domain/DocumentTypes.php:275
+msgid "This change would invalidate an automatic filing rule. Adjust the document type rule first."
+msgstr ""
+
+#: templates/document-edit-page.php:57
 #. translators: %s: retention end date
 msgid "This document is protected by a retention period until %s and cannot be deleted permanently before that date."
 msgstr ""
 
-#: includes/Admin/Admin.php:671
-#: includes/Rest/Api.php:373
+#: includes/Admin/Admin.php:1495
+#: includes/Rest/Api.php:860
 msgid "This document is protected by its retention period and cannot be deleted permanently yet."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:58
-#: templates/document-edit-page.php:58
+#: includes/Domain/DocumentRepository.php:307
+#: includes/Domain/DocumentTypes.php:92
+#: includes/Domain/InvoiceFieldSetup.php:71
+msgid "This document type changed. Reload the page before saving."
+msgstr ""
+
+#: templates/document-edit-page.php:98
+msgid "This is a read-only preview. It does not create folders or change document assignments."
+msgstr ""
+
+#: includes/Admin/Admin.php:1512
+msgid "This mailbox matches another central mailbox. Check the configurations before fetching."
+msgstr ""
+
+#: includes/Mail/CentralMailboxes.php:125
+#. translators: %s: name of the other central mailbox
+msgid "This mailbox matches the additional central mailbox \"%s\". Remove or change the duplicate before fetching."
+msgstr ""
+
+#: includes/Mail/CentralMailboxes.php:116
+msgid "This mailbox matches the enabled original central mailbox. Disable its automatic fetch or use different mailbox settings."
+msgstr ""
+
+#: templates/personal-mail-page.php:36
+msgid "This message has no attachments."
+msgstr ""
+
+#: includes/Mail/MailFetcher.php:432
+#: includes/Mail/MessageReceiptRepository.php:145
+msgid "This message is already reserved or has been imported."
+msgstr ""
+
+#: templates/settings-page.php:42
+msgid "This unread message already has a repeat-import block. It was not fetched again."
+msgstr ""
+
+#: includes/Admin/DocumentsListTable.php:60
+#: templates/browser.php:101
+#: templates/document-edit-page.php:224
 msgid "Title"
 msgstr ""
 
-#: includes/Admin/Admin.php:665
-#: includes/Rest/Api.php:290
-#: includes/Rest/Api.php:430
-#: includes/Rest/Api.php:511
+#: templates/types-page.php:187
+msgid "Title template"
+msgstr ""
+
+#: includes/Admin/Admin.php:1475
+#: includes/Mail/PersonalMailbox.php:171
+#: includes/Mail/PersonalMailbox.php:201
+#: includes/Mail/PersonalMailbox.php:240
+#: includes/Rest/Api.php:384
+#: includes/Rest/Api.php:392
+#: includes/Rest/Api.php:528
+#: includes/Rest/Api.php:626
+#: includes/Rest/Api.php:690
+#: includes/Rest/Api.php:922
+#: includes/Rest/Api.php:1059
+#: includes/Rest/FolderApi.php:127
 msgid "Too many requests. Please wait a moment."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:217
-#: includes/Admin/DocumentsListTable.php:311
+#: includes/Admin/DocumentsListTable.php:256
+#: includes/Admin/DocumentsListTable.php:363
 msgid "Trash"
 msgstr ""
 
 #: templates/fields-page.php:29
-#: templates/fields-page.php:79
+#: templates/fields-page.php:106
 #: templates/import-page.php:51
 msgid "Type"
 msgstr ""
 
-#: templates/settings-page.php:183
+#: includes/Privacy.php:362
+msgid "UIDVALIDITY"
+msgstr ""
+
+#: templates/browser.php:174
+#: templates/document-edit-page.php:214
+msgid "Unavailable document type:"
+msgstr ""
+
+#: templates/types-page.php:105
+msgid "Unavailable selection"
+msgstr ""
+
+#: templates/settings-page.php:212
 msgid "Uninstall"
 msgstr ""
 
-#: includes/Admin/Admin.php:484
+#: includes/Admin/Admin.php:1183
 msgid "Unknown action."
 msgstr ""
 
-#: templates/document-edit-page.php:141
+#: templates/personal-mail-page.php:73
+msgid "Unread"
+msgstr ""
+
+#: templates/personal-mail-page.php:52
+msgid "Unread messages"
+msgstr ""
+
+#: includes/Privacy.php:430
+msgid "Unresolved message reservations were retained and require manual review before release."
+msgstr ""
+
+#: templates/document-edit-page.php:312
 msgid "Until this date the document cannot be deleted permanently."
 msgstr ""
 
-#: includes/Domain/DocumentRepository.php:40
+#: includes/Domain/DocumentRepository.php:65
 msgid "Untitled document"
 msgstr ""
 
-#: templates/fields-page.php:106
+#: templates/fields-page.php:144
 msgid "Update field"
 msgstr ""
 
-#: templates/upload-page.php:73
+#: templates/browser.php:74
+#: templates/upload-page.php:89
 msgid "Upload"
 msgstr ""
 
-#: templates/document-edit-page.php:185
+#: templates/browser.php:65
+msgid "Upload document"
+msgstr ""
+
+#: templates/document-edit-page.php:377
 msgid "Upload new version"
 msgstr ""
 
-#: templates/document-edit-page.php:188
+#: templates/document-edit-page.php:380
 msgid "Upload version"
 msgstr ""
 
-#: templates/upload-page.php:49
+#: templates/upload-page.php:56
 msgid "Upload without JavaScript"
 msgstr ""
 
-#: includes/Admin/Admin.php:205
+#: includes/Admin/Admin.php:275
 msgid "Uploading…"
 msgstr ""
 
 #: templates/audit-page.php:45
-#: templates/document-edit-page.php:198
+#: templates/document-edit-page.php:390
 msgid "User"
 msgstr ""
 
-#: templates/settings-page.php:122
+#: includes/Privacy.php:235
+#: templates/mailboxes-page.php:115
+#: templates/mailboxes-page.php:182
+#: templates/personal-mail-page.php:135
 msgid "Username"
 msgstr ""
 
-#: templates/document-edit-page.php:159
+#: templates/document-edit-page.php:351
 msgid "Version"
 msgstr ""
 
+#: includes/Privacy.php:142
+msgid "Version ID"
+msgstr ""
+
 #: templates/import-page.php:18
-#: templates/settings-page.php:75
+#: templates/settings-page.php:163
 msgid "Watched inbox directory"
 msgstr ""
 
-#: templates/settings-page.php:137
+#: includes/Privacy.php:243
+#: templates/mailboxes-page.php:193
+#: templates/personal-mail-page.php:143
 msgid "What to store"
 msgstr ""
 
+#: templates/types-page.php:201
+msgid "Without the visual editor, enter a JSON list of filing rules. Existing rules are preserved."
+msgstr ""
+
+#: templates/types-page.php:86
+msgid "Year"
+msgstr ""
+
+#: templates/browser.php:55
 #: templates/fields-page.php:43
 msgid "Yes"
 msgstr ""
 
-#: includes/Admin/Admin.php:750
+#: includes/Admin/Admin.php:1594
+#: includes/Mail/PersonalMailbox.php:81
 msgid "You are not allowed to access this page."
 msgstr ""
 
-#: includes/Storage/DownloadController.php:72
+#: includes/Rest/Api.php:1086
+msgid "You are not allowed to change the retention period."
+msgstr ""
+
+#: includes/Domain/DocumentRepository.php:75
+msgid "You are not allowed to create private documents."
+msgstr ""
+
+#: includes/Storage/DownloadController.php:79
 msgid "You are not allowed to download this file."
 msgstr ""
 
-#: includes/Admin/DocumentsListTable.php:108
+#: includes/Admin/DocumentsListTable.php:110
+#: includes/Domain/FilingExceptionRelease.php:35
 msgid "You are not allowed to perform this action."
 msgstr ""
 
-#: templates/settings-page.php:58
+#: includes/Rest/Api.php:435
+msgid "You are not allowed to view documents in this status."
+msgstr ""
+
+#: templates/browser.php:182
+msgid "You cannot assign documents to folders. Select All documents before uploading."
+msgstr ""
+
+#: templates/personal-mail-page.php:22
+msgid "Your mailbox settings are separate from other users and this site's central mailboxes. The password is stored encrypted and is never displayed."
+msgstr ""
+
+#: templates/settings-page.php:146
 msgid "ZIP archives"
 msgstr ""
 
-#: templates/document-edit-page.php:121
-#: templates/settings-page.php:84
+#: templates/types-page.php:104
+msgid "— Select —"
+msgstr ""
+
+#: templates/document-edit-page.php:289
+#: templates/settings-page.php:172
+#: templates/types-page.php:244
+#: templates/types-page.php:256
 #: templates/upload-page.php:39
-#: templates/upload-page.php:65
+#: templates/upload-page.php:72
 msgid "— none —"
 msgstr ""
 

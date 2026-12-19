@@ -2,6 +2,29 @@
 
 Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 
+## Nicht veröffentlicht
+### Verbessert
+- Geplante zentrale Mailabrufe zeigen ihren letzten Laufstatus mit Warnung bei überalterten oder möglicherweise unterbrochenen Läufen; parallele Gesamtläufe werden gesperrt.
+- Alle zentralen Postfächer einschließlich des bisherigen ursprünglichen Postfachs werden gemeinsam unter **Zentrale Postfächer** verwaltet; allgemeine Einstellungen bearbeiten keine Postfachdaten mehr.
+- Zentrale Postfächer: Ein deaktiviertes ursprüngliches Postfach blockiert nicht mehr die Bearbeitung einer passenden zusätzlichen Konfiguration; Doppelabrufe bleiben gesperrt und Konfliktmeldungen werden präzisiert.
+- Allgemeine Einstellungen: Ein fehlgeschlagener Audit-Eintrag nach erfolgreichem Speichern wird ausdrücklich gemeldet; die Änderung bleibt gespeichert.
+- E-Mail-Prüfung: Hinweis auf mögliche unregistrierte Dateien nach einem unterbrochenen Import ergänzt.
+- Zentraler E-Mail-Abruf: Optionaler Wiederholschutz für neue Importe mit expliziter Prüfentscheidung; fehlende UIDVALIDITY wird bei ungeschütztem Import gemeldet.
+- Ursprüngliches E-Mail-Postfach: Geänderte Verbindungsdaten erfordern erneute Passworteingabe; gespeicherte Passwörter können bei deaktiviertem Abruf ausdrücklich entfernt werden. Ungültige Socket-Ziele und fehlgeschlagene Einstellungsschreibvorgänge werden gemeldet.
+- Zentrale E-Mail-Erfassung: Direkt identische Postfachkonfigurationen werden vor dem Abruf und beim Speichern zusätzlicher Postfächer abgewiesen; erkannte Cron-Fehler werden auch ohne Debug-Modus protokolliert.
+- Zentrale E-Mail-Erfassung: Fehler bei Standardaufbewahrung oder den Erfassungs- und Mail-Audit-Einträgen verhindern eine Postfachänderung; bereits erstellte Dokumente und die Prüfmarkierung bleiben zur Klärung bestehen.
+- Automatische Ablage: Reguläre Abgleiche setzen den Prüfstatus vor Ordneränderungen und lehnen mehrdeutige Dokument-Sichtbarkeit ab.
+- Automatische Ablage: Beim Aufheben einer Ausnahme wird vor der Änderung ein Prüfstatus abgesichert, der bei Teilfehlern bestehen bleibt.
+- Automatische Ablage: Berechtigte können eine angezeigte Pfadausnahme konfliktgeprüft aufheben und die Dokumentablage unmittelbar erneut abgleichen.
+- Automatische Ablage: Die schreibgeschützte Dokumentvorschau kennzeichnet aktuelle Zielpfade, deren automatische Zuordnung manuell ausgenommen wurde.
+- Automatische Ablage: Backend-Dokumentliste und E-Mail-Archiv kennzeichnen fehlgeschlagene Abgleiche und bieten einen Filter für markierte Einträge; die Dokumententypseite verlinkt beide Listen.
+- Dokumententypen: Visueller Editor für mehrere Ablageregeln mit Ausgangsordnern, geordneten Ebenen und Strukturvorschau; bestehende Regelkennungen und ein JSON-Fallback bleiben erhalten.
+- Frontend: Warnung bei ungespeicherten Dokumentänderungen, sichtbare Rechnungs- und Pflichtfelder, aktive und zurücksetzbare Filter, zusätzliche Angaben in der Dokumentliste, Checkboxen für Zuordnungen, mobile Navigation und aktionsnahe Rückmeldungen.
+- Automatische Ablage: Feldverwalter sehen im Backend-Dokumenteditor eine schreibgeschützte Vorschau berechneter Ablagepfade, fehlender Quelldaten und vorhandener sichtbarer Ordner.
+- Automatische Ablage: Gemeinsame typisierte Dokumente werden beim Erstellen, Speichern und bei relevanten REST-Zuordnungsänderungen anhand ihrer Regeln abgelegt. Fehlende sichtbare Ordner werden erstellt; Herkunft, manuelle Zuordnungen und manuelle Ausnahmen werden erhalten. Private Dokumente bleiben bis zur datenschutzsicheren Unterstützung privater leerer Ordner von der Automatik ausgenommen.
+- Automatische Ablage: Bearbeiter können den Abgleich eines einzelnen gemeinsamen Dokuments unabhängig von einer Metadatenänderung erneut starten.
+- Automatische Ablage: Feldverwalter können den Abgleich gemeinsamer Bestandsdokumente in Fortsetzungsstapeln mit höchstens 25 Dokumenten pro Anfrage starten; private Dokumente werden ausgeschlossen und Einzelfehler unterbrechen den Stapel nicht.
+
 ## [0.1.0] – 2025-12-05
 ### Hinzugefügt
 - Erstveröffentlichung (MVP + Ausbaustufen 2–4)

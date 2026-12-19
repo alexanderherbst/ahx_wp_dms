@@ -8,7 +8,9 @@
 namespace AHX\DMS\Admin;
 
 use AHX\DMS\Domain\DocumentRepository;
+use AHX\DMS\Domain\FilingService;
 use AHX\DMS\Domain\PostTypes;
+use AHX\DMS\Mail\OriginalMessage;
 use AHX\DMS\Plugin;
 use AHX\DMS\Security\Capabilities;
 use AHX\DMS\Storage\DownloadController;
@@ -108,13 +110,16 @@ final class DocumentsListTable extends \WP_List_Table {
 			wp_die( esc_html__( 'You are not allowed to perform this action.', 'ahx-wp-dms' ), 403 );
 		}
 		$ids = isset( $_REQUEST['document'] ) ? array_map( 'absint', (array) $_REQUEST['document'] ) : array();
+		$trash_failed = false;
 		foreach ( $ids as $document_id ) {
-			if ( ! $this->plugin->documents()->is_document( $document_id ) ) {
+			if ( ! $this->plugin->documents()->is_document( $document_id ) || ! $this->plugin->document_access()->can_read( $document_id ) ) {
 				continue;
 			}
 			switch ( $action ) {
 				case 'trash':
-					$this->plugin->documents()->trash( $document_id );
+					if ( ! $this->plugin->documents()->trash( $document_id ) ) {
+						$trash_failed = true;
+					}
 					break;
 				case 'restore':
 					$this->plugin->documents()->restore( $document_id );
@@ -125,6 +130,9 @@ final class DocumentsListTable extends \WP_List_Table {
 					}
 					break;
 			}
+		}
+		if ( $trash_failed ) {
+			wp_die( esc_html__( 'Some documents could not be moved to the trash. Check the document list and trash before retrying.', 'ahx-wp-dms' ), '', array( 'response' => 409 ) );
 		}
 	}
 
@@ -141,6 +149,16 @@ final class DocumentsListTable extends \WP_List_Table {
 			'posts_per_page' => $per_page,
 			'paged'          => $paged,
 		);
+		$view = 'trash' === $this->current_status() ? 'all' : $this->current_view();
+		if ( 'all' !== $view ) {
+			$args['meta_query'] = array( OriginalMessage::meta_query( $view ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Separates archived mail from the document list.
+		}
+		if ( 'publish' === $this->current_status() && $this->filing_attention_only() ) {
+			$args['meta_query'][] = array(
+				'key'   => FilingService::META_PENDING,
+				'value' => '1',
+			);
+		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only list filters.
 		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'date';
@@ -157,7 +175,7 @@ final class DocumentsListTable extends \WP_List_Table {
 
 		$search = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : '';
 		if ( '' !== $search ) {
-			$ids              = $this->plugin->search()->document_ids_matching( $search );
+			$ids              = $this->plugin->search()->document_ids_matching( $search, $view );
 			$args['post__in'] = array() !== $ids ? $ids : array( 0 );
 		}
 
@@ -200,15 +218,36 @@ final class DocumentsListTable extends \WP_List_Table {
 	protected function get_views() {
 		$counts  = wp_count_posts( PostTypes::POST_TYPE );
 		$current = $this->current_status();
+		$view    = $this->current_view();
 		$base    = admin_url( 'admin.php?page=' . Admin::PAGE_DOCUMENTS );
+		$totals  = array();
+		foreach ( array( 'documents', 'emails' ) as $scope ) {
+			$query = new \WP_Query(
+				array(
+					'post_type'      => PostTypes::POST_TYPE,
+					'post_status'    => 'publish',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_query'     => array( OriginalMessage::meta_query( $scope ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Counts match the separate list views.
+				)
+			);
+			$totals[ $scope ] = (int) $query->found_posts;
+		}
 
-		return array(
+		$views = array(
 			'all'   => sprintf(
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
 				esc_url( $base ),
-				'publish' === $current ? ' class="current"' : '',
+				'publish' === $current && 'documents' === $view ? ' class="current"' : '',
 				esc_html__( 'Active', 'ahx-wp-dms' ),
-				(int) ( $counts->publish ?? 0 )
+				$totals['documents']
+			),
+			'emails' => sprintf(
+				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
+				esc_url( add_query_arg( 'view', 'emails', $base ) ),
+				'publish' === $current && 'emails' === $view ? ' class="current"' : '',
+				esc_html__( 'E-mail archive', 'ahx-wp-dms' ),
+				$totals['emails']
 			),
 			'trash' => sprintf(
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
@@ -218,6 +257,10 @@ final class DocumentsListTable extends \WP_List_Table {
 				(int) ( $counts->trash ?? 0 )
 			),
 		);
+		if ( ! current_user_can( Capabilities::DELETE ) ) {
+			unset( $views['trash'] );
+		}
+		return $views;
 	}
 
 	/**
@@ -236,6 +279,13 @@ final class DocumentsListTable extends \WP_List_Table {
 		echo '<div class="alignleft actions">';
 		$this->dropdown( PostTypes::TAX_CATEGORY, 'dms_category', __( 'All categories', 'ahx-wp-dms' ), $category );
 		$this->dropdown( PostTypes::TAX_CORRESPONDENT, 'dms_correspondent', __( 'All correspondents', 'ahx-wp-dms' ), $correspondent );
+		if ( 'publish' === $this->current_status() ) {
+			echo '<label class="screen-reader-text" for="ahx-dms-filing-filter">' . esc_html__( 'Automatic filing status', 'ahx-wp-dms' ) . '</label>';
+			echo '<select id="ahx-dms-filing-filter" name="filing_attention">';
+			echo '<option value="">' . esc_html__( 'All filing statuses', 'ahx-wp-dms' ) . '</option>';
+			echo '<option value="1"' . selected( $this->filing_attention_only(), true, false ) . '>' . esc_html__( 'Automatic filing needs attention', 'ahx-wp-dms' ) . '</option>';
+			echo '</select>';
+		}
 		submit_button( __( 'Filter', 'ahx-wp-dms' ), '', 'filter_action', false );
 		echo '</div>';
 	}
@@ -330,10 +380,14 @@ final class DocumentsListTable extends \WP_List_Table {
 		}
 
 		$title = '' !== $item->post_title ? $item->post_title : __( '(no title)', 'ahx-wp-dms' );
+		$filing_attention = 'publish' === $item->post_status && '1' === get_post_meta( $document_id, FilingService::META_PENDING, true )
+			? ' <span class="description">— ' . esc_html__( 'Automatic filing needs attention', 'ahx-wp-dms' ) . '</span>'
+			: '';
 		return sprintf(
-			'<strong><a class="row-title" href="%s">%s</a></strong>%s',
+			'<strong><a class="row-title" href="%s">%s</a></strong>%s%s',
 			esc_url( $edit_url ),
 			esc_html( $title ),
+			$filing_attention,
 			$this->row_actions( $actions )
 		);
 	}
@@ -402,7 +456,23 @@ final class DocumentsListTable extends \WP_List_Table {
 	private function current_status(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter.
 		$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : 'publish';
-		return 'trash' === $status ? 'trash' : 'publish';
+		return 'trash' === $status && current_user_can( Capabilities::DELETE ) ? 'trash' : 'publish';
+	}
+
+	/**
+	 * Current active list view.
+	 */
+	private function current_view(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter.
+		return isset( $_GET['view'] ) && is_string( $_GET['view'] ) && 'emails' === sanitize_key( wp_unslash( $_GET['view'] ) ) ? 'emails' : 'documents';
+	}
+
+	/**
+	 * Whether the read-only filing attention filter is active.
+	 */
+	private function filing_attention_only(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter.
+		return isset( $_GET['filing_attention'] ) && is_string( $_GET['filing_attention'] ) && '1' === wp_unslash( $_GET['filing_attention'] );
 	}
 
 	/**

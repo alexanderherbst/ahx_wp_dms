@@ -42,6 +42,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endforeach; ?>
 		</select>
 	</p>
+	<p>
+		<label for="ahx-dms-upload-visibility"><?php esc_html_e( 'Document visibility', 'ahx-wp-dms' ); ?></label>
+		<select id="ahx-dms-upload-visibility">
+			<option value="shared"><?php esc_html_e( 'Shared with DMS users', 'ahx-wp-dms' ); ?></option>
+			<option value="private"><?php esc_html_e( 'Private to me and site administrators', 'ahx-wp-dms' ); ?></option>
+		</select>
+	</p>
 
 	<ul id="ahx-dms-upload-list" class="ahx-dms-upload-list" aria-live="polite"></ul>
 
@@ -66,6 +73,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<?php foreach ( $categories as $ahx_dms_term_id => $ahx_dms_term_name ) : ?>
 								<option value="<?php echo (int) $ahx_dms_term_id; ?>"><?php echo esc_html( $ahx_dms_term_name ); ?></option>
 							<?php endforeach; ?>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ahx_dms_visibility"><?php esc_html_e( 'Document visibility', 'ahx-wp-dms' ); ?></label></th>
+					<td>
+						<select id="ahx_dms_visibility" name="visibility">
+							<option value="shared"><?php esc_html_e( 'Shared with DMS users', 'ahx-wp-dms' ); ?></option>
+							<option value="private"><?php esc_html_e( 'Private to me and site administrators', 'ahx-wp-dms' ); ?></option>
 						</select>
 					</td>
 				</tr>

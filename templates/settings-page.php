@@ -6,8 +6,9 @@
  * @var array<string, mixed> $options
  * @var array<int, string>   $categories
  * @var string               $inbox_dir
- * @var bool                 $sodium_available
+ * @var string               $storage_dir
  * @var int[]                $retention_review
+ * @var mixed                $mail_pending
  */
 
 use AHX\DMS\Admin\Admin;
@@ -19,6 +20,81 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap ahx-dms-wrap">
 	<h1><?php esc_html_e( 'AHX DMS Settings', 'ahx-wp-dms' ); ?></h1>
+
+	<h2><?php esc_html_e( 'Document storage', 'ahx-wp-dms' ); ?></h2>
+	<p><?php esc_html_e( 'Current storage location:', 'ahx-wp-dms' ); ?> <code><?php echo esc_html( $storage_dir ); ?></code></p>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="ahx_dms_storage_move" />
+		<?php wp_nonce_field( 'ahx_dms_storage_move', 'ahx_dms_nonce' ); ?>
+		<p><label for="storage_dir"><?php esc_html_e( 'New absolute storage directory', 'ahx-wp-dms' ); ?></label><br />
+			<input type="text" id="storage_dir" name="storage_dir" class="large-text" required /></p>
+		<p class="description"><?php esc_html_e( 'Choose an existing, empty, writable directory outside every publicly served path. Verify that aliases, other sites and backups cannot expose it. The check cannot detect every web server configuration.', 'ahx-wp-dms' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Stop the scanner and empty the current inbox first. Files are copied and checked before switching; the old files remain and must be protected. After a failed or interrupted copy, use another empty destination or clean the incomplete copy manually.', 'ahx-wp-dms' ); ?></p>
+		<p><label><input type="checkbox" name="storage_confirm" value="1" required /> <?php esc_html_e( 'I verified the destination is private and stopped the scanner.', 'ahx-wp-dms' ); ?></label></p>
+		<?php submit_button( __( 'Copy files and change storage location', 'ahx-wp-dms' ), 'secondary' ); ?>
+	</form>
+
+	<?php if ( null !== $mail_pending ) : ?>
+		<div class="notice notice-error inline">
+			<p><strong><?php esc_html_e( 'Mail fetch is paused until the previous message has been checked.', 'ahx-wp-dms' ); ?></strong></p>
+			<?php if ( is_array( $mail_pending ) && isset( $mail_pending['token'] ) && is_string( $mail_pending['token'] ) ) : ?>
+				<?php if ( ! empty( $mail_pending['receipt_duplicate'] ) ) : ?>
+					<p><?php esc_html_e( 'This unread message already has a repeat-import block. It was not fetched again.', 'ahx-wp-dms' ); ?></p>
+				<?php endif; ?>
+				<p>
+					<?php
+					printf(
+						/* translators: 1: UID, 2: server, 3: account, 4: mailbox, 5: UTC start time */
+						esc_html__( 'Message UID %1$d; server: %2$s; account: %3$s; mailbox: %4$s; started: %5$s UTC.', 'ahx-wp-dms' ),
+						(int) ( $mail_pending['uid'] ?? 0 ),
+						esc_html( (string) ( $mail_pending['host'] ?? '' ) ),
+						esc_html( (string) ( $mail_pending['user'] ?? '' ) ),
+						esc_html( (string) ( $mail_pending['mailbox'] ?? '' ) ),
+						esc_html( (string) ( $mail_pending['started'] ?? '' ) )
+					);
+					?>
+				</p>
+				<?php if ( isset( $mail_pending['port'] ) && is_int( $mail_pending['port'] ) && $mail_pending['port'] > 0 && $mail_pending['port'] <= 65535 ) : ?>
+					<p><?php printf( /* translators: %d: IMAP server port */ esc_html__( 'Server port: %d.', 'ahx-wp-dms' ), (int) $mail_pending['port'] ); ?></p>
+				<?php endif; ?>
+				<?php
+				$ahx_dms_uid_validity = $mail_pending['uidvalidity'] ?? null;
+				if ( is_string( $ahx_dms_uid_validity ) && preg_match( '/^[1-9][0-9]{0,9}$/', $ahx_dms_uid_validity ) && ( strlen( $ahx_dms_uid_validity ) < 10 || strcmp( $ahx_dms_uid_validity, '4294967295' ) <= 0 ) ) :
+					?>
+					<p>
+						<?php
+						printf(
+							/* translators: %s: IMAP UIDVALIDITY */
+							esc_html__( 'Mailbox UIDVALIDITY: %s. Verify that it still matches before using the UID to identify the message.', 'ahx-wp-dms' ),
+							esc_html( $ahx_dms_uid_validity )
+						);
+						?>
+					</p>
+				<?php else : ?>
+					<p><?php esc_html_e( 'Mailbox UIDVALIDITY is unavailable. The UID alone may no longer identify the same message.', 'ahx-wp-dms' ); ?></p>
+				<?php endif; ?>
+				<p><?php esc_html_e( 'Check the mailbox and the DMS, including the trash, for already imported parts. Before resuming, resolve the message in the mailbox or ensure that importing it again is safe. A retry can create duplicates.', 'ahx-wp-dms' ); ?></p>
+				<p><?php esc_html_e( 'After an interrupted import, check the document storage for leftover mail temporary files. Stop mail processing before removing them.', 'ahx-wp-dms' ); ?></p>
+				<p><?php esc_html_e( 'An interrupted import can also leave stored files without a document record. Check references and backups before removing any files.', 'ahx-wp-dms' ); ?></p>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="ahx_dms_mail_release" />
+					<input type="hidden" name="mail_token" value="<?php echo esc_attr( $mail_pending['token'] ); ?>" />
+					<?php wp_nonce_field( 'ahx_dms_mail_release', 'ahx_dms_nonce' ); ?>
+					<?php if ( array_key_exists( 'receipt_token', $mail_pending ) ) : ?>
+						<fieldset>
+							<legend><?php esc_html_e( 'After checking this message', 'ahx-wp-dms' ); ?></legend>
+							<p><label><input type="radio" name="mail_receipt_decision" value="keep" required /> <?php esc_html_e( 'Keep the repeat-import block. Resolve the unread message in the mailbox before resuming.', 'ahx-wp-dms' ); ?></label></p>
+							<p><label><input type="radio" name="mail_receipt_decision" value="retry" required /> <?php esc_html_e( 'Allow this message to be imported again. This can create duplicates.', 'ahx-wp-dms' ); ?></label></p>
+						</fieldset>
+					<?php endif; ?>
+					<p><label><input type="checkbox" name="mail_confirm" value="1" required /> <?php esc_html_e( 'I have checked the message and understand the risk of duplicate imports.', 'ahx-wp-dms' ); ?></label></p>
+					<?php submit_button( __( 'Resume mail fetch', 'ahx-wp-dms' ), 'secondary' ); ?>
+				</form>
+			<?php else : ?>
+				<p><?php esc_html_e( 'The review state is invalid and requires administrator investigation before mail fetch can resume.', 'ahx-wp-dms' ); ?></p>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 
 	<?php if ( array() !== $retention_review ) : ?>
 		<div class="notice notice-warning inline">
@@ -103,72 +179,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</table>
 
 		<h2><?php esc_html_e( 'E-mail capture (IMAP)', 'ahx-wp-dms' ); ?></h2>
-		<?php if ( ! $sodium_available ) : ?>
-			<div class="notice notice-error inline"><p><?php esc_html_e( 'The PHP sodium extension is missing. Mailbox passwords cannot be stored securely, therefore e-mail capture is unavailable.', 'ahx-wp-dms' ); ?></p></div>
-		<?php endif; ?>
+		<p><a href="<?php echo esc_url( add_query_arg( 'page', Admin::PAGE_MAILBOXES, admin_url( 'admin.php' ) ) ); ?>"><?php esc_html_e( 'Manage central mailboxes', 'ahx-wp-dms' ); ?></a></p>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Enable', 'ahx-wp-dms' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Duplicate protection', 'ahx-wp-dms' ); ?></th>
 				<td>
-					<label for="mail_enabled">
-						<input type="checkbox" id="mail_enabled" name="mail_enabled" value="1" <?php checked( (bool) $options['mail_enabled'] ); ?> <?php disabled( ! $sodium_available ); ?> />
-						<?php esc_html_e( 'Fetch documents from a mailbox every fifteen minutes', 'ahx-wp-dms' ); ?>
-					</label>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="mail_host"><?php esc_html_e( 'IMAP server', 'ahx-wp-dms' ); ?></label></th>
-				<td>
-					<input type="text" id="mail_host" name="mail_host" class="regular-text" value="<?php echo esc_attr( (string) $options['mail_host'] ); ?>" autocomplete="off" />
-					<label for="mail_port"><?php esc_html_e( 'Port', 'ahx-wp-dms' ); ?></label>
-					<input type="number" id="mail_port" name="mail_port" class="small-text" value="<?php echo (int) $options['mail_port']; ?>" />
-					<label for="mail_encryption"><?php esc_html_e( 'Encryption', 'ahx-wp-dms' ); ?></label>
-					<select id="mail_encryption" name="mail_encryption">
-						<option value="ssl" <?php selected( $options['mail_encryption'], 'ssl' ); ?>><?php esc_html_e( 'SSL/TLS', 'ahx-wp-dms' ); ?></option>
-						<option value="tls" <?php selected( $options['mail_encryption'], 'tls' ); ?>><?php esc_html_e( 'STARTTLS', 'ahx-wp-dms' ); ?></option>
-						<option value="none" <?php selected( $options['mail_encryption'], 'none' ); ?>><?php esc_html_e( 'None (not recommended)', 'ahx-wp-dms' ); ?></option>
-					</select>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="mail_username"><?php esc_html_e( 'Username', 'ahx-wp-dms' ); ?></label></th>
-				<td><input type="text" id="mail_username" name="mail_username" class="regular-text" value="<?php echo esc_attr( (string) $options['mail_username'] ); ?>" autocomplete="off" /></td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="mail_password"><?php esc_html_e( 'Password', 'ahx-wp-dms' ); ?></label></th>
-				<td>
-					<input type="password" id="mail_password" name="mail_password" class="regular-text" value="" autocomplete="new-password" />
-					<p class="description"><?php esc_html_e( 'Stored encrypted. Leave empty to keep the current password.', 'ahx-wp-dms' ); ?></p>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="mail_mailbox"><?php esc_html_e( 'Mailbox folder', 'ahx-wp-dms' ); ?></label></th>
-				<td><input type="text" id="mail_mailbox" name="mail_mailbox" value="<?php echo esc_attr( (string) $options['mail_mailbox'] ); ?>" /></td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="mail_mode"><?php esc_html_e( 'What to store', 'ahx-wp-dms' ); ?></label></th>
-				<td>
-					<select id="mail_mode" name="mail_mode">
-						<option value="both" <?php selected( $options['mail_mode'], 'both' ); ?>><?php esc_html_e( 'Complete e-mail and attachments separately', 'ahx-wp-dms' ); ?></option>
-						<option value="attachments" <?php selected( $options['mail_mode'], 'attachments' ); ?>><?php esc_html_e( 'Attachments only (whole e-mail when none)', 'ahx-wp-dms' ); ?></option>
-						<option value="eml" <?php selected( $options['mail_mode'], 'eml' ); ?>><?php esc_html_e( 'Complete e-mail only (.eml)', 'ahx-wp-dms' ); ?></option>
-					</select>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="mail_after"><?php esc_html_e( 'After fetching', 'ahx-wp-dms' ); ?></label></th>
-				<td>
-					<select id="mail_after" name="mail_after">
-						<option value="mark_seen" <?php selected( $options['mail_after'], 'mark_seen' ); ?>><?php esc_html_e( 'Mark message as read', 'ahx-wp-dms' ); ?></option>
-						<option value="delete" <?php selected( $options['mail_after'], 'delete' ); ?>><?php esc_html_e( 'Delete message from mailbox', 'ahx-wp-dms' ); ?></option>
-					</select>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Connection', 'ahx-wp-dms' ); ?></th>
-				<td>
-					<a class="button" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'action', 'ahx_dms_mail_test', admin_url( 'admin-post.php' ) ), 'ahx_dms_mail_test' ) ); ?>"><?php esc_html_e( 'Test connection', 'ahx-wp-dms' ); ?></a>
-					<a class="button" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'action', 'ahx_dms_mail_run', admin_url( 'admin-post.php' ) ), 'ahx_dms_mail_run' ) ); ?>"><?php esc_html_e( 'Fetch now', 'ahx-wp-dms' ); ?></a>
+					<label><input type="checkbox" name="mail_deduplicate" value="1" <?php checked( ! empty( $options['mail_deduplicate'] ) ); ?> /> <?php esc_html_e( 'Protect new central imports against repeat imports.', 'ahx-wp-dms' ); ?></label>
+					<p class="description"><?php esc_html_e( 'Applies to all central mailboxes. Earlier imports are not recognized. If the server does not supply a valid UIDVALIDITY, messages are imported without this protection and a warning is recorded. Disabling protection permits repeat imports.', 'ahx-wp-dms' ); ?></p>
 				</td>
 			</tr>
 		</table>
@@ -196,7 +213,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<td>
 					<label for="delete_data_on_uninstall">
 						<input type="checkbox" id="delete_data_on_uninstall" name="delete_data_on_uninstall" value="1" <?php checked( (bool) $options['delete_data_on_uninstall'] ); ?> />
-						<?php esc_html_e( 'Delete ALL documents, files and settings when the plugin is uninstalled', 'ahx-wp-dms' ); ?>
+						<?php esc_html_e( 'Delete documents, registered files and settings when the plugin is uninstalled. Old copies and inbox files are not removed.', 'ahx-wp-dms' ); ?>
 					</label>
 				</td>
 			</tr>

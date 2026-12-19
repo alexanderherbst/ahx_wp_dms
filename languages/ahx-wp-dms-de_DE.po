@@ -11,6 +11,933 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ahx-wp-dms\n"
 
+msgid "The scheduled mail run status could not be saved."
+msgstr "Der Status des geplanten E-Mail-Abrufs konnte nicht gespeichert werden."
+
+msgid "The scheduled mail run status is invalid. Check the database and logs."
+msgstr "Der Status des geplanten E-Mail-Abrufs ist ungültig. Prüfen Sie die Datenbank und die Protokolle."
+
+msgid "Scheduled mail run status"
+msgstr "Status des geplanten E-Mail-Abrufs"
+
+msgid "Shows the latest WP-Cron or external scheduled run, not manual mailbox fetches. Check this page and configure independent monitoring; this display does not send alerts."
+msgstr "Zeigt den letzten geplanten Lauf über WP-Cron oder den externen Aufruf, nicht jedoch manuelle Postfachabrufe. Prüfen Sie diese Seite und richten Sie eine unabhängige Überwachung ein; diese Anzeige versendet keine Warnungen."
+
+msgid "No scheduled mail run has been recorded yet."
+msgstr "Es wurde noch kein geplanter E-Mail-Abruf aufgezeichnet."
+
+msgid "The latest scheduled run started at %s. It may still be running or may have been interrupted."
+msgstr "Der letzte geplante Lauf wurde am %s gestartet. Er läuft möglicherweise noch oder wurde unterbrochen."
+
+msgid "The latest scheduled run finished at %s."
+msgstr "Der letzte geplante Lauf wurde am %s beendet."
+
+msgid "The run failed. Check the server logs."
+msgstr "Der Lauf ist fehlgeschlagen. Prüfen Sie die Serverprotokolle."
+
+msgid "Review is required: check the mail review state and server logs."
+msgstr "Eine Prüfung ist erforderlich: Prüfen Sie den E-Mail-Prüfstatus und die Serverprotokolle."
+
+msgid "The run reported no errors."
+msgstr "Der Lauf hat keine Fehler gemeldet."
+
+msgid "The recorded time is more than one hour old or in the future. Check scheduling, the server clock and whether the run was interrupted."
+msgstr "Der aufgezeichnete Zeitpunkt ist mehr als eine Stunde alt oder liegt in der Zukunft. Prüfen Sie die Zeitplanung, die Serveruhr und ob der Lauf unterbrochen wurde."
+
+msgid "Mailboxes attempted: %1$d; messages fetched: %2$d; documents created: %3$d; failures: %4$d; mailboxes without verified repeat protection: %5$d."
+msgstr "Versuchte Postfächer: %1$d; abgerufene Nachrichten: %2$d; erstellte Dokumente: %3$d; Fehler: %4$d; Postfächer ohne überprüften Wiederholschutz: %5$d."
+
+msgid "Original central mailbox"
+msgstr "Ursprüngliches zentrales Postfach"
+
+msgid "Manage central mailboxes"
+msgstr "Zentrale Postfächer verwalten"
+
+msgid "This mailbox matches the enabled original central mailbox. Disable its automatic fetch or use different mailbox settings."
+msgstr "Dieses Postfach entspricht dem aktivierten ursprünglichen zentralen Postfach. Deaktivieren Sie dessen automatischen Abruf oder verwenden Sie andere Postfacheinstellungen."
+
+msgid "This mailbox matches another central mailbox. Check the configurations before fetching."
+msgstr "Dieses Postfach entspricht einem anderen zentralen Postfach. Prüfen Sie die Konfigurationen vor dem Abruf."
+
+msgid "Directly matching additional mailboxes are rejected, including disabled ones. A disabled original central mailbox does not block another mailbox, but cannot be fetched manually or enabled while a matching additional mailbox exists. Server and account aliases cannot be detected automatically."
+msgstr "Direkt übereinstimmende zusätzliche Postfächer werden abgelehnt, auch wenn sie deaktiviert sind. Ein deaktiviertes ursprüngliches zentrales Postfach blockiert kein anderes Postfach, kann aber nicht manuell abgerufen oder aktiviert werden, solange ein passendes zusätzliches Postfach existiert. Server- und Konto-Aliase können nicht automatisch erkannt werden."
+
+msgid "This mailbox matches the enabled original mailbox in the general settings. Disable its automatic fetch or use different mailbox settings."
+msgstr "Dieses Postfach entspricht dem aktivierten ursprünglichen Postfach in den allgemeinen Einstellungen. Deaktivieren Sie dort den automatischen Abruf oder verwenden Sie andere Postfacheinstellungen."
+
+msgid "This mailbox matches the additional central mailbox \"%s\". Remove or change the duplicate before fetching."
+msgstr "Dieses Postfach entspricht dem zusätzlichen zentralen Postfach „%s“. Entfernen oder ändern Sie die doppelte Konfiguration vor dem Abruf."
+
+msgid "This mailbox matches another central mailbox or the enabled original mailbox in the general settings. Check the configurations before fetching."
+msgstr "Dieses Postfach entspricht einem anderen zentralen Postfach oder dem aktivierten ursprünglichen Postfach in den allgemeinen Einstellungen. Prüfen Sie die Konfigurationen vor dem Abruf."
+
+msgid "Directly matching additional mailbox configurations are rejected, including disabled ones. A disabled original mailbox in the general settings does not block an additional mailbox; its manual fetch is blocked while a matching additional configuration exists. Server aliases and other ways to access the same physical mailbox cannot be detected automatically."
+msgstr "Direkt übereinstimmende zusätzliche Postfachkonfigurationen werden abgelehnt, auch wenn sie deaktiviert sind. Ein deaktiviertes ursprüngliches Postfach in den allgemeinen Einstellungen blockiert kein zusätzliches Postfach; sein manueller Abruf ist gesperrt, solange eine passende zusätzliche Konfiguration besteht. Server-Aliase und andere Zugänge zum selben physischen Postfach können nicht automatisch erkannt werden."
+
+msgid "An interrupted import can also leave stored files without a document record. Check references and backups before removing any files."
+msgstr "Ein unterbrochener Import kann auch gespeicherte Dateien ohne Dokumenteintrag hinterlassen. Prüfen Sie vor dem Entfernen von Dateien deren Zuordnungen und vorhandene Sicherungen."
+
+msgid "The settings were saved, but their audit entry could not be saved."
+msgstr "Die Einstellungen wurden gespeichert, aber der zugehörige Audit-Eintrag konnte nicht gespeichert werden."
+
+msgid "This unread message already has a repeat-import block. It was not fetched again."
+msgstr "Für diese ungelesene Nachricht besteht bereits eine Wiederholsperre. Sie wurde nicht erneut abgerufen."
+
+msgid "After checking this message"
+msgstr "Nach der Prüfung dieser Nachricht"
+
+msgid "Keep the repeat-import block. Resolve the unread message in the mailbox before resuming."
+msgstr "Wiederholsperre beibehalten. Klären Sie die ungelesene Nachricht im Postfach, bevor Sie den Abruf fortsetzen."
+
+msgid "Allow this message to be imported again. This can create duplicates."
+msgstr "Erneuten Import dieser Nachricht erlauben. Dadurch können Duplikate entstehen."
+
+msgid "Duplicate protection"
+msgstr "Duplikatschutz"
+
+msgid "Protect new central imports against repeat imports."
+msgstr "Neue zentrale Importe vor erneutem Import schützen."
+
+msgid "Applies to all central mailboxes. Earlier imports are not recognized. If the server does not supply a valid UIDVALIDITY, messages are imported without this protection and a warning is recorded. Disabling protection permits repeat imports."
+msgstr "Gilt für alle zentralen Postfächer. Frühere Importe werden nicht erkannt. Wenn der Server keine gültige UIDVALIDITY liefert, werden Nachrichten ohne diesen Schutz importiert und eine Warnung protokolliert. Das Deaktivieren des Schutzes ermöglicht erneute Importe."
+
+msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Repeat-import protection was unavailable because UIDVALIDITY was not verified."
+msgstr "E-Mail-Abruf: %1$d Dokument(e) erstellt, %2$d Nachricht(en) fehlgeschlagen. Der Wiederholschutz war nicht verfügbar, weil die UIDVALIDITY nicht überprüft werden konnte."
+
+msgid "Disable automatic mail fetch and leave the password empty before removing the stored password."
+msgstr "Deaktivieren Sie den automatischen E-Mail-Abruf und lassen Sie das Passwortfeld leer, bevor Sie das gespeicherte Passwort entfernen."
+
+msgid "Remove the stored mailbox password (automatic fetch must be disabled)."
+msgstr "Gespeichertes Postfachpasswort entfernen (der automatische Abruf muss deaktiviert sein)."
+
+msgid "The settings could not be saved."
+msgstr "Die Einstellungen konnten nicht gespeichert werden."
+
+msgid "This mailbox is configured more than once. Remove the duplicate configuration before fetching."
+msgstr "Dieses Postfach ist mehrfach eingerichtet. Entfernen Sie vor dem Abruf die doppelte Konfiguration."
+
+msgid "Directly matching configurations are rejected, including disabled mailboxes. Server aliases and other ways to access the same physical mailbox cannot be detected automatically."
+msgstr "Direkt übereinstimmende Konfigurationen werden abgelehnt, auch bei deaktivierten Postfächern. Server-Aliase und andere Zugänge zum selben physischen Postfach können nicht automatisch erkannt werden."
+
+msgid "The document was created, but its default retention period could not be verified."
+msgstr "Das Dokument wurde erstellt, aber seine Standardaufbewahrungsfrist konnte nicht überprüft werden."
+
+msgid "The document was created, but its audit entry could not be saved."
+msgstr "Das Dokument wurde erstellt, aber sein Audit-Eintrag konnte nicht gespeichert werden."
+
+msgid "The automatic filing attention status could not be recorded."
+msgstr "Der Prüfstatus der automatischen Ablage konnte nicht gespeichert werden."
+
+msgid "The automatic filing attention status could not be recorded. No exception was changed."
+msgstr "Der Prüfstatus der automatischen Ablage konnte nicht gespeichert werden. Es wurde keine Ausnahme geändert."
+
+msgid "Removing an exception affects every rule for that path and immediately reconciles the entire document."
+msgstr "Das Aufheben einer Ausnahme betrifft alle Regeln für diesen Pfad und gleicht sofort die gesamte Dokumentablage ab."
+
+msgid "Remove exception and reconcile: %s"
+msgstr "Ausnahme aufheben und Ablage abgleichen: %s"
+
+msgid "Remove exception and reconcile"
+msgstr "Ausnahme aufheben und Ablage abgleichen"
+
+msgid "The filing exception was removed and automatic filing was checked."
+msgstr "Die Ablageausnahme wurde aufgehoben und die automatische Ablage abgeglichen."
+
+msgid "The filing exception or document changed. Reload the document before retrying."
+msgstr "Die Ablageausnahme oder das Dokument wurde geändert. Laden Sie das Dokument vor einem erneuten Versuch neu."
+
+msgid "The filing exception change could not be confirmed. Reload and check the document before retrying."
+msgstr "Die Änderung der Ablageausnahme konnte nicht bestätigt werden. Laden und prüfen Sie das Dokument vor einem erneuten Versuch."
+
+msgid "The filing exception was removed, but the audit entry could not be saved. Check the document before reconciling."
+msgstr "Die Ablageausnahme wurde aufgehoben, aber der Audit-Eintrag konnte nicht gespeichert werden. Prüfen Sie das Dokument vor dem Abgleich."
+
+msgid "The filing exception was removed, but automatic filing could not be completed. Check the document and its folders before retrying."
+msgstr "Die Ablageausnahme wurde aufgehoben, aber die automatische Ablage konnte nicht abgeschlossen werden. Prüfen Sie das Dokument und seine Ordner vor einem erneuten Versuch."
+
+msgid "Automatic assignment suppressed by a manual removal. A manual assignment, if any, remains unaffected."
+msgstr "Automatische Zuordnung durch manuelles Entfernen ausgenommen. Eine gegebenenfalls vorhandene manuelle Zuordnung bleibt unberührt."
+
+msgid "Automatic filing status"
+msgstr "Status der automatischen Ablage"
+
+msgid "All filing statuses"
+msgstr "Alle Ablagestatus"
+
+msgid "Automatic filing needs attention"
+msgstr "Automatische Ablage erfordert Prüfung"
+
+msgid "Documents needing filing attention"
+msgstr "Dokumente mit Prüfbedarf bei der Ablage"
+
+msgid "Archived e-mails needing filing attention"
+msgstr "Archivierte E-Mails mit Prüfbedarf bei der Ablage"
+
+msgid "A filing rule refers to a folder that is not available to you."
+msgstr "Eine Ablageregel verweist auf einen Ordner, der für Sie nicht verfügbar ist."
+
+msgid "Automatic filing preview"
+msgstr "Vorschau der automatischen Ablage"
+
+msgid "This is a read-only preview. It does not create folders or change document assignments."
+msgstr "Dies ist eine schreibgeschützte Vorschau. Sie erstellt keine Ordner und ändert keine Dokumentzuordnungen."
+
+msgid "Custom field definitions could not be loaded."
+msgstr "Die Definitionen der Zusatzfelder konnten nicht geladen werden."
+
+msgid "Rule ID"
+msgstr "Regel-ID"
+
+msgid "Root folder"
+msgstr "Ausgangsordner"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "Incomplete"
+msgstr "Unvollständig"
+
+msgid "No proposed paths; existing automatic assignments would be preserved."
+msgstr "Keine Zielpfade möglich; bestehende automatische Ablagen würden beibehalten."
+
+msgid "Missing data:"
+msgstr "Fehlende Angaben:"
+
+msgid "Folders could not be checked for the filing preview."
+msgstr "Ordner für die Ablagevorschau konnten nicht geprüft werden."
+
+msgid "More than one visible folder has the same name at this filing level. Rename a folder before continuing."
+msgstr "Auf dieser Ablageebene haben mehrere sichtbare Ordner denselben Namen. Benennen Sie einen Ordner um, bevor Sie fortfahren."
+
+msgid "Folder exists"
+msgstr "Ordner vorhanden"
+
+msgid "No matching visible folder"
+msgstr "Kein passender sichtbarer Ordner"
+
+msgid "Primary correspondent"
+msgstr "Hauptkorrespondent"
+
+msgid "Save primary correspondent"
+msgstr "Hauptkorrespondenten speichern"
+
+msgid "The previously selected correspondent is no longer assigned. Select an assigned correspondent or save Not assigned."
+msgstr "Der zuvor ausgewählte Korrespondent ist nicht mehr zugeordnet. Wählen Sie einen zugeordneten Korrespondenten oder speichern Sie „Nicht zugeordnet“."
+
+msgid "Save document changes before using this separate form."
+msgstr "Speichern Sie Dokumentänderungen, bevor Sie dieses separate Formular verwenden."
+
+msgid "Save correspondent assignments first. Change or clear the primary correspondent before removing its assignment."
+msgstr "Speichern Sie zuerst die Korrespondentenzuordnungen. Ändern oder entfernen Sie den Hauptkorrespondenten, bevor Sie seine Zuordnung entfernen."
+
+msgid "The primary correspondent changed. Reload the document before retrying."
+msgstr "Der Hauptkorrespondent wurde geändert. Bitte laden Sie das Dokument erneut, bevor Sie es wieder versuchen."
+
+msgid "The primary correspondent could not be saved. Reload and check the document before retrying."
+msgstr "Der Hauptkorrespondent konnte nicht gespeichert werden. Bitte laden und prüfen Sie das Dokument, bevor Sie es erneut versuchen."
+
+msgid "The primary correspondent was saved, but its current status could not be confirmed. Reload and check the document before retrying."
+msgstr "Der Hauptkorrespondent wurde gespeichert, aber sein aktueller Zustand konnte nicht bestätigt werden. Bitte laden und prüfen Sie das Dokument, bevor Sie es erneut versuchen."
+
+msgid "Change or clear the primary correspondent before removing its assignment."
+msgstr "Ändern oder entfernen Sie den Hauptkorrespondenten, bevor Sie seine Zuordnung entfernen."
+
+msgid "Select a correspondent assigned to this document."
+msgstr "Wählen Sie einen diesem Dokument zugeordneten Korrespondenten."
+
+msgid "The primary correspondent could not be loaded."
+msgstr "Der Hauptkorrespondent konnte nicht geladen werden."
+
+msgid "The primary correspondent was changed, but its audit entry could not be saved. Contact an administrator before retrying."
+msgstr "Der Hauptkorrespondent wurde geändert, aber sein Protokolleintrag konnte nicht gespeichert werden. Wenden Sie sich an einen Administrator, bevor Sie es erneut versuchen."
+
+msgid "The automatic filing state could not be loaded. No folder assignments were changed."
+msgstr "Der Zustand der automatischen Ablage konnte nicht geladen werden. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "The automatic filing state could not be saved. Check the document before retrying."
+msgstr "Der Zustand der automatischen Ablage konnte nicht gespeichert werden. Bitte prüfen Sie das Dokument, bevor Sie es erneut versuchen."
+
+msgid "The automatic filing state changed. Reload the document before retrying."
+msgstr "Der Zustand der automatischen Ablage wurde geändert. Bitte laden Sie das Dokument erneut, bevor Sie es wieder versuchen."
+
+msgid "The automatic filing rule is invalid."
+msgstr "Die automatische Ablageregel ist ungültig."
+
+msgid "The automatic filing state is invalid. No folder assignments were changed."
+msgstr "Der Zustand der automatischen Ablage ist ungültig. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "The document data for automatic filing is invalid. Check the document and its field definitions."
+msgstr "Die Dokumentdaten für die automatische Ablage sind ungültig. Bitte prüfen Sie das Dokument und seine Felddefinitionen."
+
+msgid "The filing rule produces too many paths. Narrow the rule or its document assignments."
+msgstr "Die Ablageregel erzeugt zu viele Pfade. Bitte schränken Sie die Regel oder die Zuordnungen des Dokuments ein."
+
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+msgid "Back to document list"
+msgstr "Zurück zur Dokumentliste"
+
+msgid "Go to preview"
+msgstr "Zur Vorschau"
+
+msgid "Go to document details"
+msgstr "Zu den Dokumentdetails"
+
+msgid "There are unsaved changes. Discard them?"
+msgstr "Es gibt ungespeicherte Änderungen. Sollen diese verworfen werden?"
+
+msgid "Please wait until saving is complete."
+msgstr "Bitte warten Sie, bis der Speichervorgang abgeschlossen ist."
+
+msgid "Changes in hidden fields were not saved. Switch back to their document type to review them."
+msgstr "Änderungen in ausgeblendeten Feldern wurden nicht gespeichert. Wechseln Sie zum zugehörigen Dokumententyp zurück, um sie zu prüfen."
+
+msgid "Active filters:"
+msgstr "Aktive Filter:"
+
+msgid "No active filters."
+msgstr "Keine aktiven Filter."
+
+msgid "Choose two enabled custom fields and existing selection options for the conditional requirement."
+msgstr "Wählen Sie zwei aktivierte Zusatzfelder und vorhandene Auswahloptionen für die bedingte Pflicht."
+
+msgid "Create invoice payment fields and require the settlement date for partial or full payment. Existing field keys and conditions are not overwritten."
+msgstr "Zahlungsfelder für Rechnungen anlegen und das Ausgleichsdatum bei Teil- oder Vollzahlung verpflichtend machen. Bestehende Feldschlüssel und Bedingungen werden nicht überschrieben."
+
+msgid "Optionally require a custom field when a selection field has any of the specified options. Both fields must have an explicit visible rule above."
+msgstr "Ein Zusatzfeld kann bei einer der angegebenen Auswahloptionen zum Pflichtfeld werden. Für beide Felder muss oben eine ausdrückliche sichtbare Feldregel gelten."
+
+msgid "Selection options"
+msgstr "Auswahloptionen"
+
+msgid "Enter one existing option per line. The field is required if any option matches. To remove the condition, clear all three inputs."
+msgstr "Geben Sie eine vorhandene Option pro Zeile ein. Bei jeder dieser Optionen ist das Feld verpflichtend. Zum Entfernen der Bedingung leeren Sie alle drei Eingaben."
+
+msgid "Payment status"
+msgstr "Zahlungsstatus"
+
+msgid "Open"
+msgstr "Offen"
+
+msgid "Partially paid"
+msgstr "Teilweise bezahlt"
+
+msgid "Paid"
+msgstr "Bezahlt"
+
+msgid "Settlement date"
+msgstr "Ausgleichsdatum"
+
+msgid "Payee IBAN"
+msgstr "IBAN des Zahlungsempfängers"
+
+msgid "Payee bank"
+msgstr "Bank des Zahlungsempfängers"
+
+msgid "Select a valid payment status."
+msgstr "Wählen Sie einen gültigen Zahlungsstatus."
+
+msgid "Conditional required field"
+msgstr "Bedingtes Pflichtfeld"
+
+msgid "Required field"
+msgstr "Pflichtfeld"
+
+msgid "Selection field"
+msgstr "Auswahlfeld"
+
+msgid "Selection option"
+msgstr "Auswahloption"
+
+msgid "Optionally require a custom field when a selection field has the specified option. Both fields must have an explicit visible rule above."
+msgstr "Ein Zusatzfeld kann abhängig von einer Auswahloption zum Pflichtfeld werden. Für beide Felder muss oben eine ausdrückliche sichtbare Feldregel gelten."
+
+msgid "Enter the option exactly as defined for the selection field. To remove the condition, clear all three inputs."
+msgstr "Geben Sie die Option genau wie beim Auswahlfeld definiert ein. Zum Entfernen der Bedingung leeren Sie alle drei Eingaben."
+
+msgid "For a payment status field, use the stored value open, partial or paid."
+msgstr "Für den Zahlungsstatus verwenden Sie den gespeicherten Wert open, partial oder paid."
+
+msgid "Payment status has fixed options; the selection options below do not apply."
+msgstr "Der Zahlungsstatus hat feste Optionen; die Auswahloptionen unten gelten dafür nicht."
+
+msgid "Choose two enabled custom fields and an existing selection option for the conditional requirement."
+msgstr "Wählen Sie zwei aktivierte Zusatzfelder und eine vorhandene Auswahloption für die bedingte Pflicht."
+
+msgid "This change would invalidate a document type condition. Adjust the condition first."
+msgstr "Diese Änderung würde eine Bedingung eines Dokumententyps ungültig machen. Passen Sie zuerst die Bedingung an."
+
+msgid "The invoice type already has a conditional rule. Adjust it before setting up invoice fields."
+msgstr "Für den Dokumententyp Rechnung besteht bereits eine bedingte Regel. Passen Sie diese vor der Einrichtung der Rechnungsfelder an."
+
+msgid "The existing invoice definition cannot be preserved safely. Review it before setting up invoice fields."
+msgstr "Die bestehende Rechnungsdefinition kann nicht sicher erhalten werden. Prüfen Sie sie vor der Einrichtung der Rechnungsfelder."
+
+msgid "Invoice field setup could not be confirmed. Check the document type and custom fields before retrying."
+msgstr "Die Einrichtung der Rechnungsfelder konnte nicht bestätigt werden. Prüfen Sie Dokumententyp und Zusatzfelder vor einem erneuten Versuch."
+
+msgid "Invoice field setup failed and some new fields could not be removed. Check the custom fields before retrying."
+msgstr "Die Einrichtung der Rechnungsfelder ist fehlgeschlagen und einige neue Felder konnten nicht entfernt werden. Prüfen Sie die Zusatzfelder vor einem erneuten Versuch."
+
+msgid "Invoice field setup failed. No document type was changed; check the custom fields before retrying."
+msgstr "Die Einrichtung der Rechnungsfelder ist fehlgeschlagen. Kein Dokumententyp wurde geändert; prüfen Sie die Zusatzfelder vor einem erneuten Versuch."
+
+msgid "An invoice field key is already in use by a field, document value or type rule. No fields were changed."
+msgstr "Ein Rechnungsfeld-Schlüssel wird bereits von einem Feld, Dokumentwert oder einer Typregel verwendet. Es wurden keine Felder geändert."
+
+msgid "Invoice fields and their conditional rule were created."
+msgstr "Die Rechnungsfelder und ihre bedingte Regel wurden angelegt."
+
+msgid "Invoice fields are already configured."
+msgstr "Die Rechnungsfelder sind bereits eingerichtet."
+
+msgid "Create invoice payment fields and require the settlement date when paid. Existing field keys and conditions are not overwritten."
+msgstr "Zahlungsfelder für Rechnungen anlegen und das Ausgleichsdatum bei bezahlten Rechnungen verpflichtend machen. Bestehende Feldschlüssel und Bedingungen werden nicht überschrieben."
+
+msgid "Custom fields are available to all documents by default. Hide them in other document types if needed."
+msgstr "Zusatzfelder stehen standardmäßig für alle Dokumente zur Verfügung. Blenden Sie sie bei Bedarf in anderen Dokumententypen aus."
+
+msgid "Set up invoice fields"
+msgstr "Rechnungsfelder einrichten"
+
+msgid "IBAN"
+msgstr "IBAN"
+
+msgid "The IBAN has an invalid format or checksum."
+msgstr "Die IBAN hat ein ungültiges Format oder eine ungültige Prüfziffer."
+
+msgid "IBAN fields check the general format and checksum locally, but do not check country-specific formats or account details."
+msgstr "IBAN-Felder prüfen das allgemeine Format und die Prüfziffer lokal, jedoch keine länderspezifischen Formate oder Kontodaten."
+
+msgid "* Required field"
+msgstr "* Pflichtfeld"
+
+msgid "Add correspondent by name"
+msgstr "Korrespondenten über Namen hinzufügen"
+
+msgid "(Shared documents only)"
+msgstr "(Nur für gemeinsame Dokumente)"
+
+msgid "Select existing terms. New correspondents can be added here; manage categories and tags in the administration area."
+msgstr "Wählen Sie vorhandene Einträge aus. Neue Korrespondenten können Sie hier hinzufügen; Kategorien und Schlagwörter verwalten Sie im Administrationsbereich."
+
+msgid "New correspondents cannot be created from private documents. Select an existing correspondent instead."
+msgstr "Bei privaten Dokumenten können keine neuen Korrespondenten angelegt werden. Wählen Sie stattdessen einen vorhandenen Korrespondenten."
+
+msgid "The correspondent could not be added."
+msgstr "Der Korrespondent konnte nicht hinzugefügt werden."
+
+msgid "The correspondent or its assignment could not be confirmed. Reload and check before retrying."
+msgstr "Der Korrespondent oder seine Zuordnung konnte nicht bestätigt werden. Laden und prüfen Sie das Dokument, bevor Sie es erneut versuchen."
+
+msgid "A document field has an invalid value."
+msgstr "Ein Dokumentfeld enthält einen ungültigen Wert."
+
+msgid "A document type field rule is missing."
+msgstr "Eine Feldregel des Dokumententyps fehlt."
+
+msgid "Add document type"
+msgstr "Dokumententyp hinzufügen"
+
+msgid "Document type changes apply to existing documents when they are next edited. Use the filing reconciliation below to apply filing rules to existing shared documents. Hidden values are preserved."
+msgstr "Änderungen am Dokumententyp gelten für bestehende Dokumente bei der nächsten Bearbeitung. Verwenden Sie den Ablageabgleich unten, um Ablageregeln auf bestehende gemeinsame Dokumente anzuwenden. Ausgeblendete Werte bleiben erhalten."
+
+msgid "Complete all required fields for the selected document type."
+msgstr "Füllen Sie alle Pflichtfelder für den gewählten Dokumententyp aus."
+
+msgid "Custom field not found."
+msgstr "Zusatzfeld nicht gefunden."
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Document type"
+msgstr "Dokumententyp"
+
+msgid "Document metadata could not be saved. Other changes may have been saved; reload and check the document."
+msgstr "Die Dokumentmetadaten konnten nicht gespeichert werden. Andere Änderungen wurden möglicherweise gespeichert; laden und prüfen Sie das Dokument erneut."
+
+msgid "Document type definitions could not be loaded."
+msgstr "Die Dokumententypen konnten nicht geladen werden."
+
+msgid "Document type definitions could not be saved."
+msgstr "Die Dokumententypen konnten nicht gespeichert werden."
+
+msgid "Document type not found."
+msgstr "Dokumententyp nicht gefunden."
+
+msgid "Document types"
+msgstr "Dokumententypen"
+
+msgid "Edit document type"
+msgstr "Dokumententyp bearbeiten"
+
+msgid "Enter a valid document type key."
+msgstr "Geben Sie einen gültigen Schlüssel für den Dokumententyp ein."
+
+msgid "Enter a valid document type name and title template."
+msgstr "Geben Sie einen gültigen Namen und eine gültige Titelvorlage ein."
+
+msgid "Field"
+msgstr "Feld"
+
+msgid "Field rules"
+msgstr "Feldregeln"
+
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+msgid "Inactive custom fields cannot be enabled in a document type."
+msgstr "Inaktive Zusatzfelder können in einem Dokumententyp nicht aktiviert werden."
+
+msgid "Invalid document type definition."
+msgstr "Ungültige Dokumententypdefinition."
+
+msgid "Rechnung"
+msgstr "Rechnung"
+
+msgid "Rechnung {reference}"
+msgstr "Rechnung {reference}"
+
+msgid "Leave empty for a manual title. Use field placeholders, for example Invoice {reference}."
+msgstr "Für einen manuell bearbeitbaren Titel leer lassen. Verwenden Sie Feldplatzhalter, zum Beispiel Rechnung {reference}."
+
+msgid "Not assigned"
+msgstr "Nicht zugeordnet"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Placeholder"
+msgstr "Platzhalter"
+
+msgid "Remove this field from document type rules before disabling or deleting it."
+msgstr "Entfernen Sie dieses Feld aus den Dokumententypregeln, bevor Sie es deaktivieren oder löschen."
+
+msgid "Required"
+msgstr "Pflichtfeld"
+
+msgid "Rule"
+msgstr "Regel"
+
+msgid "Save document type"
+msgstr "Dokumententyp speichern"
+
+msgid "The custom field could not be deleted."
+msgstr "Das Zusatzfeld konnte nicht gelöscht werden."
+
+msgid "The custom field could not be saved."
+msgstr "Das Zusatzfeld konnte nicht gespeichert werden."
+
+msgid "The document type contains an unknown field or invalid field rule."
+msgstr "Der Dokumententyp enthält ein unbekanntes Feld oder eine ungültige Feldregel."
+
+msgid "The document type could not be saved."
+msgstr "Der Dokumententyp konnte nicht gespeichert werden."
+
+msgid "The document type could not be saved. Other changes may have been saved; reload and check the document."
+msgstr "Der Dokumententyp konnte nicht gespeichert werden. Andere Änderungen wurden möglicherweise gespeichert; laden und prüfen Sie das Dokument erneut."
+
+msgid "The title is generated automatically when saving."
+msgstr "Der Titel wird beim Speichern automatisch erzeugt."
+
+msgid "The title template contains an unknown or hidden field."
+msgstr "Die Titelvorlage enthält ein unbekanntes oder ausgeblendetes Feld."
+
+msgid "The title template produced an empty title."
+msgstr "Die Titelvorlage hat einen leeren Titel erzeugt."
+
+msgid "This document type changed. Reload the page before saving."
+msgstr "Dieser Dokumententyp wurde geändert. Laden Sie die Seite vor dem Speichern neu."
+
+msgid "Title template"
+msgstr "Titelvorlage"
+
+msgid "Unavailable document type:"
+msgstr "Nicht verfügbarer Dokumententyp:"
+
+msgid "The preview address is invalid. Reload the page and try again."
+msgstr "Die Vorschauadresse ist ungültig. Laden Sie die Seite neu und versuchen Sie es erneut."
+
+msgid "Loading preview..."
+msgstr "Vorschau wird geladen..."
+
+msgid "The preview could not be loaded. Please reload the page and try again."
+msgstr "Die Vorschau konnte nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut."
+
+msgid "Select a document to view its preview."
+msgstr "Wählen Sie ein Dokument aus, um die Vorschau anzuzeigen."
+
+msgid "No preview is available for this document."
+msgstr "Für dieses Dokument ist keine Vorschau verfügbar."
+
+msgid "Move document to trash"
+msgstr "Dokument in den Papierkorb verschieben"
+
+msgid "Move this document to the trash? Other documents and messages on the mail server are not affected."
+msgstr "Dieses Dokument in den Papierkorb verschieben? Andere Dokumente und Nachrichten auf dem Mailserver bleiben unverändert."
+
+msgid "The document was moved to the trash."
+msgstr "Das Dokument wurde in den Papierkorb verschoben."
+
+msgid "The document could not be moved to the trash, or the result is uncertain. Check the trash before retrying."
+msgstr "Das Dokument konnte nicht in den Papierkorb verschoben werden oder das Ergebnis ist ungewiss. Prüfen Sie den Papierkorb, bevor Sie es erneut versuchen."
+
+msgid "Move e-mail to trash"
+msgstr "E-Mail in den Papierkorb verschieben"
+
+msgid "Move this archived e-mail to the trash? Its attachments will remain in the DMS. The message on the mail server is not affected."
+msgstr "Diese archivierte E-Mail in den Papierkorb verschieben? Ihre Anhänge bleiben im DMS erhalten. Die Nachricht auf dem Mailserver wird nicht verändert."
+
+msgid "The e-mail was moved to the trash. Its attachments remain in the DMS."
+msgstr "Die E-Mail wurde in den Papierkorb verschoben. Ihre Anhänge bleiben im DMS erhalten."
+
+msgid "The e-mail could not be moved to the trash, or the result is uncertain. Check the trash before retrying."
+msgstr "Die E-Mail konnte nicht in den Papierkorb verschoben werden oder das Ergebnis ist ungewiss. Prüfen Sie den Papierkorb, bevor Sie es erneut versuchen."
+
+msgid "The document cannot be moved to the trash. Check that the trash is enabled and the document is active."
+msgstr "Das Dokument kann nicht in den Papierkorb verschoben werden. Prüfen Sie, ob der Papierkorb aktiviert und das Dokument aktiv ist."
+
+msgid "The document could not be moved to the trash. Check that the trash is enabled."
+msgstr "Das Dokument konnte nicht in den Papierkorb verschoben werden. Prüfen Sie, ob der Papierkorb aktiviert ist."
+
+msgid "Some documents could not be moved to the trash. Check the document list and trash before retrying."
+msgstr "Einige Dokumente konnten nicht in den Papierkorb verschoben werden. Prüfen Sie die Dokumentenliste und den Papierkorb, bevor Sie es erneut versuchen."
+
+msgid "Assigned to a folder"
+msgstr "Ist einem Ordner zugewiesen"
+
+msgid "Add central mailbox"
+msgstr "Zentrales Postfach hinzufügen"
+
+msgid "All mailboxes share one review lock. If an import needs review, all fetches and changes to these mailboxes pause until the review is resolved in the general settings. Configure each mailbox only once to reduce duplicate imports."
+msgstr "Alle Postfächer verwenden eine gemeinsame Prüfsperre. Muss ein Import geprüft werden, pausieren alle Abrufe und Änderungen an diesen Postfächern, bis die Prüfung in den allgemeinen Einstellungen abgeschlossen ist. Richten Sie jedes Postfach nur einmal ein, um doppelte Importe zu reduzieren."
+
+msgid "Automatic fetch"
+msgstr "Automatischer Abruf"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Central mailbox removed."
+msgstr "Zentrales Postfach entfernt."
+
+msgid "Central mailbox saved."
+msgstr "Zentrales Postfach gespeichert."
+
+msgid "Central mailboxes"
+msgstr "Zentrale Postfächer"
+
+msgid "Configured mailboxes"
+msgstr "Eingerichtete Postfächer"
+
+msgid "Confirm removal"
+msgstr "Entfernen bestätigen"
+
+msgid "Confirm that the mailbox should be removed."
+msgstr "Bestätigen Sie, dass das Postfach entfernt werden soll."
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Edit central mailbox"
+msgstr "Zentrales Postfach bearbeiten"
+
+msgid "Enter the password again when changing the server, port, encryption or username."
+msgstr "Geben Sie das Passwort erneut ein, wenn Sie Server, Port, Verschlüsselung oder Benutzername ändern."
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "General settings"
+msgstr "Allgemeine Einstellungen"
+
+msgid "Mailbox passwords cannot be stored securely."
+msgstr "Postfachpasswörter können nicht sicher gespeichert werden."
+
+msgid "Manage additional central mailboxes"
+msgstr "Weitere zentrale Postfächer verwalten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Please check the central mailbox settings."
+msgstr "Bitte prüfen Sie die Einstellungen des zentralen Postfachs."
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Save mailbox"
+msgstr "Postfach speichern"
+
+msgid "Server port: %d."
+msgstr "Server-Port: %d."
+
+msgid "The central mailbox could not be saved."
+msgstr "Das zentrale Postfach konnte nicht gespeichert werden."
+
+msgid "The central mailbox is disabled."
+msgstr "Das zentrale Postfach ist deaktiviert."
+
+msgid "The central mailbox settings are invalid. Please contact an administrator."
+msgstr "Die Einstellungen der zentralen Postfächer sind ungültig. Bitte wenden Sie sich an einen Administrator."
+
+msgid "The central mailbox was not found."
+msgstr "Das zentrale Postfach wurde nicht gefunden."
+
+msgid "The mailbox was changed, but the audit entry could not be saved."
+msgstr "Das Postfach wurde geändert, aber der Audit-Eintrag konnte nicht gespeichert werden."
+
+msgid "These are additional automatic mailboxes. The original mailbox remains configured in the general settings."
+msgstr "Dies sind zusätzliche automatische Postfächer. Das bisherige Postfach bleibt in den allgemeinen Einstellungen eingerichtet."
+
+msgid "After an interrupted import, check the document storage for leftover mail temporary files. Stop mail processing before removing them."
+msgstr "Prüfen Sie nach einem abgebrochenen Import den Dokumentenspeicher auf verbliebene temporäre E-Mail-Dateien. Stoppen Sie die E-Mail-Verarbeitung, bevor Sie diese entfernen."
+
+msgid "The mail server sent an invalid response."
+msgstr "Der E-Mail-Server hat eine ungültige Antwort gesendet."
+
+msgid "The mail server returned an invalid search response."
+msgstr "Der E-Mail-Server hat eine ungültige Suchantwort zurückgegeben."
+
+msgid "The selected message cannot be verified. Reload the mailbox and select it again."
+msgstr "Die ausgewählte Nachricht kann nicht überprüft werden. Laden Sie das Postfach neu und wählen Sie die Nachricht erneut aus."
+
+msgid "The mail server returned an ambiguous or unsupported message response."
+msgstr "Der E-Mail-Server hat eine nicht eindeutige oder nicht unterstützte Nachrichtenantwort zurückgegeben."
+
+msgid "Mailbox UIDVALIDITY: %s. Verify that it still matches before using the UID to identify the message."
+msgstr "UIDVALIDITY des Postfachs: %s. Prüfen Sie vor der Identifizierung anhand der UID, ob dieser Wert noch übereinstimmt."
+
+msgid "Mailbox UIDVALIDITY is unavailable. The UID alone may no longer identify the same message."
+msgstr "Die UIDVALIDITY des Postfachs ist nicht verfügbar. Die UID allein bezeichnet möglicherweise nicht mehr dieselbe Nachricht."
+
+msgid "The mail credentials must not contain line breaks or null bytes."
+msgstr "Die Zugangsdaten für das Postfach dürfen keine Zeilenumbrüche oder Nullbytes enthalten."
+
+msgid "The mailbox name must not contain line breaks or null bytes."
+msgstr "Der Postfachname darf keine Zeilenumbrüche oder Nullbytes enthalten."
+
+msgid "Check the mailbox and the DMS, including the trash, for already imported parts. Before resuming, resolve the message in the mailbox or ensure that importing it again is safe. A retry can create duplicates."
+msgstr "Prüfen Sie Postfach und DMS einschließlich Papierkorb auf bereits importierte Teile. Bearbeiten Sie die Nachricht im Postfach, bevor Sie fortfahren, oder stellen Sie sicher, dass ein erneuter Import unbedenklich ist. Ein erneuter Abruf kann Duplikate erzeugen."
+
+msgid "I have checked the message and understand the risk of duplicate imports."
+msgstr "Ich habe die Nachricht geprüft und kenne das Risiko doppelter Importe."
+
+msgid "Mail fetch has been released. Check the mailbox before the next fetch."
+msgstr "Der E-Mail-Abruf wurde freigegeben. Prüfen Sie vor dem nächsten Abruf das Postfach."
+
+msgid "Mail fetch is paused until the previous message has been checked."
+msgstr "Der E-Mail-Abruf ist angehalten, bis die vorherige Nachricht geprüft wurde."
+
+msgid "Mail fetch remains paused. Reload the page and check the review confirmation."
+msgstr "Der E-Mail-Abruf bleibt angehalten. Laden Sie die Seite neu und prüfen Sie die Bestätigung."
+
+msgid "Mail fetch was released, but the audit entry could not be saved."
+msgstr "Der E-Mail-Abruf wurde freigegeben, aber der Audit-Eintrag konnte nicht gespeichert werden."
+
+msgid "Mail review released"
+msgstr "E-Mail-Prüfsperre freigegeben"
+
+msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Check the mailbox and any paused mail review in the general settings."
+msgstr "E-Mail-Abruf: %1$d Dokument(e) erstellt, %2$d Nachricht(en) fehlgeschlagen. Prüfen Sie das Postfach und eine mögliche Abrufsperre in den allgemeinen Einstellungen."
+
+msgid "Message UID %1$d; server: %2$s; account: %3$s; mailbox: %4$s; started: %5$s UTC."
+msgstr "Nachrichten-UID %1$d; Server: %2$s; Konto: %3$s; Postfach: %4$s; Beginn: %5$s UTC."
+
+msgid "Resume mail fetch"
+msgstr "E-Mail-Abruf fortsetzen"
+
+msgid "The mail review state could not be saved."
+msgstr "Der Prüfstatus des E-Mail-Abrufs konnte nicht gespeichert werden."
+
+msgid "The mail review state could not be saved. Documents or mailbox changes may already exist; check both before retrying."
+msgstr "Der Prüfstatus des E-Mail-Abrufs konnte nicht gespeichert werden. Dokumente oder Änderungen im Postfach können bereits vorhanden sein; prüfen Sie beides vor einem erneuten Abruf."
+
+msgid "The mail review state has changed. Reload the settings page."
+msgstr "Der Prüfstatus des E-Mail-Abrufs hat sich geändert. Laden Sie die Einstellungsseite neu."
+
+msgid "The review state is invalid and requires administrator investigation before mail fetch can resume."
+msgstr "Der Prüfstatus ist ungültig und muss vor dem Fortsetzen des E-Mail-Abrufs administrativ untersucht werden."
+
+msgid "The complete encoded e-mail is limited to 32 MiB, regardless of the file size setting. Larger messages remain unread."
+msgstr "Die vollständig kodierte E-Mail ist unabhängig vom eingestellten Dateigrößenlimit auf 32 MiB begrenzt. Größere Nachrichten bleiben ungelesen."
+
+msgid "The storage lock is unavailable."
+msgstr "Die Speichersperre ist nicht verfügbar."
+
+msgid "Storage is busy. Please try again later."
+msgstr "Der Speicher wird gerade verwendet. Bitte später erneut versuchen."
+
+msgid "The source and destination must be existing accessible directories; the destination must be writable."
+msgstr "Quell- und Zielverzeichnis müssen vorhanden und zugänglich sein; das Zielverzeichnis muss beschreibbar sein."
+
+msgid "The destination must not overlap WordPress, uploads, the web document root, or the current storage directory."
+msgstr "Das Ziel darf sich nicht mit WordPress, dem Upload-Verzeichnis, dem Webserver-Stammverzeichnis oder dem bisherigen Speicherverzeichnis überschneiden."
+
+msgid "The destination directory must be empty."
+msgstr "Das Zielverzeichnis muss leer sein."
+
+msgid "The current inbox must be empty before changing the storage location."
+msgstr "Das bisherige Eingangsverzeichnis muss vor dem Speicherortwechsel leer sein."
+
+msgid "The document versions could not be read."
+msgstr "Die Dokumentversionen konnten nicht gelesen werden."
+
+msgid "The audit log could not be read."
+msgstr "Das Audit-Protokoll konnte nicht gelesen werden."
+
+msgid "The audit log could not be updated."
+msgstr "Das Audit-Protokoll konnte nicht aktualisiert werden."
+
+msgid "A registered document file is missing or unreadable. The storage location was not changed."
+msgstr "Eine registrierte Dokumentdatei fehlt oder ist nicht lesbar. Der Speicherort wurde nicht geändert."
+
+msgid "A document failed its integrity check. The storage location was not changed."
+msgstr "Die Integritätsprüfung eines Dokuments ist fehlgeschlagen. Der Speicherort wurde nicht geändert."
+
+msgid "A document could not be copied. The storage location was not changed."
+msgstr "Ein Dokument konnte nicht kopiert werden. Der Speicherort wurde nicht geändert."
+
+msgid "The new inbox directory could not be created."
+msgstr "Das neue Eingangsverzeichnis konnte nicht erstellt werden."
+
+msgid "The new storage location could not be saved."
+msgstr "Der neue Speicherort konnte nicht gespeichert werden."
+
+msgid "Confirm that the destination is private and the scanner is stopped."
+msgstr "Bitte bestätigen, dass das Ziel nicht öffentlich erreichbar und der Scanner angehalten ist."
+
+msgid "Storage location changed. Old files remain in the previous location; protect them and update the scanner path."
+msgstr "Der Speicherort wurde geändert. Die alten Dateien bleiben am bisherigen Speicherort; bitte schützen und den Scannerpfad aktualisieren."
+
+msgid "Document storage"
+msgstr "Dokumentenspeicher"
+
+msgid "Current storage location:"
+msgstr "Aktueller Speicherort:"
+
+msgid "New absolute storage directory"
+msgstr "Neues absolutes Speicherverzeichnis"
+
+msgid "Choose an existing, empty, writable directory outside every publicly served path. Verify that aliases, other sites and backups cannot expose it. The check cannot detect every web server configuration."
+msgstr "Ein vorhandenes, leeres und beschreibbares Verzeichnis außerhalb aller öffentlich erreichbaren Pfade auswählen. Prüfen, dass weder Aliase, andere Websites noch Backups darauf zugreifen lassen. Die Prüfung kann nicht jede Webserverkonfiguration erkennen."
+
+msgid "Stop the scanner and empty the current inbox first. Files are copied and checked before switching; the old files remain and must be protected. After a failed or interrupted copy, use another empty destination or clean the incomplete copy manually."
+msgstr "Zuerst den Scanner anhalten und das bisherige Eingangsverzeichnis leeren. Dateien werden vor dem Wechsel kopiert und überprüft; die alten Dateien bleiben erhalten und müssen geschützt werden. Nach einem fehlgeschlagenen oder unterbrochenen Kopiervorgang ein anderes leeres Ziel verwenden oder die unvollständige Kopie manuell bereinigen."
+
+msgid "I verified the destination is private and stopped the scanner."
+msgstr "Ich habe überprüft, dass das Ziel nicht öffentlich erreichbar ist, und den Scanner angehalten."
+
+msgid "Copy files and change storage location"
+msgstr "Dateien kopieren und Speicherort ändern"
+
+msgid "E-mail capture is not yet safe for production mailboxes: failed or partially processed messages may be marked as read or deleted. Test only with a disposable mailbox and copies of messages."
+msgstr "Der E-Mail-Abruf ist noch nicht sicher für produktive Postfächer: Fehlgeschlagene oder teilweise verarbeitete Nachrichten können als gelesen markiert oder gelöscht werden. Nur mit einem Testpostfach und Kopien von Nachrichten testen."
+
+msgid "Delete documents, registered files and settings when the plugin is uninstalled. Old copies and inbox files are not removed."
+msgstr "Dokumente, registrierte Dateien und Einstellungen bei der Deinstallation löschen. Alte Kopien und Dateien im Eingangsverzeichnis werden nicht entfernt."
+
+msgid "The mail server does not support safe UID-specific deletion."
+msgstr "Der Mailserver unterstützt das sichere Löschen einzelner Nachrichten anhand ihrer UID nicht."
+
+msgid "A folder used as an automatic filing root cannot be deleted."
+msgstr "Ein als Ausgangsordner für eine automatische Ablageregel verwendeter Ordner kann nicht gelöscht werden."
+
+msgid "Automatic filing rules"
+msgstr "Automatische Ablageregeln"
+
+msgid "Reconcile automatic filing"
+msgstr "Automatische Ablage für dieses Dokument abgleichen"
+
+msgid "Check and apply filing rules for this document without changing its metadata."
+msgstr "Die Ablageregeln für dieses Dokument prüfen und anwenden, ohne seine Metadaten zu ändern."
+
+msgid "Automatic filing was checked for this document."
+msgstr "Die automatische Ablage für dieses Dokument wurde geprüft."
+
+msgid "Automatic filing could not be completed. Review the document and its folders."
+msgstr "Die automatische Ablage konnte nicht abgeschlossen werden. Prüfen Sie das Dokument und seine Ordner."
+
+msgid "The automatic filing batch cursor is invalid."
+msgstr "Der Fortschrittszeiger für den Ablageabgleich ist ungültig."
+
+msgid "Shared documents could not be loaded for automatic filing reconciliation."
+msgstr "Gemeinsame Dokumente konnten für den Ablageabgleich nicht geladen werden."
+
+msgid "Reconcile existing shared documents"
+msgstr "Bestehende gemeinsame Dokumente abgleichen"
+
+msgid "Process up to %d published shared documents per request. Private documents are always excluded; failed documents remain marked for attention."
+msgstr "Pro Anfrage werden bis zu %d veröffentlichte gemeinsame Dokumente verarbeitet. Private Dokumente sind immer ausgeschlossen; bei fehlgeschlagenen Dokumenten bleibt der Prüfhinweis bestehen."
+
+msgid "Start automatic filing reconciliation"
+msgstr "Abgleich der automatischen Ablage starten"
+
+msgid "Continue automatic filing reconciliation"
+msgstr "Abgleich der automatischen Ablage fortsetzen"
+
+msgid "This batch checked %1$d shared document(s); %2$d need attention."
+msgstr "Dieser Stapel hat %1$d gemeinsame Dokumente geprüft; %2$d erfordern eine Prüfung."
+
+msgid "Choose an existing folder visible to you as the automatic filing root."
+msgstr "Wählen Sie als Ausgangsordner einen vorhandenen und für Sie sichtbaren Ordner."
+
+msgid "Enter a JSON list of up to 16 rules. Each rule has a unique id, a root folder ID and up to 8 ordered levels. Available roots:"
+msgstr "Geben Sie eine JSON-Liste mit bis zu 16 Regeln ein. Jede Regel benötigt eine eindeutige ID, die ID eines Ausgangsordners und bis zu 8 geordnete Ebenen. Verfügbare Ausgangsordner:"
+
+msgid "Example rule: {\"id\":\"invoice-year\",\"root\":12,\"levels\":[{\"type\":\"year\",\"source\":\"doc_date\"},{\"type\":\"month\",\"source\":\"doc_date\"},{\"type\":\"correspondent\",\"mode\":\"all\"}]}. Replace root with an available folder ID."
+msgstr "Beispielregel: {\"id\":\"invoice-year\",\"root\":12,\"levels\":[{\"type\":\"year\",\"source\":\"doc_date\"},{\"type\":\"month\",\"source\":\"doc_date\"},{\"type\":\"correspondent\",\"mode\":\"all\"}]}. Ersetzen Sie root durch eine verfügbare Ordner-ID."
+
+msgid "Filing rules JSON"
+msgstr "JSON für Ablageregeln"
+
+msgid "Level types: fixed (value), year/month (source), document_type, correspondent (mode all or primary), category, tag, and choice (source). Date sources are doc_date, due_date, retention_until or an active custom date field. Choice sources are active custom selection or payment-status fields."
+msgstr "Ebenentypen: fixed (value), year/month (source), document_type, correspondent (mode all oder primary), category, tag und choice (source). Datumsquellen sind doc_date, due_date, retention_until oder ein aktives Datums-Zusatzfeld. Auswahlquellen sind aktive Auswahl- oder Zahlungsstatus-Zusatzfelder."
+
+msgid "No visible folders are available. Create a folder before configuring a rule."
+msgstr "Es sind keine sichtbaren Ordner verfügbar. Erstellen Sie vor der Regelkonfiguration einen Ordner."
+
+msgid "Rules are applied when shared documents are created or saved. Missing source data preserves earlier automatic assignments. Private documents are not automatically filed yet; existing documents are reconciled on their next save."
+msgstr "Regeln werden angewendet, wenn gemeinsame Dokumente erstellt oder gespeichert werden. Fehlende Quelldaten erhalten frühere automatische Zuordnungen. Private Dokumente werden noch nicht automatisch abgelegt; bestehende Dokumente werden beim nächsten Speichern abgeglichen."
+
+msgid "The automatic filing root could not be checked. Try again."
+msgstr "Der Ausgangsordner für die automatische Ablage konnte nicht geprüft werden. Versuchen Sie es erneut."
+
+msgid "The automatic filing rules must be a valid JSON list."
+msgstr "Die automatischen Ablageregeln müssen als gültige JSON-Liste eingegeben werden."
+
+msgid "The automatic filing rules exceed the allowed size."
+msgstr "Die automatischen Ablageregeln überschreiten die zulässige Größe."
+
+msgid "This change would invalidate an automatic filing rule. Adjust the document type rule first."
+msgstr "Diese Änderung würde eine automatische Ablageregel ungültig machen. Passen Sie zuerst die Regel des Dokumententyps an."
+
+msgid "The message deletion status is uncertain. Check the mailbox before retrying."
+msgstr "Der Löschstatus der Nachricht ist ungewiss. Vor einem erneuten Versuch bitte das Postfach prüfen."
+
+msgid "The mail server connection could not be written."
+msgstr "Über die Verbindung zum Mailserver konnte nicht geschrieben werden."
+
+msgid "The file content type could not be determined."
+msgstr "Der Dateityp des Inhalts konnte nicht ermittelt werden."
+
+msgid "You are not allowed to change the retention period."
+msgstr "Sie dürfen die Aufbewahrungsfrist nicht ändern."
+
+msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Check the mailbox; retries can create duplicates."
+msgstr "E-Mail-Abruf: %1$d Dokument(e) erstellt, %2$d Nachricht(en) fehlgeschlagen. Bitte das Postfach prüfen; erneute Versuche können Duplikate erzeugen."
+
+msgid "E-mail capture is not yet verified for production: MIME support is incomplete and failures may create duplicates or leave mailbox status uncertain. Test only with a disposable mailbox and copies of messages."
+msgstr "Der E-Mail-Abruf ist noch nicht für den produktiven Einsatz geprüft: Die MIME-Unterstützung ist unvollständig; bei Fehlern können Duplikate entstehen oder der Postfachstatus ungewiss bleiben. Nur mit einem Testpostfach und Kopien von Nachrichten testen."
+
+msgid "Deletion requires the IMAP UIDPLUS capability. Check the mailbox after any failed deletion."
+msgstr "Das Löschen erfordert die IMAP-Erweiterung UIDPLUS. Nach jedem fehlgeschlagenen Löschversuch bitte das Postfach prüfen."
+
 msgid "%1$d document(s) captured, %2$d failed."
 msgstr "%1$d Dokument(e) erfasst, %2$d fehlgeschlagen."
 
@@ -659,6 +1586,9 @@ msgstr "Benutzername"
 msgid "Version"
 msgstr "Version"
 
+msgid "Version ID"
+msgstr "Versions-ID"
+
 msgid "Watched inbox directory"
 msgstr "Überwachtes Eingangsverzeichnis"
 
@@ -677,8 +1607,652 @@ msgstr "Sie dürfen diese Datei nicht herunterladen."
 msgid "You are not allowed to perform this action."
 msgstr "Sie dürfen diese Aktion nicht ausführen."
 
+msgid "You are not allowed to view documents in this status."
+msgstr "Sie dürfen Dokumente mit diesem Status nicht anzeigen."
+
 msgid "ZIP archives"
 msgstr "ZIP-Archive"
 
+msgid "Add assignment"
+msgstr "Zuordnung hinzufügen"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Assignments are busy. Please try again later."
+msgstr "Die Zuordnungen werden gerade bearbeitet. Bitte versuchen Sie es später erneut."
+
+msgid "Category assignments"
+msgstr "Kategoriezuordnungen"
+
+msgid "Tag assignments"
+msgstr "Schlagwortzuordnungen"
+
+msgid "Correspondent assignments"
+msgstr "Korrespondentenzuordnungen"
+
+msgid "Invalid document terms."
+msgstr "Ungültige Dokumentzuordnungen."
+
+msgid "Save assignments"
+msgstr "Zuordnungen speichern"
+
+msgid "Select existing terms; manage new terms in the administration area."
+msgstr "Wählen Sie vorhandene Einträge; neue Einträge verwalten Sie im Administrationsbereich."
+
+msgid "Some assigned terms are missing from the list. Reload the page before changing these assignments."
+msgstr "Einige zugeordnete Einträge fehlen in der Liste. Laden Sie die Seite neu, bevor Sie diese Zuordnungen ändern."
+
+msgid "The assignments changed elsewhere. Reload the document before retrying."
+msgstr "Die Zuordnungen wurden zwischenzeitlich geändert. Laden Sie das Dokument neu, bevor Sie es erneut versuchen."
+
+msgid "The assignments could not be confirmed. Refresh the document before retrying."
+msgstr "Die Zuordnungen konnten nicht bestätigt werden. Aktualisieren Sie das Dokument, bevor Sie es erneut versuchen."
+
+msgid "The assignments were changed, but their audit entry could not be saved. Contact an administrator before retrying."
+msgstr "Die Zuordnungen wurden geändert, ihr Protokolleintrag konnte jedoch nicht gespeichert werden. Wenden Sie sich vor einem erneuten Versuch an einen Administrator."
+
+msgid "Add to folder"
+msgstr "Zu Ordner hinzufügen"
+
+msgid "All documents"
+msgstr "Alle Dokumente"
+
+msgid "Create in selected folder"
+msgstr "Im ausgewählten Ordner erstellen"
+
+msgid "Delete selected empty folder"
+msgstr "Ausgewählten leeren Ordner löschen"
+
+msgid "Delete this empty folder?"
+msgstr "Diesen leeren Ordner löschen?"
+
+msgid "Document archive"
+msgstr "Dokumentenarchiv"
+
+msgid "Document details"
+msgstr "Dokumentdetails"
+
+msgid "Custom fields could not be loaded."
+msgstr "Zusatzfelder konnten nicht geladen werden."
+
+msgid "Document filters could not be loaded."
+msgstr "Dokumentfilter konnten nicht geladen werden."
+
+msgid "Document ID:"
+msgstr "Dokument-ID:"
+
+msgid "Document preview"
+msgstr "Dokumentvorschau"
+
+msgid "Download document"
+msgstr "Dokument herunterladen"
+
+msgid "Enter a folder name."
+msgstr "Geben Sie einen Ordnernamen ein."
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "Folder or document not found."
+msgstr "Ordner oder Dokument nicht gefunden."
+
+msgid "Folders"
+msgstr "Ordner"
+
+msgid "Folders are busy. Please try again later."
+msgstr "Die Ordner werden gerade bearbeitet. Bitte versuchen Sie es später erneut."
+
+msgid "Folders could not be loaded."
+msgstr "Die Ordner konnten nicht geladen werden."
+
+msgid "JavaScript is required for the document archive."
+msgstr "Für das Dokumentenarchiv ist JavaScript erforderlich."
+
+msgid "Loading document archive..."
+msgstr "Dokumentenarchiv wird geladen..."
+
+msgid "New folder name"
+msgstr "Name des neuen Ordners"
+
+msgid "Next page"
+msgstr "Nächste Seite"
+
+msgid "Only empty folders can be deleted."
+msgstr "Nur leere Ordner können gelöscht werden."
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+msgid "Possible duplicate of document IDs:"
+msgstr "Mögliches Duplikat der Dokument-IDs:"
+
+msgid "Remove from selected folder"
+msgstr "Aus ausgewähltem Ordner entfernen"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Rename selected folder"
+msgstr "Ausgewählten Ordner umbenennen"
+
+msgid "Save metadata"
+msgstr "Metadaten speichern"
+
+msgid "Saved."
+msgstr "Gespeichert."
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Select a folder first."
+msgstr "Wählen Sie zuerst einen Ordner aus."
+
+msgid "Tag"
+msgstr "Schlagwort"
+
+msgid "Sign in with a DMS account to view documents."
+msgstr "Melden Sie sich mit einem DMS-Konto an, um Dokumente anzuzeigen."
+
+msgid "The document was uploaded but could not be assigned to the folder. Do not upload it again; assign it from All documents."
+msgstr "Das Dokument wurde hochgeladen, konnte aber dem Ordner nicht zugeordnet werden. Laden Sie es nicht erneut hoch; ordnen Sie es über Alle Dokumente zu."
+
+msgid "The document was uploaded, but the folder assignment or its confirmation failed. Check the folder or All documents before retrying; do not upload it again."
+msgstr "Das Dokument wurde hochgeladen, aber die Ordnerzuordnung oder deren Bestätigung ist fehlgeschlagen. Prüfen Sie den Ordner oder Alle Dokumente, bevor Sie es erneut versuchen; laden Sie das Dokument nicht erneut hoch."
+
+msgid "The folder change was made, but its audit entry could not be saved. Contact an administrator before retrying."
+msgstr "Die Ordneränderung wurde durchgeführt, ihr Protokolleintrag konnte jedoch nicht gespeichert werden. Wenden Sie sich vor einem erneuten Versuch an einen Administrator."
+
+msgid "The folder was created but could not be loaded. Refresh before retrying."
+msgstr "Der Ordner wurde erstellt, konnte aber nicht geladen werden. Aktualisieren Sie die Ansicht, bevor Sie es erneut versuchen."
+
+msgid "The folder was renamed but could not be loaded. Refresh before retrying."
+msgstr "Der Ordner wurde umbenannt, konnte aber nicht geladen werden. Aktualisieren Sie die Ansicht, bevor Sie es erneut versuchen."
+
+msgid "The folder assignment could not be changed."
+msgstr "Die Ordnerzuordnung konnte nicht geändert werden."
+
+msgid "The folder could not be created. Check its name and parent."
+msgstr "Der Ordner konnte nicht erstellt werden. Prüfen Sie seinen Namen und übergeordneten Ordner."
+
+msgid "The folder could not be deleted."
+msgstr "Der Ordner konnte nicht gelöscht werden."
+
+msgid "The folder could not be renamed."
+msgstr "Der Ordner konnte nicht umbenannt werden."
+
+msgid "The request failed. Please try again."
+msgstr "Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+
+msgid "The upload result is uncertain. Check All documents before attempting another upload."
+msgstr "Das Ergebnis des Uploads ist ungewiss. Prüfen Sie Alle Dokumente, bevor Sie erneut hochladen."
+
+msgid "Upload document"
+msgstr "Dokument hochladen"
+
+msgid "You cannot assign documents to folders. Select All documents before uploading."
+msgstr "Sie dürfen Dokumente keinen Ordnern zuordnen. Wählen Sie vor dem Hochladen Alle Dokumente."
+
 msgid "— none —"
 msgstr "— keine —"
+msgid "AHX DMS personal mailbox"
+msgstr "Persönliches Postfach von AHX DMS"
+
+msgid "AHX DMS could not update its database tables. Check the database permissions and server logs."
+msgstr "AHX DMS konnte seine Datenbanktabellen nicht aktualisieren. Überprüfen Sie die Datenbankberechtigungen und Serverprotokolle."
+
+msgid "AHX DMS message reservations"
+msgstr "Nachrichtenreservierungen von AHX DMS"
+
+msgid "Completed at"
+msgstr "Abgeschlossen am"
+
+msgid "Completed message reservations were removed; these messages can be imported again."
+msgstr "Abgeschlossene Nachrichtenreservierungen wurden entfernt; diese Nachrichten können erneut importiert werden."
+
+msgid "Mailbox identifier hash"
+msgstr "Hash der Postfachkennung"
+
+msgid "Message UID"
+msgstr "Nachrichten-UID"
+
+msgid "Message identifier hash"
+msgstr "Hash der Nachrichtenkennung"
+
+msgid "The message identity is invalid."
+msgstr "Die Nachrichtenkennung ist ungültig."
+
+msgid "Document visibility"
+msgstr "Dokumentensichtbarkeit"
+
+msgid "Shared with DMS users"
+msgstr "Gemeinsam mit DMS-Benutzern"
+
+msgid "Private to me and site administrators"
+msgstr "Privat für mich und Website-Administratoren"
+
+msgid "You are not allowed to create private documents."
+msgstr "Sie dürfen keine privaten Dokumente erstellen."
+
+msgid "Invalid document visibility."
+msgstr "Die Dokumentensichtbarkeit ist ungültig."
+
+msgid "The message reservation could not be read."
+msgstr "Die Nachrichtenreservierung konnte nicht gelesen werden."
+
+msgid "The message reservation could not be released."
+msgstr "Die Nachrichtenreservierung konnte nicht freigegeben werden."
+
+msgid "The message reservation could not be saved."
+msgstr "Die Nachrichtenreservierung konnte nicht gespeichert werden."
+
+msgid "The message reservation could not be updated."
+msgstr "Die Nachrichtenreservierung konnte nicht aktualisiert werden."
+
+msgid "The message reservation table is not available or is invalid."
+msgstr "Die Tabelle für Nachrichtenreservierungen ist nicht verfügbar oder ungültig."
+
+msgid "This message is already reserved or has been imported."
+msgstr "Diese Nachricht ist bereits reserviert oder wurde bereits importiert."
+
+msgid "UIDVALIDITY"
+msgstr "UIDVALIDITY"
+
+msgid "Unresolved message reservations were retained and require manual review before release."
+msgstr "Ungeklärte Nachrichtenreservierungen wurden aufbewahrt und müssen vor einer Freigabe manuell geprüft werden."
+
+msgid "Attachments"
+msgstr "Anhänge"
+
+msgid "Personal messages and their attachments can be inspected, but cannot yet be imported. This mailbox is not fetched automatically."
+msgstr "Persönliche Nachrichten und ihre Anhänge können geprüft, aber noch nicht importiert werden. Dieses Postfach wird nicht automatisch abgerufen."
+
+msgid "Selected message"
+msgstr "Ausgewählte Nachricht"
+
+msgid "Show details"
+msgstr "Details anzeigen"
+
+msgid "The message could not be displayed because its MIME structure is unsupported or invalid."
+msgstr "Die Nachricht kann nicht angezeigt werden, da ihre MIME-Struktur nicht unterstützt wird oder ungültig ist."
+
+msgid "This message has no attachments."
+msgstr "Diese Nachricht hat keine Anhänge."
+
+msgid "All messages"
+msgstr "Alle Nachrichten"
+
+msgid "From"
+msgstr "Von"
+
+msgid "Load messages"
+msgstr "Nachrichten laden"
+
+msgid "Mailbox settings"
+msgstr "Postfacheinstellungen"
+
+msgid "Messages"
+msgstr "Nachrichten"
+
+msgid "No messages on this page."
+msgstr "Auf dieser Seite sind keine Nachrichten vorhanden."
+
+msgid "Page %1$d; %2$d matching messages."
+msgstr "Seite %1$d; %2$d passende Nachrichten."
+
+msgid "Personal messages can be viewed but cannot yet be selected or imported. This mailbox is not fetched automatically."
+msgstr "Persönliche Nachrichten können angezeigt, aber noch nicht ausgewählt oder importiert werden. Dieses Postfach wird nicht automatisch abgerufen."
+
+msgid "Read"
+msgstr "Gelesen"
+
+msgid "Show messages"
+msgstr "Nachrichten anzeigen"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "The requested mailbox page is invalid."
+msgstr "Die angeforderte Postfachseite ist ungültig."
+
+msgid "Unread"
+msgstr "Ungelesen"
+
+msgid "Unread messages"
+msgstr "Ungelesene Nachrichten"
+
+msgid "Configure your personal mailbox first."
+msgstr "Richten Sie zuerst Ihr persönliches Postfach ein."
+
+msgid "Leave message unchanged"
+msgstr "Nachricht unverändert lassen"
+
+msgid "Only mailbox configuration and connection testing are available. Listing or importing personal messages is not yet available; these settings do not enable automatic fetching."
+msgstr "Derzeit stehen nur die Postfachkonfiguration und der Verbindungstest zur Verfügung. Persönliche Nachrichten können noch nicht angezeigt oder importiert werden; diese Einstellungen aktivieren keinen automatischen Abruf."
+
+msgid "Personal mailbox"
+msgstr "Persönliches Postfach"
+
+msgid "Personal mailbox removed."
+msgstr "Persönliches Postfach entfernt."
+
+msgid "Personal mailbox saved."
+msgstr "Persönliches Postfach gespeichert."
+
+msgid "Please check the mailbox settings."
+msgstr "Bitte überprüfen Sie die Postfacheinstellungen."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "The personal mailbox could not be removed."
+msgstr "Das persönliche Postfach konnte nicht entfernt werden."
+
+msgid "The personal mailbox could not be read."
+msgstr "Das persönliche Postfach konnte nicht gelesen werden."
+
+msgid "The personal mailbox could not be saved."
+msgstr "Das persönliche Postfach konnte nicht gespeichert werden."
+
+msgid "The personal mailbox settings are invalid. Remove and configure the mailbox again."
+msgstr "Die Einstellungen des persönlichen Postfachs sind ungültig. Entfernen Sie das Postfach und richten Sie es erneut ein."
+
+msgid "The protected storage could not be prepared. Check directory permissions and try again."
+msgstr "Der geschützte Dokumentenspeicher konnte nicht vorbereitet werden. Prüfen Sie die Verzeichnisberechtigungen und versuchen Sie es erneut."
+
+msgid "These import settings are saved for a future feature and currently have no effect."
+msgstr "Diese Importeinstellungen werden für eine spätere Funktion gespeichert und haben derzeit keine Wirkung."
+
+msgid "Your mailbox settings are separate from other users and this site's central mailboxes. The password is stored encrypted and is never displayed."
+msgstr "Ihre Postfacheinstellungen sind von denen anderer Benutzer und von den zentralen Postfächern dieser Website getrennt. Das Passwort wird verschlüsselt gespeichert und niemals angezeigt."
+
+msgid "Additional fields"
+msgstr "Zusatzfelder"
+
+msgid "Categories, tags and folder assignments"
+msgstr "Kategorien, Schlagwörter und Ordnerzuordnungen"
+
+msgid "Folder actions"
+msgstr "Ordneraktionen"
+
+msgid "More filters"
+msgstr "Weitere Filter"
+
+msgid "Preview document"
+msgstr "Dokumentvorschau"
+
+msgid "A bearer secret is configured."
+msgstr "Ein Bearer-Secret ist eingerichtet."
+
+msgid "Configure a scheduled HTTPS POST request in cron-job.org. Never put the secret in the URL."
+msgstr "Richten Sie in cron-job.org einen geplanten HTTPS-POST-Aufruf ein. Fügen Sie das Secret niemals der URL hinzu."
+
+msgid "Configure cron-job.org to send HTTPS POST requests to this endpoint with the header Authorization: Bearer <secret>. The secret is displayed only once; store it securely. The endpoint processes enabled central mailboxes and is limited to one request per minute."
+msgstr "Konfigurieren Sie cron-job.org so, dass HTTPS-POST-Aufrufe mit dem Header Authorization: Bearer <secret> an diesen Endpunkt gesendet werden. Das Secret wird nur einmal angezeigt; speichern Sie es sicher. Der Endpunkt verarbeitet aktivierte zentrale Postfächer und ist auf eine Anfrage pro Minute begrenzt."
+
+msgid "Confirm revocation"
+msgstr "Widerruf bestätigen"
+
+msgid "Copy this bearer secret now. It is shown only once; generating another secret revokes this one."
+msgstr "Kopieren Sie dieses Bearer-Secret jetzt. Es wird nur einmal angezeigt; beim Erzeugen eines neuen Secrets wird dieses widerrufen."
+
+msgid "Deletion requires UIDPLUS. Moving uses UID MOVE or a UIDPLUS-safe copy and delete; check both folders after any failed operation."
+msgstr "Das Löschen erfordert UIDPLUS. Beim Verschieben wird UID MOVE oder ein UIDPLUS-sicheres Kopieren und Löschen verwendet. Prüfen Sie nach einem fehlgeschlagenen Vorgang beide Ordner."
+
+msgid "Document counts could not be loaded. Please try again later."
+msgstr "Die Dokumentanzahlen konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
+
+msgid "Document filters could not be loaded. Please try again later."
+msgstr "Die Dokumentfilter konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
+
+msgid "Endpoint:"
+msgstr "Endpunkt:"
+
+msgid "External cron-job.org trigger"
+msgstr "Externer cron-job.org-Aufruf"
+
+msgid "External mail cron authentication failed."
+msgstr "Die Authentisierung des externen Mail-Cron-Aufrufs ist fehlgeschlagen."
+
+msgid "External mail cron secret"
+msgstr "Secret für externen Mail-Cron"
+
+msgid "Generate bearer secret"
+msgstr "Bearer-Secret erzeugen"
+
+msgid "Move destination folder"
+msgstr "Zielordner für Verschiebung"
+
+msgid "Move message to another IMAP folder"
+msgstr "Nachricht in einen anderen IMAP-Ordner verschieben"
+
+msgid "No bearer secret is configured; the external endpoint is disabled."
+msgstr "Es ist kein Bearer-Secret eingerichtet; der externe Endpunkt ist deaktiviert."
+
+msgid "Request header:"
+msgstr "Request-Header:"
+
+msgid "Required only when moving messages. The destination folder must already exist in the same IMAP account."
+msgstr "Nur beim Verschieben von Nachrichten erforderlich. Der Zielordner muss bereits im selben IMAP-Konto vorhanden sein."
+
+msgid "Return to central mailboxes"
+msgstr "Zurück zu den zentralen Postfächern"
+
+msgid "Revoke bearer secret"
+msgstr "Bearer-Secret widerrufen"
+
+msgid "Rotate bearer secret"
+msgstr "Bearer-Secret erneuern"
+
+msgid "The destination mailbox could not be opened."
+msgstr "Der Zielordner konnte nicht geöffnet werden."
+
+msgid "The destination mailbox is invalid."
+msgstr "Der Zielordner ist ungültig."
+
+msgid "The external mail cron endpoint requires HTTPS."
+msgstr "Der externe Mail-Cron-Endpunkt erfordert HTTPS."
+
+msgid "The external mail cron secret could not be generated."
+msgstr "Das Secret für den externen Mail-Cron konnte nicht erzeugt werden."
+
+msgid "The external mail cron secret could not be revoked."
+msgstr "Das Secret für den externen Mail-Cron konnte nicht widerrufen werden."
+
+msgid "The external mail cron secret could not be saved."
+msgstr "Das Secret für den externen Mail-Cron konnte nicht gespeichert werden."
+
+msgid "The external mail cron secret was revoked."
+msgstr "Das Secret für den externen Mail-Cron wurde widerrufen."
+
+msgid "The mail fetch could not be completed."
+msgstr "Der Mail-Abruf konnte nicht abgeschlossen werden."
+
+msgid "The mail server supports neither UID MOVE nor safe UID-specific deletion."
+msgstr "Der Mailserver unterstützt weder UID MOVE noch ein sicheres UID-spezifisches Löschen."
+
+msgid "The message could not be moved. Check the mailbox before retrying."
+msgstr "Die Nachricht konnte nicht verschoben werden. Prüfen Sie das Postfach, bevor Sie es erneut versuchen."
+
+msgid "The message could not be removed from its original folder. Check both folders before retrying."
+msgstr "Die Nachricht konnte nicht aus ihrem ursprünglichen Ordner entfernt werden. Prüfen Sie beide Ordner, bevor Sie es erneut versuchen."
+
+msgid "The message may have been copied but could not be removed from its original folder. Check both folders before retrying."
+msgstr "Die Nachricht wurde möglicherweise kopiert, konnte aber nicht aus ihrem ursprünglichen Ordner entfernt werden. Prüfen Sie beide Ordner, bevor Sie es erneut versuchen."
+
+msgid "The message move status is uncertain. Check both folders before retrying."
+msgstr "Der Verschiebestatus der Nachricht ist ungewiss. Prüfen Sie beide Ordner, bevor Sie es erneut versuchen."
+
+msgid "The selected mailbox changed. Reload the mailbox and try again."
+msgstr "Das ausgewählte Postfach wurde geändert. Laden Sie das Postfach neu und versuchen Sie es erneut."
+
+msgid "Configure cron-job.org to send HTTPS POST requests to this endpoint with the header Authorization: Bearer <secret>. The secret is displayed only once; store it securely. The endpoint processes enabled central mail accounts, including the account configured in general settings, and is limited to one request per minute."
+msgstr "Konfigurieren Sie cron-job.org so, dass HTTPS-POST-Aufrufe mit dem Header Authorization: Bearer <secret> an diesen Endpunkt gesendet werden. Das Secret wird nur einmal angezeigt; speichern Sie es sicher. Der Endpunkt verarbeitet aktivierte zentrale Mailkonten einschließlich des in den allgemeinen Einstellungen eingerichteten Kontos und ist auf eine Anfrage pro Minute begrenzt."
+
+msgid "Required only when moving messages. The destination folder must already exist in the same IMAP account. Only printable ASCII folder names up to 255 bytes are supported."
+msgstr "Nur beim Verschieben von Nachrichten erforderlich. Der Zielordner muss bereits im selben IMAP-Konto vorhanden sein. Unterstützt werden nur druckbare ASCII-Ordnernamen mit höchstens 255 Byte."
+
+msgid "Required only when moving messages. A missing destination folder is created in the same IMAP account if permitted by the server. Only printable ASCII folder names up to 255 bytes are supported."
+msgstr "Nur beim Verschieben von Nachrichten erforderlich. Ein fehlender Zielordner wird im selben IMAP-Konto angelegt, sofern der Server dies erlaubt. Unterstützt werden nur druckbare ASCII-Ordnernamen mit höchstens 255 Byte."
+
+msgid "The destination mailbox could not be created or opened."
+msgstr "Der Zielordner konnte nicht angelegt oder geöffnet werden."
+
+msgid "The indexing queue could not be read."
+msgstr "Die Indizierungswarteschlange konnte nicht gelesen werden."
+
+msgid "The indexing version could not be read."
+msgstr "Die zu indizierende Version konnte nicht gelesen werden."
+
+msgid "Original e-mail"
+msgstr "Ursprüngliche E-Mail"
+
+msgid "E-mail archive"
+msgstr "E-Mail-Archiv"
+
+msgid "Link the original e-mail to its attachments and show it in the e-mail archive instead of the document list."
+msgstr "Die ursprüngliche E-Mail mit ihren Anhängen verknüpfen und statt in der Dokumentenliste im E-Mail-Archiv anzeigen."
+
+msgid "Only applies when storing the complete e-mail and attachments separately. E-mails without attachments remain in the document list."
+msgstr "Gilt nur beim separaten Speichern der gesamten E-Mail und ihrer Anhänge. E-Mails ohne Anhänge bleiben in der Dokumentenliste."
+
+msgid "Search archived e-mails"
+msgstr "Archivierte E-Mails suchen"
+
+msgid "Back to document"
+msgstr "Zurück zum Dokument"
+
+msgid "Add filing rule"
+msgstr "Ablageregel hinzufügen"
+
+msgid "Add folder level"
+msgstr "Ordnerebene hinzufügen"
+
+msgid "All assigned correspondents"
+msgstr "Alle zugeordneten Korrespondenten"
+
+msgid "Correspondents to use"
+msgstr "Zu verwendende Korrespondenten"
+
+msgid "Data source"
+msgstr "Datenquelle"
+
+msgid "Filing rule"
+msgstr "Ablageregel"
+
+msgid "Fixed folder name"
+msgstr "Fester Ordnername"
+
+msgid "Folder level"
+msgstr "Ordnerebene"
+
+msgid "Folder name"
+msgstr "Ordnername"
+
+msgid "Folder structure"
+msgstr "Ordnerstruktur"
+
+msgid "Level type"
+msgstr "Art der Ebene"
+
+msgid "Month"
+msgstr "Monat"
+
+msgid "Move down"
+msgstr "Nach unten"
+
+msgid "Move up"
+msgstr "Nach oben"
+
+msgid "No folder levels; the root folder is used directly."
+msgstr "Keine Ordnerebenen; der Ausgangsordner wird direkt verwendet."
+
+msgid "Remove filing rule"
+msgstr "Ablageregel entfernen"
+
+msgid "Remove folder level"
+msgstr "Ordnerebene entfernen"
+
+msgid "The visual editor cannot display these rules. The original JSON remains available below."
+msgstr "Der visuelle Editor kann diese Regeln nicht anzeigen. Die ursprünglichen JSON-Daten stehen unten weiterhin zur Verfügung."
+
+msgid "Unavailable selection"
+msgstr "Nicht verfügbare Auswahl"
+
+msgid "Without the visual editor, enter a JSON list of filing rules. Existing rules are preserved."
+msgstr "Ohne visuellen Editor geben Sie eine JSON-Liste mit Ablageregeln ein. Bestehende Regeln bleiben erhalten."
+
+msgid "Year"
+msgstr "Jahr"
+
+msgid "— Select —"
+msgstr "— Bitte auswählen —"
+
+msgid "A filing rule refers to a folder that is not available for shared documents."
+msgstr "Eine Ablageregel verweist auf einen Ordner, der für gemeinsame Dokumente nicht verfügbar ist."
+
+msgid "A folder path could not be created. Check its name and existing folder visibility."
+msgstr "Ein Ordnerpfad konnte nicht erstellt werden. Prüfen Sie den Namen und die Sichtbarkeit bestehender Ordner."
+
+msgid "An earlier automatic folder assignment could not be verified. No folder assignments were changed."
+msgstr "Eine frühere automatische Ordnerzuordnung konnte nicht geprüft werden. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "Automatic filing failed and its attention status could not be recorded. Check the document and its folders."
+msgstr "Die automatische Ablage ist fehlgeschlagen und ihr Prüfstatus konnte nicht gespeichert werden. Prüfen Sie das Dokument und seine Ordner."
+
+msgid "Automatic filing is not applied to private documents yet. No automatic folder assignments were changed."
+msgstr "Private Dokumente werden noch nicht automatisch abgelegt. Es wurden keine automatischen Ordnerzuordnungen geändert."
+
+msgid "Automatic filing needs attention. Review the preview, correct the issue, then run reconciliation again."
+msgstr "Die automatische Ablage erfordert eine Prüfung. Prüfen Sie die Vorschau, beheben Sie das Problem und gleichen Sie die Ablage erneut ab."
+
+msgid "Custom field definitions could not be loaded. No folder assignments were changed."
+msgstr "Die Definitionen der Zusatzfelder konnten nicht geladen werden. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "Document type definitions could not be loaded. No folder assignments were changed."
+msgstr "Die Definitionen der Dokumententypen konnten nicht geladen werden. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "Document #%1$d was saved, but automatic filing could not be completed: %2$s"
+msgstr "Dokument #%1$d wurde gespeichert, die automatische Ablage konnte jedoch nicht abgeschlossen werden: %2$s"
+
+msgid "Folder visibility could not be checked. No folder assignments were changed."
+msgstr "Die Ordnersichtbarkeit konnte nicht geprüft werden. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "Folders could not be checked for automatic filing. No folder assignments were changed."
+msgstr "Ordner konnten für die automatische Ablage nicht geprüft werden. Es wurden keine Ordnerzuordnungen geändert."
+
+msgid "The assignments changed for document #%1$d, but automatic filing could not be updated: %2$s"
+msgstr "Die Zuordnungen von Dokument #%1$d wurden geändert, die automatische Ablage konnte jedoch nicht aktualisiert werden: %2$s"
+
+msgid "The document could not be checked for automatic filing."
+msgstr "Das Dokument konnte nicht auf automatische Ablage geprüft werden."
+
+msgid "The document folders could not be loaded. No automatic folder assignments were changed."
+msgstr "Die Dokumentordner konnten nicht geladen werden. Es wurden keine automatischen Ordnerzuordnungen geändert."
+
+msgid "The document was saved, but automatic folder assignments could not be added. Reload the document and check its folders."
+msgstr "Das Dokument wurde gespeichert, automatische Ordnerzuordnungen konnten jedoch nicht hinzugefügt werden. Laden Sie das Dokument neu und prüfen Sie seine Ordner."
+
+msgid "The document was saved, but its folder assignments could not be verified. Reload the document and check its folders."
+msgstr "Das Dokument wurde gespeichert, seine Ordnerzuordnungen konnten jedoch nicht bestätigt werden. Laden Sie das Dokument neu und prüfen Sie seine Ordner."
+
+msgid "The document was saved, but outdated automatic folder assignments could not be removed. Reload the document and check its folders."
+msgstr "Das Dokument wurde gespeichert, veraltete automatische Ordnerzuordnungen konnten jedoch nicht entfernt werden. Laden Sie das Dokument neu und prüfen Sie seine Ordner."
+
+msgid "The folder assignment could not be confirmed. Reload the document before retrying."
+msgstr "Die Ordnerzuordnung konnte nicht bestätigt werden. Laden Sie das Dokument neu, bevor Sie es erneut versuchen."
+
+msgid "The folder assignment failed and its previous automatic filing state could not be restored. Contact an administrator before retrying."
+msgstr "Die Ordnerzuordnung ist fehlgeschlagen und der vorherige Zustand der automatischen Ablage konnte nicht wiederhergestellt werden. Wenden Sie sich an einen Administrator, bevor Sie es erneut versuchen."
+
+msgid "The primary correspondent changed for document #%1$d, but automatic filing could not be updated: %2$s"
+msgstr "Der Hauptkorrespondent von Dokument #%1$d wurde geändert, die automatische Ablage konnte jedoch nicht aktualisiert werden: %2$s"
+
+msgid "Automatic filing was applied, but its attention status could not be cleared. Check the document before retrying."
+msgstr "Die automatische Ablage wurde angewendet, ihr Prüfstatus konnte jedoch nicht zurückgesetzt werden. Prüfen Sie das Dokument, bevor Sie es erneut versuchen."
+
+msgid "Automatic filing was applied, but its audit entry could not be saved. Contact an administrator before retrying."
+msgstr "Die automatische Ablage wurde angewendet, ihr Protokolleintrag konnte jedoch nicht gespeichert werden. Wenden Sie sich an einen Administrator, bevor Sie es erneut versuchen."

@@ -47,6 +47,10 @@ final class UploadService {
 	 * @return array{document_id: int, version_id: int, duplicate_of: int[]}|\WP_Error
 	 */
 	public function ingest_new_document( string $source_path, string $original_name, array $meta = array(), string $source = 'upload', bool $move = true ) {
+		$locked = $this->plugin->storage()->begin_write();
+		if ( is_wp_error( $locked ) ) {
+			return $locked;
+		}
 		$prepared = $this->validate_and_store( $source_path, $original_name, $move );
 		if ( is_wp_error( $prepared ) ) {
 			return $prepared;
@@ -69,7 +73,8 @@ final class UploadService {
 			return $version_id;
 		}
 
-		$this->plugin->audit()->log(
+		$retention_saved = $this->plugin->retention()->apply_default_retention( $document_id );
+		$audited = $this->plugin->audit()->log(
 			AuditLogger::ACTION_CREATED,
 			$document_id,
 			$version_id,
@@ -79,6 +84,13 @@ final class UploadService {
 				'sha256'   => $prepared['sha256'],
 			)
 		);
+
+		if ( 'mail' === $source && ! $retention_saved ) {
+			return new \WP_Error( 'ahx_dms_mail_retention', __( 'The document was created, but its default retention period could not be verified.', 'ahx-wp-dms' ), array( 'document_id' => $document_id ) );
+		}
+		if ( 'mail' === $source && ! $audited ) {
+			return new \WP_Error( 'ahx_dms_mail_audit', __( 'The document was created, but its audit entry could not be saved.', 'ahx-wp-dms' ), array( 'document_id' => $document_id ) );
+		}
 
 		return array(
 			'document_id'  => $document_id,
@@ -97,6 +109,10 @@ final class UploadService {
 	 * @return array{version_id: int, duplicate_of: int[]}|\WP_Error
 	 */
 	public function ingest_new_version( int $document_id, string $source_path, string $original_name, bool $move = true ) {
+		$locked = $this->plugin->storage()->begin_write();
+		if ( is_wp_error( $locked ) ) {
+			return $locked;
+		}
 		if ( ! $this->plugin->documents()->is_document( $document_id ) ) {
 			return new \WP_Error( 'ahx_dms_not_found', __( 'Document not found.', 'ahx-wp-dms' ) );
 		}
@@ -150,7 +166,10 @@ final class UploadService {
 		$sha256       = $this->plugin->storage()->sha256( $source_path );
 		$duplicate_of = array();
 		foreach ( $this->plugin->versions()->find_by_hash( $sha256 ) as $row ) {
-			$duplicate_of[] = (int) $row['document_id'];
+			$duplicate_id = (int) $row['document_id'];
+			if ( $this->plugin->document_access()->can_read( $duplicate_id ) ) {
+				$duplicate_of[] = $duplicate_id;
+			}
 		}
 		$duplicate_of = array_values( array_unique( $duplicate_of ) );
 

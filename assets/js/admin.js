@@ -12,6 +12,16 @@
 	}
 	var cfg = window.ahxDms;
 
+	document.querySelectorAll( '.ahx-dms-type-form' ).forEach( function ( form ) {
+		var types = JSON.parse( form.dataset.typeDefinitions );
+		var editable = form.dataset.typeEditable === '1';
+		var refresh = function () {
+			window.ahxDmsTypeFields.update( form, types, editable );
+		};
+		form.elements.document_type.addEventListener( 'change', refresh );
+		refresh();
+	} );
+
 	function uploadFile( file, extra, onDone ) {
 		var data = new FormData();
 		data.append( 'file', file, file.name );
@@ -42,6 +52,7 @@
 	var fileInput = document.getElementById( 'ahx-dms-file-input' );
 	var list = document.getElementById( 'ahx-dms-upload-list' );
 	var categorySelect = document.getElementById( 'ahx-dms-upload-category' );
+	var visibilitySelect = document.getElementById( 'ahx-dms-upload-visibility' );
 
 	function addListItem( name ) {
 		var item = document.createElement( 'li' );
@@ -68,6 +79,9 @@
 			var extra = {};
 			if ( categorySelect && categorySelect.value !== '0' ) {
 				extra.categories = categorySelect.value;
+			}
+			if ( visibilitySelect ) {
+				extra.visibility = visibilitySelect.value;
 			}
 			uploadFile( file, extra, function ( ok, json ) {
 				if ( ok ) {

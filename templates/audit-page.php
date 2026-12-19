@@ -28,10 +28,10 @@ $ahx_dms_pages = (int) ceil( $total / max( 1, (int) $filters['per_page'] ) );
 			<select id="ahx-dms-audit-action" name="audit_action">
 				<option value=""><?php esc_html_e( 'All actions', 'ahx-wp-dms' ); ?></option>
 				<?php
-				$ahx_dms_actions = array( 'created', 'updated', 'version_added', 'downloaded', 'trashed', 'restored', 'deleted', 'indexed', 'imported', 'mail_fetched', 'settings_saved' );
+				$ahx_dms_actions = array( 'created', 'updated', 'version_added', 'downloaded', 'trashed', 'restored', 'deleted', 'indexed', 'imported', 'mail_fetched', 'mail_released', 'settings_saved' );
 				foreach ( $ahx_dms_actions as $ahx_dms_action ) :
 					?>
-					<option value="<?php echo esc_attr( $ahx_dms_action ); ?>" <?php selected( $filters['action'], $ahx_dms_action ); ?>><?php echo esc_html( $ahx_dms_action ); ?></option>
+					<option value="<?php echo esc_attr( $ahx_dms_action ); ?>" <?php selected( $filters['action'], $ahx_dms_action ); ?>><?php echo 'mail_released' === $ahx_dms_action ? esc_html__( 'Mail review released', 'ahx-wp-dms' ) : esc_html( $ahx_dms_action ); ?></option>
 				<?php endforeach; ?>
 			</select>
 			<?php submit_button( __( 'Filter', 'ahx-wp-dms' ), '', '', false ); ?>
@@ -61,7 +61,7 @@ $ahx_dms_pages = (int) ceil( $total / max( 1, (int) $filters['per_page'] ) );
 						echo esc_html( $ahx_dms_user ? $ahx_dms_user->display_name : __( 'System', 'ahx-wp-dms' ) );
 						?>
 					</td>
-					<td><?php echo esc_html( (string) $ahx_dms_row['action'] ); ?></td>
+					<td><?php echo 'mail_released' === $ahx_dms_row['action'] ? esc_html__( 'Mail review released', 'ahx-wp-dms' ) : esc_html( (string) $ahx_dms_row['action'] ); ?></td>
 					<td>
 						<?php if ( (int) $ahx_dms_row['document_id'] > 0 ) : ?>
 							<a href="

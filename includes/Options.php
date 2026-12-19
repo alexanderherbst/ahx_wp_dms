@@ -44,6 +44,8 @@ final class Options {
 			'mail_password_enc'        => '',
 			'mail_mailbox'             => 'INBOX',
 			'mail_mode'                => 'both',
+			'mail_link_original'       => false,
+			'mail_deduplicate'         => false,
 			'mail_after'               => 'mark_seen',
 			'retention_default_years'  => 0,
 			'store_ip_in_audit'        => false,
@@ -66,6 +68,21 @@ final class Options {
 	}
 
 	/**
+	 * Reloads settings after acquiring a lock shared with settings writers.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function refresh(): array {
+		if ( function_exists( 'wp_cache_delete' ) ) {
+			wp_cache_delete( self::OPTION_NAME, 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+		}
+		$this->cache = null;
+		return $this->all();
+	}
+
+	/**
 	 * Returns a single setting.
 	 *
 	 * @param string $key     Setting key.
@@ -81,11 +98,20 @@ final class Options {
 	 * Persists a sanitized partial update.
 	 *
 	 * @param array<string, mixed> $values New values (subset of keys).
+	 * @return bool Whether the requested settings were saved or already present.
 	 */
-	public function update( array $values ): void {
-		$merged      = array_merge( $this->all(), $this->sanitize( $values ) );
+	public function update( array $values ): bool {
+		$current = $this->all();
+		$merged  = array_merge( $current, $this->sanitize( $values ) );
+		if ( $current === $merged ) {
+			return true;
+		}
+		if ( ! update_option( self::OPTION_NAME, $merged, false ) ) {
+			$this->refresh();
+			return false;
+		}
 		$this->cache = $merged;
-		update_option( self::OPTION_NAME, $merged, false );
+		return true;
 	}
 
 	/**
@@ -118,6 +144,8 @@ final class Options {
 					break;
 				case 'inbox_enabled':
 				case 'mail_enabled':
+				case 'mail_link_original':
+				case 'mail_deduplicate':
 				case 'store_ip_in_audit':
 				case 'delete_data_on_uninstall':
 					$clean[ $key ] = (bool) $value;

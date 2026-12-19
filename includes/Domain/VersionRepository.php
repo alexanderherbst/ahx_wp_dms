@@ -112,29 +112,59 @@ final class VersionRepository {
 	 *
 	 * @param int    $version_id Version id.
 	 * @param string $status     New status.
+	 * @return bool Whether the status was updated.
 	 */
-	public function set_index_status( int $version_id, string $status ): void {
+	public function set_index_status( int $version_id, string $status ): bool {
 		global $wpdb;
 		$valid = array( self::INDEX_PENDING, self::INDEX_DONE, self::INDEX_FAILED, self::INDEX_UNSUPPORTED );
 		if ( ! in_array( $status, $valid, true ) ) {
-			return;
+			return false;
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->update().
-		$wpdb->update( Schema::table( 'versions' ), array( 'index_status' => $status ), array( 'id' => $version_id ) );
+		return 1 === $wpdb->update( Schema::table( 'versions' ), array( 'index_status' => $status ), array( 'id' => $version_id ) );
 	}
 
 	/**
 	 * Returns pending versions for the index queue.
 	 *
 	 * @param int $limit Maximum rows.
-	 * @return array<int, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>|\WP_Error
 	 */
-	public function pending( int $limit = 5 ): array {
+	public function pending( int $limit = 5 ) {
 		global $wpdb;
 		$table = Schema::table( 'versions' );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, values prepared.
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE index_status = %s ORDER BY id ASC LIMIT %d", self::INDEX_PENDING, $limit ), ARRAY_A );
-		return is_array( $rows ) ? $rows : array();
+		if ( '' !== $wpdb->last_error || ! is_array( $rows ) ) {
+			return new \WP_Error( 'ahx_dms_index_queue_read', __( 'The indexing queue could not be read.', 'ahx-wp-dms' ) );
+		}
+		return $rows;
+	}
+
+	/**
+	 * Reads a still-pending version whose document still exists.
+	 *
+	 * @param int $version_id Version id.
+	 * @return array<string, mixed>|null|\WP_Error
+	 */
+	public function pending_for_indexing( int $version_id ) {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table names are controlled; values are bound.
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT v.* FROM {$table} v INNER JOIN {$wpdb->posts} p ON p.ID = v.document_id
+				WHERE v.id = %d AND v.index_status = %s AND p.post_type = %s",
+				$version_id,
+				self::INDEX_PENDING,
+				PostTypes::POST_TYPE
+			),
+			ARRAY_A
+		);
+		if ( '' !== $wpdb->last_error ) {
+			return new \WP_Error( 'ahx_dms_index_version_read', __( 'The indexing version could not be read.', 'ahx-wp-dms' ) );
+		}
+		return is_array( $row ) ? $row : null;
 	}
 
 	/**

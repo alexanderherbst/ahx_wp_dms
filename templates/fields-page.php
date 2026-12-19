@@ -112,11 +112,15 @@ $ahx_dms_editing = null !== $edit_field;
 									'number' => __( 'Number', 'ahx-wp-dms' ),
 									'date'   => __( 'Date', 'ahx-wp-dms' ),
 									'select' => __( 'Selection', 'ahx-wp-dms' ),
+									'iban'   => __( 'IBAN', 'ahx-wp-dms' ),
+									'payment_status' => __( 'Payment status', 'ahx-wp-dms' ),
 								) as $ahx_dms_type => $ahx_dms_type_label ) :
 									?>
 									<option value="<?php echo esc_attr( $ahx_dms_type ); ?>" <?php selected( $ahx_dms_editing && $ahx_dms_type === $edit_field['field_type'] ); ?>><?php echo esc_html( $ahx_dms_type_label ); ?></option>
 								<?php endforeach; ?>
 							</select>
+							<p class="description"><?php esc_html_e( 'IBAN fields check the general format and checksum locally, but do not check country-specific formats or account details.', 'ahx-wp-dms' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Payment status has fixed options; the selection options below do not apply.', 'ahx-wp-dms' ); ?></p>
 						</td>
 					</tr>
 					<tr>

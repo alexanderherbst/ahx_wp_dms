@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class FieldRepository {
 
-	public const TYPES = array( 'text', 'number', 'date', 'select' );
+	public const TYPES = array( 'text', 'number', 'date', 'select', 'iban', 'payment_status' );
 
 	/**
 	 * Returns all field definitions.
@@ -88,8 +88,35 @@ final class FieldRepository {
 		}
 		unset( $clean['field_key'] ); // The key is immutable to keep stored meta consistent.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->update().
-		$wpdb->update( Schema::table( 'fields' ), $clean, array( 'id' => $id ) );
+		if ( false === $wpdb->update( Schema::table( 'fields' ), $clean, array( 'id' => $id ) ) ) {
+			return new \WP_Error( 'ahx_dms_field_save', __( 'The custom field could not be saved.', 'ahx-wp-dms' ) );
+		}
 		return true;
+	}
+
+	/**
+	 * Returns the normalized definition that an update would save.
+	 *
+	 * @param int                  $id Field id.
+	 * @param array<string, mixed> $data Field data.
+	 * @return array<string, mixed>|\WP_Error
+	 */
+	public function preview_update( int $id, array $data ) {
+		global $wpdb;
+		$current = $this->get( $id );
+		if ( '' !== $wpdb->last_error ) {
+			return new \WP_Error( 'ahx_dms_fields_read', __( 'Custom fields could not be loaded.', 'ahx-wp-dms' ) );
+		}
+		if ( null === $current ) {
+			return new \WP_Error( 'ahx_dms_field_not_found', __( 'Custom field not found.', 'ahx-wp-dms' ) );
+		}
+		$clean = $this->sanitize( $data, $id );
+		if ( is_wp_error( $clean ) ) {
+			return $clean;
+		}
+		$clean['field_key'] = $current['field_key'];
+		$clean['id'] = $id;
+		return $this->hydrate( $clean );
 	}
 
 	/**
@@ -152,6 +179,14 @@ final class FieldRepository {
 	private function hydrate( array $row ): array {
 		$decoded              = json_decode( (string) ( $row['field_options'] ?? '' ), true );
 		$row['field_options'] = is_array( $decoded ) ? $decoded : array();
+		if ( 'payment_status' === $row['field_type'] ) {
+			$row['field_option_labels'] = array(
+				'open'    => __( 'Open', 'ahx-wp-dms' ),
+				'partial' => __( 'Partially paid', 'ahx-wp-dms' ),
+				'paid'    => __( 'Paid', 'ahx-wp-dms' ),
+			);
+			$row['field_options'] = array_keys( $row['field_option_labels'] );
+		}
 		$row['id']            = (int) $row['id'];
 		$row['sort_order']    = (int) $row['sort_order'];
 		$row['is_active']     = (bool) $row['is_active'];

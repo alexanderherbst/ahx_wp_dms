@@ -105,8 +105,47 @@
 	max-width: 720px;
 }
 
+.ahx-filing-rule,
+.ahx-filing-level {
+	border: 1px solid #c3c4c7;
+	margin: 12px 0;
+	padding: 12px;
+}
+
+.ahx-filing-rule {
+	background: #fff;
+}
+
+.ahx-filing-rule legend,
+.ahx-filing-level legend {
+	font-weight: 600;
+}
+
+.ahx-filing-field {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0 16px 12px 0;
+	max-width: 100%;
+}
+
+.ahx-filing-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+.ahx-filing-preview {
+	overflow-wrap: anywhere;
+}
+
 @media screen and (max-width: 782px) {
 	.ahx-dms-columns {
 		display: block;
+	}
+	.ahx-filing-field {
+		display: flex;
+		margin-right: 0;
 	}
 }

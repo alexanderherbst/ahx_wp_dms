@@ -15,16 +15,23 @@ use AHX\DMS\Capture\MediaLibraryImporter;
 use AHX\DMS\Capture\UploadService;
 use AHX\DMS\Database\Schema;
 use AHX\DMS\Domain\DocumentRepository;
+use AHX\DMS\Domain\DocumentTypes;
 use AHX\DMS\Domain\FieldRepository;
+use AHX\DMS\Domain\FilingService;
 use AHX\DMS\Domain\PostTypes;
 use AHX\DMS\Domain\VersionRepository;
 use AHX\DMS\Indexing\ExtractorRegistry;
 use AHX\DMS\Indexing\IndexService;
 use AHX\DMS\Indexing\SearchService;
+use AHX\DMS\Frontend\Browser;
 use AHX\DMS\Mail\MailFetcher;
+use AHX\DMS\Mail\CentralMailboxes;
+use AHX\DMS\Mail\PersonalMailbox;
 use AHX\DMS\Rest\Api;
+use AHX\DMS\Rest\FolderApi;
 use AHX\DMS\Retention\RetentionService;
 use AHX\DMS\Security\Capabilities;
+use AHX\DMS\Security\DocumentAccessPolicy;
 use AHX\DMS\Security\MimeValidator;
 use AHX\DMS\Security\RateLimiter;
 use AHX\DMS\Setup\Cron;
@@ -101,18 +108,24 @@ final class Plugin {
 				return new PostTypes();
 			case 'capabilities':
 				return new Capabilities();
+			case 'document_access':
+				return new DocumentAccessPolicy();
 			case 'storage':
 				return new FileStorage();
 			case 'mime_validator':
 				return new MimeValidator( $this->options() );
 			case 'documents':
 				return new DocumentRepository();
+			case 'document_types':
+				return new DocumentTypes( $this );
+			case 'filing':
+				return new FilingService( $this );
 			case 'versions':
 				return new VersionRepository();
 			case 'fields':
 				return new FieldRepository();
 			case 'audit_repository':
-				return new AuditRepository();
+				return new AuditRepository( $this->document_access() );
 			case 'audit':
 				return new AuditLogger( $this->audit_repository(), $this->options() );
 			case 'upload':
@@ -124,7 +137,7 @@ final class Plugin {
 			case 'index':
 				return new IndexService( $this );
 			case 'search':
-				return new SearchService();
+				return new SearchService( $this->document_access() );
 			case 'retention':
 				return new RetentionService( $this );
 			case 'inbox':
@@ -133,6 +146,10 @@ final class Plugin {
 				return new MediaLibraryImporter( $this );
 			case 'mail':
 				return new MailFetcher( $this );
+			case 'central_mailboxes':
+				return new CentralMailboxes( $this );
+			case 'personal_mailbox':
+				return new PersonalMailbox( $this );
 			case 'rate_limiter':
 				return new RateLimiter();
 			case 'rest':
@@ -151,11 +168,15 @@ final class Plugin {
 	private function boot(): void {
 		add_action( 'init', array( $this, 'on_init' ) );
 		add_action( 'rest_api_init', array( $this, 'on_rest_api_init' ) );
+		( new Browser() )->register_hooks();
+		( new DocumentAccessPolicy() )->register_hooks();
 
 		$this->cron()->register_hooks();
 		$this->download()->register_hooks();
 		$this->retention()->register_hooks();
 		( new Privacy( $this ) )->register_hooks();
+		add_action( 'remove_user_from_blog', array( $this->personal_mailbox(), 'on_remove_from_site' ), 10, 2 );
+		add_action( 'deleted_user', array( $this->personal_mailbox(), 'on_deleted_user' ), 10, 1 );
 
 		if ( is_admin() ) {
 			$this->admin()->register_hooks();
@@ -177,6 +198,7 @@ final class Plugin {
 	 */
 	public function on_rest_api_init(): void {
 		$this->rest()->register_routes();
+		( new FolderApi( $this ) )->register_routes();
 	}
 
 	/**
@@ -185,7 +207,18 @@ final class Plugin {
 	public function maybe_upgrade(): void {
 		$installed = get_option( 'ahx_dms_db_version', '' );
 		if ( Schema::DB_VERSION !== $installed ) {
-			$this->schema()->install();
+			if ( ! $this->schema()->install() ) {
+				add_action( 'admin_notices', array( $this, 'schema_upgrade_notice' ) );
+			}
+		}
+	}
+
+	/**
+	 * Warns administrators when a database migration could not be completed.
+	 */
+	public function schema_upgrade_notice(): void {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'AHX DMS could not update its database tables. Check the database permissions and server logs.', 'ahx-wp-dms' ) . '</p></div>';
 		}
 	}
 
@@ -218,6 +251,13 @@ final class Plugin {
 	}
 
 	/**
+	 * Returns the document visibility policy.
+	 */
+	public function document_access(): DocumentAccessPolicy {
+		return $this->get( 'document_access' );
+	}
+
+	/**
 	 * Returns the FileStorage service.
 	 */
 	public function storage(): FileStorage {
@@ -236,6 +276,16 @@ final class Plugin {
 	 */
 	public function documents(): DocumentRepository {
 		return $this->get( 'documents' );
+	}
+
+	/** Returns document type definitions. */
+	public function document_types(): DocumentTypes {
+		return $this->get( 'document_types' );
+	}
+
+	/** Returns the automatic filing service. */
+	public function filing(): FilingService {
+		return $this->get( 'filing' );
 	}
 
 	/**
@@ -327,6 +377,20 @@ final class Plugin {
 	 */
 	public function mail(): MailFetcher {
 		return $this->get( 'mail' );
+	}
+
+	/**
+	 * Returns the central mailbox service.
+	 */
+	public function central_mailboxes(): CentralMailboxes {
+		return $this->get( 'central_mailboxes' );
+	}
+
+	/**
+	 * Returns the personal mailbox service.
+	 */
+	public function personal_mailbox(): PersonalMailbox {
+		return $this->get( 'personal_mailbox' );
 	}
 
 	/**

@@ -8,6 +8,9 @@
 namespace AHX\DMS\Indexing;
 
 use AHX\DMS\Database\Schema;
+use AHX\DMS\Domain\PostTypes;
+use AHX\DMS\Mail\OriginalMessage;
+use AHX\DMS\Security\DocumentAccessPolicy;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -24,22 +27,28 @@ final class ContentRepository {
 	 * @param int    $document_id Document id.
 	 * @param int    $version_id  Version id.
 	 * @param string $content     Extracted text.
+	 * @return bool Whether the content was stored.
 	 */
-	public function upsert( int $document_id, int $version_id, string $content ): void {
+	public function upsert( int $document_id, int $version_id, string $content ): bool {
 		global $wpdb;
-		$table = Schema::table( 'content' );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->delete().
-		$wpdb->delete( $table, array( 'version_id' => $version_id ), array( '%d' ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table, values prepared by $wpdb->insert().
-		$wpdb->insert(
-			$table,
-			array(
-				'document_id'  => $document_id,
-				'version_id'   => $version_id,
-				'content'      => $content,
-				'extracted_at' => current_time( 'mysql', true ),
+		$table        = Schema::table( 'content' );
+		$extracted_at = current_time( 'mysql', true );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name is controlled by Schema; all values are bound.
+		$result = $wpdb->query(
+			$wpdb->prepare(
+				"INSERT INTO {$table} (document_id, version_id, content, extracted_at)
+				VALUES (%d, %d, %s, %s)
+				ON DUPLICATE KEY UPDATE document_id = %d, content = %s, extracted_at = %s",
+				$document_id,
+				$version_id,
+				$content,
+				$extracted_at,
+				$document_id,
+				$content,
+				$extracted_at
 			)
 		);
+		return false !== $result;
 	}
 
 	/**
@@ -56,33 +65,55 @@ final class ContentRepository {
 	/**
 	 * Returns document ids whose content matches the search term.
 	 *
-	 * @param string $term  Search term.
-	 * @param int    $limit Maximum ids.
+	 * @param string                    $term  Search term.
+	 * @param int                       $limit Maximum ids.
+	 * @param DocumentAccessPolicy|null $document_access Document visibility policy.
+	 * @param string                    $view Document or archived e-mail view.
+	 * @param string                    $folder_assignment Folder assignment filter.
 	 * @return int[]
 	 */
-	public function search_document_ids( string $term, int $limit = 500 ): array {
+	public function search_document_ids( string $term, int $limit = 500, ?DocumentAccessPolicy $document_access = null, string $view = 'documents', string $folder_assignment = 'all' ): array {
 		global $wpdb;
 		$table = Schema::table( 'content' );
 		$term  = trim( $term );
 		if ( '' === $term ) {
 			return array();
 		}
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name; values prepared.
+		$document_access = $document_access ?? new DocumentAccessPolicy();
+		$visibility      = $document_access->sql_visibility_clause( 'p' );
+		$mail_scope      = OriginalMessage::search_sql( $view );
+		$folder_scope    = SearchService::folder_assignment_sql( $folder_assignment );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Custom table and visibility SQL are fixed; all external values are bound.
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT DISTINCT document_id FROM {$table} WHERE MATCH(content) AGAINST(%s IN NATURAL LANGUAGE MODE) LIMIT %d",
-				$term,
-				$limit
+				"SELECT DISTINCT c.document_id FROM {$table} c
+				 INNER JOIN {$wpdb->posts} p ON p.ID = c.document_id AND p.post_type = %s
+				 WHERE MATCH(c.content) AGAINST(%s IN NATURAL LANGUAGE MODE) AND {$visibility['sql']} AND {$mail_scope} AND {$folder_scope} LIMIT %d",
+				array_merge(
+					array( PostTypes::POST_TYPE, $term ),
+					$visibility['values'],
+					array( $limit )
+				)
 			)
 		);
 		if ( ! is_array( $ids ) || array() === $ids ) {
 			// Fallback for very short terms or stopwords that full-text ignores.
 			$like = '%' . $wpdb->esc_like( $term ) . '%';
-			$ids  = $wpdb->get_col(
-				$wpdb->prepare( "SELECT DISTINCT document_id FROM {$table} WHERE content LIKE %s LIMIT %d", $like, $limit )
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Custom table and visibility SQL are fixed; all external values are bound.
+			$ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT DISTINCT c.document_id FROM {$table} c
+					 INNER JOIN {$wpdb->posts} p ON p.ID = c.document_id AND p.post_type = %s
+					 WHERE c.content LIKE %s AND {$visibility['sql']} AND {$mail_scope} AND {$folder_scope} LIMIT %d",
+					array_merge(
+						array( PostTypes::POST_TYPE, $like ),
+						$visibility['values'],
+						array( $limit )
+					)
+				)
 			);
 		}
-		// phpcs:enable
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		return is_array( $ids ) ? array_map( 'intval', $ids ) : array();
 	}
 }

@@ -145,7 +145,10 @@ final class MimeValidator {
 			}
 		}
 
-		if ( '' !== $real_mime && ! $this->mime_matches( $real_mime, $allowed[ $extension ] ) ) {
+		if ( '' === $real_mime ) {
+			return new \WP_Error( 'ahx_dms_mime_unavailable', __( 'The file content type could not be determined.', 'ahx-wp-dms' ) );
+		}
+		if ( ! $this->mime_matches( $real_mime, $allowed[ $extension ] ) ) {
 			return new \WP_Error(
 				'ahx_dms_mime_mismatch',
 				sprintf(
@@ -157,11 +160,9 @@ final class MimeValidator {
 			);
 		}
 
-		$mime = '' !== $real_mime ? $real_mime : $allowed[ $extension ][0];
-
 		return array(
 			'extension' => $extension,
-			'mime'      => $mime,
+			'mime'      => $real_mime,
 		);
 	}
 
@@ -177,10 +178,6 @@ final class MimeValidator {
 			if ( strtolower( $candidate ) === $detected ) {
 				return true;
 			}
-		}
-		// Text formats are often detected with charset variants or as octet-stream by older libmagic.
-		if ( in_array( $detected, array( 'application/octet-stream', 'inode/x-empty' ), true ) ) {
-			return true;
 		}
 		return false;
 	}

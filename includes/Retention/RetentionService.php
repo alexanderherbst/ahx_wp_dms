@@ -86,14 +86,17 @@ final class RetentionService {
 	 * Applies the default retention period to a new document when configured.
 	 *
 	 * @param int $post_id Document id.
+	 * @return bool Whether the configured default is present.
 	 */
-	public function apply_default_retention( int $post_id ): void {
+	public function apply_default_retention( int $post_id ): bool {
 		$years = (int) $this->plugin->options()->get( 'retention_default_years', 0 );
 		if ( $years <= 0 || '' !== $this->retention_until( $post_id ) ) {
-			return;
+			return true;
 		}
 		$until = gmdate( 'Y-m-d', strtotime( sprintf( '+%d years', $years ) ) );
 		update_post_meta( $post_id, DocumentRepository::META_RETENTION_UNTIL, $until );
+		$values = get_post_meta( $post_id, DocumentRepository::META_RETENTION_UNTIL, false );
+		return is_array( $values ) && array( $until ) === $values;
 	}
 
 	/**
@@ -108,7 +111,16 @@ final class RetentionService {
 		if ( ! $post instanceof \WP_Post || PostTypes::POST_TYPE !== $post->post_type ) {
 			return $delete;
 		}
+		if ( defined( 'AHX_DMS_UNINSTALLING' ) ) {
+			return $delete;
+		}
 		if ( $force_delete && $this->is_protected( (int) $post->ID ) ) {
+			return false;
+		}
+		if ( is_wp_error( $this->plugin->storage()->begin_write() ) ) {
+			return false;
+		}
+		if ( is_wp_error( $this->plugin->storage()->begin_folder_write() ) ) {
 			return false;
 		}
 		return $delete;
@@ -163,12 +175,13 @@ final class RetentionService {
 		$today   = gmdate( 'Y-m-d' );
 		$query   = new \WP_Query(
 			array(
-				'post_type'      => PostTypes::POST_TYPE,
-				'post_status'    => array( 'publish', 'trash' ),
-				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded daily cron batch.
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Bounded daily cron query.
+				'post_type'                => PostTypes::POST_TYPE,
+				'post_status'              => array( 'publish', 'trash' ),
+				'posts_per_page'           => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded daily cron batch.
+				'fields'                   => 'ids',
+				'no_found_rows'            => true,
+				'_ahx_dms_access_filtered' => true,
+				'meta_query'               => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Bounded daily cron query.
 					array(
 						'key'     => DocumentRepository::META_RETENTION_UNTIL,
 						'value'   => $today,
@@ -188,8 +201,13 @@ final class RetentionService {
 	 * @return int[]
 	 */
 	public function review_list(): array {
-		$list = get_option( self::REVIEW_OPTION, array() );
-		return is_array( $list ) ? array_map( 'intval', $list ) : array();
+		$list = $this->stored_review_list();
+		return array_values(
+			array_filter(
+				$list,
+				array( $this->plugin->document_access(), 'can_read' )
+			)
+		);
 	}
 
 	/**
@@ -198,10 +216,20 @@ final class RetentionService {
 	 * @param int $post_id Document id.
 	 */
 	private function remove_from_review( int $post_id ): void {
-		$list = $this->review_list();
+		$list = $this->stored_review_list();
 		$new  = array_values( array_diff( $list, array( $post_id ) ) );
 		if ( $new !== $list ) {
 			update_option( self::REVIEW_OPTION, $new, false );
 		}
+	}
+
+	/**
+	 * Returns the unfiltered persisted review list for internal updates.
+	 *
+	 * @return int[]
+	 */
+	private function stored_review_list(): array {
+		$list = get_option( self::REVIEW_OPTION, array() );
+		return is_array( $list ) ? array_map( 'intval', $list ) : array();
 	}
 }

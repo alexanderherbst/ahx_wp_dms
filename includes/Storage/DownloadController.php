@@ -41,33 +41,40 @@ final class DownloadController {
 	}
 
 	/**
-	 * Registers the admin-post handler (logged-in users only).
+	 * Registers handlers so expired preview sessions receive protected error responses.
 	 */
 	public function register_hooks(): void {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_action( 'admin_post_nopriv_' . self::ACTION, array( $this, 'handle' ) );
 	}
 
 	/**
-	 * Builds a nonce-protected download URL.
+	 * Builds a raw nonce-protected download URL for contextual escaping by callers.
 	 *
 	 * @param int  $version_id Version id.
 	 * @param bool $inline     Inline display (preview) instead of attachment.
 	 */
 	public static function url( int $version_id, bool $inline = false ): string {
 		$args = array(
-			'action'  => self::ACTION,
-			'version' => $version_id,
+			'action'   => self::ACTION,
+			'version'  => $version_id,
+			'_wpnonce' => wp_create_nonce( self::NONCE ),
 		);
 		if ( $inline ) {
 			$args['disposition'] = 'inline';
 		}
-		return wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), self::NONCE );
+		return add_query_arg( $args, admin_url( 'admin-post.php' ) );
 	}
 
 	/**
 	 * Validates the request and streams the file.
 	 */
 	public function handle(): void {
+		$inline_requested = 'inline' === ( isset( $_GET['disposition'] ) ? sanitize_key( wp_unslash( $_GET['disposition'] ) ) : '' );
+		if ( $inline_requested ) {
+			header( "Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'", false );
+			header( 'X-Content-Type-Options: nosniff' );
+		}
 		if ( ! is_user_logged_in() || ! current_user_can( Capabilities::READ ) ) {
 			wp_die( esc_html__( 'You are not allowed to download this file.', 'ahx-wp-dms' ), 403 );
 		}
@@ -85,7 +92,7 @@ final class DownloadController {
 
 		// IDOR protection: the version must belong to an existing, readable document.
 		$document_id = (int) $version['document_id'];
-		if ( ! $this->plugin->documents()->is_document( $document_id ) ) {
+		if ( ! $this->plugin->documents()->is_document( $document_id ) || ! $this->plugin->document_access()->can_read( $document_id ) ) {
 			wp_die( esc_html__( 'File not found.', 'ahx-wp-dms' ), 404 );
 		}
 
@@ -94,9 +101,7 @@ final class DownloadController {
 			wp_die( esc_html__( 'File not found.', 'ahx-wp-dms' ), 404 );
 		}
 
-		$disposition = 'inline' === ( isset( $_GET['disposition'] ) ? sanitize_key( wp_unslash( $_GET['disposition'] ) ) : '' )
-			? 'inline'
-			: 'attachment';
+		$disposition = $inline_requested ? 'inline' : 'attachment';
 		// Only known-safe types may render inline; everything else is forced to download.
 		$inline_safe = array( 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' );
 		$mime        = (string) $version['mime_type'];

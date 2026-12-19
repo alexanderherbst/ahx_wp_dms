@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       AHX DMS
  * Description:       Document management system for capturing, indexing, storing and archiving documents.
- * Version:           0.1.0
+ * Version:           v1.0.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            Alexander Herbst
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AHX_DMS_VERSION', '0.1.0' );
+define( 'AHX_DMS_VERSION', 'v1.0.0' );
 define( 'AHX_DMS_FILE', __FILE__ );
 define( 'AHX_DMS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AHX_DMS_URL', plugin_dir_url( __FILE__ ) );

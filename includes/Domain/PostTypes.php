@@ -22,6 +22,7 @@ final class PostTypes {
 	public const TAX_CATEGORY      = 'ahx_dms_category';
 	public const TAX_TAG           = 'ahx_dms_tag';
 	public const TAX_CORRESPONDENT = 'ahx_dms_correspondent';
+	public const TAX_FOLDER        = 'ahx_dms_folder';
 
 	/**
 	 * Registers post type and taxonomies.
@@ -57,6 +58,24 @@ final class PostTypes {
 		);
 
 		register_taxonomy(
+			self::TAX_FOLDER,
+			self::POST_TYPE,
+			array(
+				'labels'       => array(
+					'name'          => __( 'Folders', 'ahx-wp-dms' ),
+					'singular_name' => __( 'Folder', 'ahx-wp-dms' ),
+				),
+				'hierarchical' => true,
+				'public'       => false,
+				'show_ui'      => false,
+				'show_in_rest' => false,
+				'rewrite'      => false,
+				'query_var'    => false,
+				'capabilities' => $this->tax_caps(),
+			)
+		);
+
+		register_taxonomy(
 			self::TAX_CATEGORY,
 			self::POST_TYPE,
 			array(
@@ -71,7 +90,7 @@ final class PostTypes {
 				'show_in_rest'      => false,
 				'show_admin_column' => false,
 				'rewrite'           => false,
-				'capabilities'      => $this->tax_caps(),
+				'capabilities'      => $this->tax_caps( true ),
 			)
 		);
 
@@ -89,7 +108,7 @@ final class PostTypes {
 				'show_in_menu' => false,
 				'show_in_rest' => false,
 				'rewrite'      => false,
-				'capabilities' => $this->tax_caps(),
+				'capabilities' => $this->tax_caps( true ),
 			)
 		);
 
@@ -107,7 +126,7 @@ final class PostTypes {
 				'show_in_menu' => false,
 				'show_in_rest' => false,
 				'rewrite'      => false,
-				'capabilities' => $this->tax_caps(),
+				'capabilities' => $this->tax_caps( true ),
 			)
 		);
 	}
@@ -115,13 +134,15 @@ final class PostTypes {
 	/**
 	 * Shared taxonomy capability map.
 	 *
+	 * @param bool $site_admin_only Whether only site administrators may manage terms.
 	 * @return array<string, string>
 	 */
-	private function tax_caps(): array {
+	private function tax_caps( bool $site_admin_only = false ): array {
+		$management_capability = $site_admin_only ? 'manage_options' : Capabilities::EDIT;
 		return array(
-			'manage_terms' => Capabilities::EDIT,
-			'edit_terms'   => Capabilities::EDIT,
-			'delete_terms' => Capabilities::MANAGE_SETTINGS,
+			'manage_terms' => $management_capability,
+			'edit_terms'   => $management_capability,
+			'delete_terms' => 'manage_options',
 			'assign_terms' => Capabilities::EDIT,
 		);
 	}

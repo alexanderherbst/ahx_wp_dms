@@ -31,6 +31,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 			<input type="hidden" name="status" value="trash" />
 		<?php endif; ?>
+		<?php
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter passthrough.
+		if ( isset( $_GET['view'] ) && is_string( $_GET['view'] ) && 'emails' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) :
+			?>
+			<input type="hidden" name="view" value="emails" />
+		<?php endif; ?>
 		<?php $list_table->search_box( __( 'Search documents', 'ahx-wp-dms' ), 'ahx-dms-search' ); ?>
 		<?php $list_table->display(); ?>
 	</form>
