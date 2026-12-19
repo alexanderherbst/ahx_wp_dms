@@ -20,6 +20,8 @@ Auch beim ursprünglichen Postfach erfordern geänderte Verbindungsdaten ein ern
 
 Die Verwaltung aller zentralen Postfächer einschließlich des ursprünglichen Eintrags ist unter **Zentrale Postfächer** zusammengefasst. Bestehende Daten und Abrufidentitäten werden dabei nicht automatisch migriert; Wiederholschutz und Prüfmarkierungsfreigabe bleiben allgemeine Einstellungen.
 
+Ein separat zu übertragender Windows-Monitor kann den Cron-Endpunkt auslösen und Ergebnisse lokal protokollieren. Er wurde mit einem lokalen TLS-Testserver geprüft. E-Mail-Alarmierung, ein unabhängiger Watchdog und die konkrete Installation und Abnahme auf dem Zielserver fehlen weiterhin.
+
 ## Phase 0 – Grundgerüst ✅ (v0.1.0)
 - Bootstrap, Autoloader, Service-Container
 - Aktivierung: Tabellen (dbDelta), Rollen/Capabilities, Schutzverzeichnis, Cron-Events

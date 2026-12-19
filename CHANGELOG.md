@@ -4,6 +4,8 @@ Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 
 ## Nicht veröffentlicht
 ### Verbessert
+- Ein Administrator-Dashboard zeigt zentrale Installations- und Serverinformationen.
+- Ein separat zu übertragender Windows-Monitor prüft geplante zentrale Abrufe und protokolliert deren Ergebnisse lokal; Benachrichtigungen sind noch nicht enthalten.
 - Geplante zentrale Mailabrufe zeigen ihren letzten Laufstatus mit Warnung bei überalterten oder möglicherweise unterbrochenen Läufen; parallele Gesamtläufe werden gesperrt.
 - Alle zentralen Postfächer einschließlich des bisherigen ursprünglichen Postfachs werden gemeinsam unter **Zentrale Postfächer** verwaltet; allgemeine Einstellungen bearbeiten keine Postfachdaten mehr.
 - Zentrale Postfächer: Ein deaktiviertes ursprüngliches Postfach blockiert nicht mehr die Bearbeitung einer passenden zusätzlichen Konfiguration; Doppelabrufe bleiben gesperrt und Konfliktmeldungen werden präzisiert.

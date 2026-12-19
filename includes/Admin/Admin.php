@@ -32,6 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Admin {
 
 	public const PAGE_DOCUMENTS     = 'ahx-dms';
+	public const PAGE_DASHBOARD     = 'ahx-dms-dashboard';
 	public const PAGE_UPLOAD        = 'ahx-dms-upload';
 	public const PAGE_DOCUMENT      = 'ahx-dms-document';
 	public const PAGE_IMPORT        = 'ahx-dms-import';
@@ -126,6 +127,14 @@ final class Admin {
 			Capabilities::READ,
 			self::PAGE_DOCUMENTS,
 			array( $this, 'render_documents_page' )
+		);
+		$this->screen_hooks[] = (string) add_submenu_page(
+			self::PAGE_DOCUMENTS,
+			__( 'Dashboard', 'ahx-wp-dms' ),
+			__( 'Dashboard', 'ahx-wp-dms' ),
+			'manage_options',
+			self::PAGE_DASHBOARD,
+			array( $this, 'render_dashboard_page' )
 		);
 		$this->screen_hooks[] = (string) add_submenu_page(
 			self::PAGE_DOCUMENTS,
@@ -288,6 +297,39 @@ final class Admin {
 	 * Page rendering
 	 * ------------------------------------------------------------------
 	 */
+
+	/**
+	 * Displays installation details only to site administrators.
+	 */
+	public function render_dashboard_page(): void {
+		$this->require_cap( 'manage_options' );
+		global $wpdb;
+
+		$unavailable = __( 'Not available', 'ahx-wp-dms' );
+		$hostname    = function_exists( 'gethostname' ) ? gethostname() : false;
+		$web_server  = isset( $_SERVER['SERVER_SOFTWARE'] ) && is_string( $_SERVER['SERVER_SOFTWARE'] ) ? wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) : '';
+		$database    = $wpdb->db_server_info();
+		$site_host   = wp_parse_url( home_url(), PHP_URL_HOST );
+		$upload_max  = wp_max_upload_size();
+		$sections    = array(
+			__( 'Installation', 'ahx-wp-dms' ) => array(
+				__( 'Site domain', 'ahx-wp-dms' )                => is_string( $site_host ) && '' !== $site_host ? $site_host : $unavailable,
+				__( 'AHX DMS version', 'ahx-wp-dms' )            => AHX_DMS_VERSION,
+				__( 'WordPress version', 'ahx-wp-dms' )          => get_bloginfo( 'version' ),
+				__( 'WordPress environment type', 'ahx-wp-dms' ) => wp_get_environment_type(),
+				__( 'WordPress timezone', 'ahx-wp-dms' )         => wp_timezone_string(),
+				__( 'DMS upload limit', 'ahx-wp-dms' )           => size_format( $this->plugin->mime_validator()->max_upload_bytes() ),
+			),
+			__( 'Server', 'ahx-wp-dms' ) => array(
+				__( 'Server hostname', 'ahx-wp-dms' )          => is_string( $hostname ) && '' !== $hostname ? $hostname : $unavailable,
+				__( 'Web server software', 'ahx-wp-dms' )      => '' !== $web_server ? $web_server : $unavailable,
+				__( 'PHP version', 'ahx-wp-dms' )              => PHP_VERSION,
+				__( 'Database server version', 'ahx-wp-dms' )  => is_string( $database ) && '' !== $database ? $database : $unavailable,
+				__( 'WordPress upload limit', 'ahx-wp-dms' )   => $upload_max > 0 ? size_format( $upload_max ) : $unavailable,
+			),
+		);
+		$this->render_template( 'dashboard-page', array( 'sections' => $sections ) );
+	}
 
 	/**
 	 * Renders the documents list page.

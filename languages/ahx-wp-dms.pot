@@ -11,17 +11,17 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: ahx-wp-dms\n"
 
-#: includes/Admin/Admin.php:1473
+#: includes/Admin/Admin.php:1515
 #. translators: 1: succeeded count, 2: failed count
 msgid "%1$d document(s) captured, %2$d failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1504
+#: includes/Admin/Admin.php:1546
 #. translators: 1: succeeded count, 2: failed count
 msgid "%1$d file(s) imported, %2$d failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1472
+#: includes/Admin/Admin.php:1514
 #. translators: %d: number of documents
 msgid "%d document(s) captured successfully."
 msgstr ""
@@ -31,7 +31,7 @@ msgstr ""
 msgid "%d document(s) have passed their retention date and can be reviewed for deletion."
 msgstr ""
 
-#: includes/Admin/Admin.php:1503
+#: includes/Admin/Admin.php:1545
 #. translators: %d: number of documents
 msgid "%d file(s) imported."
 msgstr ""
@@ -68,7 +68,7 @@ msgstr ""
 msgid "A document failed its integrity check. The storage location was not changed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1136
+#: includes/Admin/Admin.php:1178
 #: includes/Domain/DocumentRepository.php:217
 #: includes/Domain/DocumentRepository.php:221
 #: includes/Domain/DocumentTypeRules.php:161
@@ -106,9 +106,13 @@ msgstr ""
 msgid "A registered document file is missing or unreadable. The storage location was not changed."
 msgstr ""
 
-#: includes/Admin/Admin.php:114
 #: includes/Admin/Admin.php:115
+#: includes/Admin/Admin.php:116
 msgid "AHX DMS"
+msgstr ""
+
+#: templates/dashboard-page.php:14
+msgid "AHX DMS Dashboard"
 msgstr ""
 
 #: templates/settings-page.php:22
@@ -138,6 +142,10 @@ msgstr ""
 #: includes/Privacy.php:77
 #: includes/Privacy.php:256
 msgid "AHX DMS personal mailbox"
+msgstr ""
+
+#: includes/Admin/Admin.php:317
+msgid "AHX DMS version"
 msgstr ""
 
 #: includes/Privacy.php:134
@@ -321,8 +329,8 @@ msgstr ""
 msgid "Attachments only (whole e-mail when none)"
 msgstr ""
 
-#: includes/Admin/Admin.php:164
-#: includes/Admin/Admin.php:165
+#: includes/Admin/Admin.php:173
+#: includes/Admin/Admin.php:174
 #: templates/audit-page.php:20
 msgid "Audit Log"
 msgstr ""
@@ -350,7 +358,7 @@ msgstr ""
 msgid "Automatic fetch"
 msgstr ""
 
-#: includes/Admin/Admin.php:1479
+#: includes/Admin/Admin.php:1521
 msgid "Automatic filing could not be completed. Review the document and its folders."
 msgstr ""
 
@@ -392,7 +400,7 @@ msgstr ""
 msgid "Automatic filing was applied, but its audit entry could not be saved. Contact an administrator before retrying."
 msgstr ""
 
-#: includes/Admin/Admin.php:1477
+#: includes/Admin/Admin.php:1519
 msgid "Automatic filing was checked for this document."
 msgstr ""
 
@@ -413,12 +421,12 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/Admin/Admin.php:133
+#: includes/Admin/Admin.php:142
 #: templates/settings-page.php:132
 msgid "Capture"
 msgstr ""
 
-#: includes/Admin/Admin.php:132
+#: includes/Admin/Admin.php:141
 #: templates/upload-page.php:16
 msgid "Capture Documents"
 msgstr ""
@@ -432,7 +440,7 @@ msgstr ""
 msgid "Captured"
 msgstr ""
 
-#: includes/Admin/Admin.php:206
+#: includes/Admin/Admin.php:215
 #: templates/browser.php:122
 #: templates/document-edit-page.php:90
 #: templates/document-edit-page.php:250
@@ -454,16 +462,16 @@ msgstr ""
 msgid "Category assignments"
 msgstr ""
 
-#: includes/Admin/Admin.php:1520
+#: includes/Admin/Admin.php:1562
 msgid "Central mailbox removed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1519
+#: includes/Admin/Admin.php:1561
 msgid "Central mailbox saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:180
-#: includes/Admin/Admin.php:181
+#: includes/Admin/Admin.php:189
+#: includes/Admin/Admin.php:190
 #: templates/mailboxes-page.php:28
 msgid "Central mailboxes"
 msgstr ""
@@ -535,7 +543,7 @@ msgstr ""
 msgid "Conditional required field"
 msgstr ""
 
-#: includes/Admin/Admin.php:902
+#: includes/Admin/Admin.php:944
 msgid "Configure a scheduled HTTPS POST request in cron-job.org. Never put the secret in the URL."
 msgstr ""
 
@@ -560,12 +568,12 @@ msgstr ""
 msgid "Confirm revocation"
 msgstr ""
 
-#: includes/Admin/Admin.php:1234
+#: includes/Admin/Admin.php:1276
 msgid "Confirm that the destination is private and the scanner is stopped."
 msgstr ""
 
-#: includes/Admin/Admin.php:730
-#: includes/Admin/Admin.php:806
+#: includes/Admin/Admin.php:772
+#: includes/Admin/Admin.php:848
 msgid "Confirm that the mailbox should be removed."
 msgstr ""
 
@@ -577,7 +585,7 @@ msgstr ""
 msgid "Copy files and change storage location"
 msgstr ""
 
-#: includes/Admin/Admin.php:899
+#: includes/Admin/Admin.php:941
 msgid "Copy this bearer secret now. It is shown only once; generating another secret revokes this one."
 msgstr ""
 
@@ -593,7 +601,7 @@ msgstr ""
 msgid "Correspondent assignments"
 msgstr ""
 
-#: includes/Admin/Admin.php:208
+#: includes/Admin/Admin.php:217
 #: includes/Domain/PostTypes.php:120
 #: templates/browser.php:132
 #: templates/document-edit-page.php:89
@@ -623,8 +631,8 @@ msgstr ""
 msgid "Current storage location:"
 msgstr ""
 
-#: includes/Admin/Admin.php:148
-#: includes/Admin/Admin.php:149
+#: includes/Admin/Admin.php:157
+#: includes/Admin/Admin.php:158
 #: templates/fields-page.php:19
 msgid "Custom Fields"
 msgstr ""
@@ -637,8 +645,8 @@ msgstr ""
 msgid "Custom field definitions could not be loaded. No folder assignments were changed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1283
-#: includes/Admin/Admin.php:1320
+#: includes/Admin/Admin.php:1325
+#: includes/Admin/Admin.php:1362
 #: includes/Domain/DocumentTypes.php:241
 #: includes/Domain/FieldRepository.php:111
 msgid "Custom field not found."
@@ -667,8 +675,21 @@ msgstr ""
 msgid "DMS User"
 msgstr ""
 
+#: includes/Admin/Admin.php:321
+msgid "DMS upload limit"
+msgstr ""
+
+#: includes/Admin/Admin.php:133
+#: includes/Admin/Admin.php:134
+msgid "Dashboard"
+msgstr ""
+
 #: templates/types-page.php:100
 msgid "Data source"
+msgstr ""
+
+#: includes/Admin/Admin.php:327
+msgid "Database server version"
 msgstr ""
 
 #: includes/Privacy.php:130
@@ -754,8 +775,8 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: includes/Admin/Admin.php:197
-#: includes/Admin/Admin.php:198
+#: includes/Admin/Admin.php:206
+#: includes/Admin/Admin.php:207
 #: includes/Domain/PostTypes.php:36
 #: templates/audit-page.php:47
 msgid "Document"
@@ -809,7 +830,7 @@ msgstr ""
 msgid "Document date"
 msgstr ""
 
-#: includes/Admin/Admin.php:1493
+#: includes/Admin/Admin.php:1535
 msgid "Document deleted permanently."
 msgstr ""
 
@@ -837,17 +858,17 @@ msgstr ""
 msgid "Document metadata could not be saved. Other changes may have been saved; reload and check the document."
 msgstr ""
 
-#: includes/Admin/Admin.php:1490
+#: includes/Admin/Admin.php:1532
 msgid "Document moved to trash."
 msgstr ""
 
-#: includes/Admin/Admin.php:326
-#: includes/Admin/Admin.php:994
-#: includes/Admin/Admin.php:1025
-#: includes/Admin/Admin.php:1034
-#: includes/Admin/Admin.php:1055
-#: includes/Admin/Admin.php:1109
-#: includes/Admin/Admin.php:1160
+#: includes/Admin/Admin.php:368
+#: includes/Admin/Admin.php:1036
+#: includes/Admin/Admin.php:1067
+#: includes/Admin/Admin.php:1076
+#: includes/Admin/Admin.php:1097
+#: includes/Admin/Admin.php:1151
+#: includes/Admin/Admin.php:1202
 #: includes/Capture/UploadService.php:117
 #: includes/Domain/DocumentRepository.php:116
 #: includes/Domain/DocumentRepository.php:124
@@ -862,11 +883,11 @@ msgstr ""
 msgid "Document preview"
 msgstr ""
 
-#: includes/Admin/Admin.php:1492
+#: includes/Admin/Admin.php:1534
 msgid "Document restored."
 msgstr ""
 
-#: includes/Admin/Admin.php:1476
+#: includes/Admin/Admin.php:1518
 msgid "Document saved."
 msgstr ""
 
@@ -886,7 +907,7 @@ msgstr ""
 msgid "Document type changes apply to existing documents when they are next edited. Use the filing reconciliation below to apply filing rules to existing shared documents. Hidden values are preserved."
 msgstr ""
 
-#: includes/Admin/Admin.php:437
+#: includes/Admin/Admin.php:479
 #: includes/Domain/DocumentTypes.php:40
 #: includes/Domain/DocumentTypes.php:44
 #: includes/Domain/DocumentTypes.php:47
@@ -915,13 +936,13 @@ msgstr ""
 msgid "Document type definitions could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:441
+#: includes/Admin/Admin.php:483
 #: includes/Domain/DocumentRepository.php:304
 msgid "Document type not found."
 msgstr ""
 
-#: includes/Admin/Admin.php:156
-#: includes/Admin/Admin.php:157
+#: includes/Admin/Admin.php:165
+#: includes/Admin/Admin.php:166
 #: templates/types-page.php:119
 msgid "Document types"
 msgstr ""
@@ -932,8 +953,8 @@ msgstr ""
 msgid "Document visibility"
 msgstr ""
 
-#: includes/Admin/Admin.php:124
 #: includes/Admin/Admin.php:125
+#: includes/Admin/Admin.php:126
 #: includes/Domain/PostTypes.php:35
 #: templates/documents-page.php:17
 msgid "Documents"
@@ -943,7 +964,7 @@ msgstr ""
 msgid "Documents needing filing attention"
 msgstr ""
 
-#: includes/Admin/Admin.php:276
+#: includes/Admin/Admin.php:285
 msgid "Done"
 msgstr ""
 
@@ -960,7 +981,7 @@ msgstr ""
 msgid "Drag files here or click to select"
 msgstr ""
 
-#: includes/Admin/Admin.php:280
+#: includes/Admin/Admin.php:289
 msgid "Drop files here"
 msgstr ""
 
@@ -1030,7 +1051,7 @@ msgstr ""
 msgid "Encryption"
 msgstr ""
 
-#: includes/Admin/Admin.php:900
+#: includes/Admin/Admin.php:942
 #: templates/mailboxes-page.php:91
 msgid "Endpoint:"
 msgstr ""
@@ -1084,12 +1105,12 @@ msgstr ""
 msgid "External mail cron authentication failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:898
-#: includes/Admin/Admin.php:904
+#: includes/Admin/Admin.php:940
+#: includes/Admin/Admin.php:946
 msgid "External mail cron secret"
 msgstr ""
 
-#: includes/Admin/Admin.php:277
+#: includes/Admin/Admin.php:286
 msgid "Failed"
 msgstr ""
 
@@ -1105,7 +1126,7 @@ msgstr ""
 msgid "Field"
 msgstr ""
 
-#: includes/Admin/Admin.php:1502
+#: includes/Admin/Admin.php:1544
 msgid "Field deleted."
 msgstr ""
 
@@ -1113,7 +1134,7 @@ msgstr ""
 msgid "Field rules"
 msgstr ""
 
-#: includes/Admin/Admin.php:1499
+#: includes/Admin/Admin.php:1541
 msgid "Field saved."
 msgstr ""
 
@@ -1124,7 +1145,7 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: includes/Admin/Admin.php:278
+#: includes/Admin/Admin.php:287
 msgid "File is too large."
 msgstr ""
 
@@ -1277,8 +1298,8 @@ msgstr ""
 msgid "Images (JPG, PNG, TIFF, WebP)"
 msgstr ""
 
-#: includes/Admin/Admin.php:140
-#: includes/Admin/Admin.php:141
+#: includes/Admin/Admin.php:149
+#: includes/Admin/Admin.php:150
 #: templates/import-page.php:16
 msgid "Import"
 msgstr ""
@@ -1303,13 +1324,17 @@ msgstr ""
 msgid "Inactive custom fields cannot be enabled in a document type."
 msgstr ""
 
-#: includes/Admin/Admin.php:1505
+#: includes/Admin/Admin.php:1547
 #. translators: 1: succeeded count, 2: failed count
 msgid "Inbox processed: %1$d imported, %2$d failed."
 msgstr ""
 
 #: templates/document-edit-page.php:120
 msgid "Incomplete"
+msgstr ""
+
+#: includes/Admin/Admin.php:315
+msgid "Installation"
 msgstr ""
 
 #: includes/Rest/Api.php:706
@@ -1321,14 +1346,14 @@ msgstr ""
 msgid "Invalid document terms."
 msgstr ""
 
-#: includes/Admin/Admin.php:474
-#: includes/Admin/Admin.php:503
-#: includes/Admin/Admin.php:527
+#: includes/Admin/Admin.php:516
+#: includes/Admin/Admin.php:545
+#: includes/Admin/Admin.php:569
 #: includes/Domain/DocumentTypeRules.php:57
 msgid "Invalid document type definition."
 msgstr ""
 
-#: includes/Admin/Admin.php:941
+#: includes/Admin/Admin.php:983
 #: includes/Domain/DocumentRepository.php:61
 msgid "Invalid document visibility."
 msgstr ""
@@ -1354,7 +1379,7 @@ msgstr ""
 msgid "Invoice field setup failed. No document type was changed; check the custom fields before retrying."
 msgstr ""
 
-#: includes/Admin/Admin.php:1500
+#: includes/Admin/Admin.php:1542
 msgid "Invoice fields and their conditional rule were created."
 msgstr ""
 
@@ -1418,16 +1443,16 @@ msgstr ""
 msgid "Lowercase letters, numbers and underscores. Cannot be changed later."
 msgstr ""
 
-#: includes/Admin/Admin.php:1508
+#: includes/Admin/Admin.php:1550
 #. translators: 1: documents created, 2: failed count
 msgid "Mail fetch finished: %1$d document(s) created, %2$d failed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1517
+#: includes/Admin/Admin.php:1559
 msgid "Mail fetch has been released. Check the mailbox before the next fetch."
 msgstr ""
 
-#: includes/Admin/Admin.php:1514
+#: includes/Admin/Admin.php:1556
 #: includes/Mail/CentralMailboxes.php:192
 #: includes/Mail/CentralMailboxes.php:306
 #: includes/Mail/CentralMailboxes.php:357
@@ -1437,20 +1462,20 @@ msgstr ""
 msgid "Mail fetch is paused until the previous message has been checked."
 msgstr ""
 
-#: includes/Admin/Admin.php:1516
+#: includes/Admin/Admin.php:1558
 msgid "Mail fetch remains paused. Reload the page and check the review confirmation."
 msgstr ""
 
-#: includes/Admin/Admin.php:1518
+#: includes/Admin/Admin.php:1560
 msgid "Mail fetch was released, but the audit entry could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:1509
+#: includes/Admin/Admin.php:1551
 #. translators: 1: documents created, 2: failed count
 msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Check the mailbox and any paused mail review in the general settings."
 msgstr ""
 
-#: includes/Admin/Admin.php:1510
+#: includes/Admin/Admin.php:1552
 #. translators: 1: documents created, 2: failed count
 msgid "Mail fetch: %1$d document(s) created, %2$d message(s) failed. Repeat-import protection was unavailable because UIDVALIDITY was not verified."
 msgstr ""
@@ -1469,7 +1494,7 @@ msgstr ""
 msgid "Mailbox UIDVALIDITY: %s. Verify that it still matches before using the UID to identify the message."
 msgstr ""
 
-#: includes/Admin/Admin.php:1506
+#: includes/Admin/Admin.php:1548
 #. translators: %d: number of messages
 msgid "Mailbox connection successful (%d messages in mailbox)."
 msgstr ""
@@ -1641,7 +1666,7 @@ msgstr ""
 msgid "No documents found."
 msgstr ""
 
-#: includes/Admin/Admin.php:1474
+#: includes/Admin/Admin.php:1516
 msgid "No file was selected."
 msgstr ""
 
@@ -1689,6 +1714,10 @@ msgstr ""
 msgid "Not assigned"
 msgstr ""
 
+#: includes/Admin/Admin.php:308
+msgid "Not available"
+msgstr ""
+
 #: includes/Mail/ImapClient.php:454
 #: includes/Mail/ImapClient.php:538
 msgid "Not connected to the mail server."
@@ -1732,7 +1761,7 @@ msgstr ""
 msgid "Options (one per line, for Selection)"
 msgstr ""
 
-#: includes/Admin/Admin.php:639
+#: includes/Admin/Admin.php:681
 #: templates/mailboxes-page.php:157
 msgid "Original central mailbox"
 msgstr ""
@@ -1745,6 +1774,10 @@ msgstr ""
 
 #: templates/settings-page.php:141
 msgid "PDF"
+msgstr ""
+
+#: includes/Admin/Admin.php:326
+msgid "PHP version"
 msgstr ""
 
 #: templates/browser.php:203
@@ -1786,18 +1819,18 @@ msgstr ""
 msgid "Payment status has fixed options; the selection options below do not apply."
 msgstr ""
 
-#: includes/Admin/Admin.php:188
-#: includes/Admin/Admin.php:189
+#: includes/Admin/Admin.php:197
+#: includes/Admin/Admin.php:198
 #: templates/browser.php:42
 #: templates/personal-mail-page.php:20
 msgid "Personal mailbox"
 msgstr ""
 
-#: includes/Admin/Admin.php:1525
+#: includes/Admin/Admin.php:1567
 msgid "Personal mailbox removed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1524
+#: includes/Admin/Admin.php:1566
 msgid "Personal mailbox saved."
 msgstr ""
 
@@ -1809,7 +1842,7 @@ msgstr ""
 msgid "Placeholder"
 msgstr ""
 
-#: includes/Admin/Admin.php:769
+#: includes/Admin/Admin.php:811
 msgid "Please check the central mailbox settings."
 msgstr ""
 
@@ -1838,7 +1871,7 @@ msgstr ""
 msgid "Port"
 msgstr ""
 
-#: includes/Admin/Admin.php:279
+#: includes/Admin/Admin.php:288
 msgid "Possible duplicate of document #"
 msgstr ""
 
@@ -1946,8 +1979,8 @@ msgstr ""
 msgid "Remove the stored mailbox password (automatic fetch must be disabled)."
 msgstr ""
 
-#: includes/Admin/Admin.php:1290
-#: includes/Admin/Admin.php:1327
+#: includes/Admin/Admin.php:1332
+#: includes/Admin/Admin.php:1369
 msgid "Remove this field from document type rules before disabling or deleting it."
 msgstr ""
 
@@ -1963,7 +1996,7 @@ msgstr ""
 msgid "Rename selected folder"
 msgstr ""
 
-#: includes/Admin/Admin.php:901
+#: includes/Admin/Admin.php:943
 msgid "Request header:"
 msgstr ""
 
@@ -2003,7 +2036,7 @@ msgstr ""
 msgid "Retention until"
 msgstr ""
 
-#: includes/Admin/Admin.php:903
+#: includes/Admin/Admin.php:945
 msgid "Return to central mailboxes"
 msgstr ""
 
@@ -2113,7 +2146,7 @@ msgstr ""
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
-#: includes/Admin/Admin.php:988
+#: includes/Admin/Admin.php:1030
 #: includes/Domain/PrimaryCorrespondent.php:215
 #: includes/Rest/Api.php:632
 msgid "Select a correspondent assigned to this document."
@@ -2157,6 +2190,18 @@ msgstr ""
 msgid "Selection options"
 msgstr ""
 
+#: includes/Admin/Admin.php:323
+msgid "Server"
+msgstr ""
+
+#: templates/dashboard-page.php:15
+msgid "Server details describe the server handling this request and may vary between requests."
+msgstr ""
+
+#: includes/Admin/Admin.php:324
+msgid "Server hostname"
+msgstr ""
+
 #: templates/settings-page.php:58
 #. translators: %d: IMAP server port
 msgid "Server port: %d."
@@ -2166,12 +2211,12 @@ msgstr ""
 msgid "Set up invoice fields"
 msgstr ""
 
-#: includes/Admin/Admin.php:172
-#: includes/Admin/Admin.php:173
+#: includes/Admin/Admin.php:181
+#: includes/Admin/Admin.php:182
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:1496
+#: includes/Admin/Admin.php:1538
 msgid "Settings saved."
 msgstr ""
 
@@ -2211,6 +2256,10 @@ msgstr ""
 msgid "Sign in with a DMS account to view documents."
 msgstr ""
 
+#: includes/Admin/Admin.php:316
+msgid "Site domain"
+msgstr ""
+
 #: templates/document-edit-page.php:353
 msgid "Size"
 msgstr ""
@@ -2247,7 +2296,7 @@ msgstr ""
 msgid "Storage is busy. Please try again later."
 msgstr ""
 
-#: includes/Admin/Admin.php:1498
+#: includes/Admin/Admin.php:1540
 msgid "Storage location changed. Old files remain in the previous location; protect them and update the scanner path."
 msgstr ""
 
@@ -2275,7 +2324,7 @@ msgstr ""
 msgid "Tag assignments"
 msgstr ""
 
-#: includes/Admin/Admin.php:207
+#: includes/Admin/Admin.php:216
 #: templates/browser.php:127
 #: templates/document-edit-page.php:91
 #: templates/document-edit-page.php:269
@@ -2356,7 +2405,7 @@ msgstr ""
 msgid "The automatic filing attention status could not be recorded. No exception was changed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1075
+#: includes/Admin/Admin.php:1117
 #: includes/Domain/FilingService.php:110
 msgid "The automatic filing batch cursor is invalid."
 msgstr ""
@@ -2371,12 +2420,12 @@ msgstr ""
 msgid "The automatic filing rule is invalid."
 msgstr ""
 
-#: includes/Admin/Admin.php:528
+#: includes/Admin/Admin.php:570
 msgid "The automatic filing rules exceed the allowed size."
 msgstr ""
 
-#: includes/Admin/Admin.php:539
-#: includes/Admin/Admin.php:550
+#: includes/Admin/Admin.php:581
+#: includes/Admin/Admin.php:592
 msgid "The automatic filing rules must be a valid JSON list."
 msgstr ""
 
@@ -2423,8 +2472,8 @@ msgstr ""
 msgid "The central mailbox settings are invalid. Please contact an administrator."
 msgstr ""
 
-#: includes/Admin/Admin.php:847
-#: includes/Admin/Admin.php:864
+#: includes/Admin/Admin.php:889
+#: includes/Admin/Admin.php:906
 #: includes/Mail/CentralMailboxes.php:89
 #: includes/Mail/CentralMailboxes.php:197
 #: includes/Mail/CentralMailboxes.php:313
@@ -2449,7 +2498,7 @@ msgstr ""
 msgid "The current inbox must be empty before changing the storage location."
 msgstr ""
 
-#: includes/Admin/Admin.php:1330
+#: includes/Admin/Admin.php:1372
 msgid "The custom field could not be deleted."
 msgstr ""
 
@@ -2492,7 +2541,7 @@ msgstr ""
 msgid "The document could not be checked for automatic filing."
 msgstr ""
 
-#: includes/Admin/Admin.php:1494
+#: includes/Admin/Admin.php:1536
 #: includes/Rest/Api.php:869
 msgid "The document could not be deleted."
 msgstr ""
@@ -2501,7 +2550,7 @@ msgstr ""
 msgid "The document could not be moved to the trash, or the result is uncertain. Check the trash before retrying."
 msgstr ""
 
-#: includes/Admin/Admin.php:1491
+#: includes/Admin/Admin.php:1533
 msgid "The document could not be moved to the trash. Check that the trash is enabled."
 msgstr ""
 
@@ -2509,7 +2558,7 @@ msgstr ""
 msgid "The document could not be restored."
 msgstr ""
 
-#: includes/Admin/Admin.php:1489
+#: includes/Admin/Admin.php:1531
 msgid "The document could not be saved."
 msgstr ""
 
@@ -2582,7 +2631,7 @@ msgstr ""
 msgid "The external mail cron secret could not be generated."
 msgstr ""
 
-#: includes/Admin/Admin.php:1523
+#: includes/Admin/Admin.php:1565
 #: includes/Mail/CentralMailboxes.php:289
 msgid "The external mail cron secret could not be revoked."
 msgstr ""
@@ -2591,11 +2640,11 @@ msgstr ""
 msgid "The external mail cron secret could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:1522
+#: includes/Admin/Admin.php:1564
 msgid "The external mail cron secret was revoked."
 msgstr ""
 
-#: includes/Admin/Admin.php:1501
+#: includes/Admin/Admin.php:1543
 msgid "The field could not be saved. Please check key and label."
 msgstr ""
 
@@ -2642,7 +2691,7 @@ msgstr ""
 msgid "The filing exception or document changed. Reload the document before retrying."
 msgstr ""
 
-#: includes/Admin/Admin.php:1478
+#: includes/Admin/Admin.php:1520
 msgid "The filing exception was removed and automatic filing was checked."
 msgstr ""
 
@@ -2726,7 +2775,7 @@ msgstr ""
 msgid "The mail fetch could not be completed."
 msgstr ""
 
-#: includes/Admin/Admin.php:1513
+#: includes/Admin/Admin.php:1555
 msgid "The mail fetch failed. Please check the settings."
 msgstr ""
 
@@ -2736,7 +2785,7 @@ msgstr ""
 msgid "The mail review state could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:1515
+#: includes/Admin/Admin.php:1557
 msgid "The mail review state could not be saved. Documents or mailbox changes may already exist; check both before retrying."
 msgstr ""
 
@@ -2758,7 +2807,7 @@ msgstr ""
 msgid "The mail server did not respond in time."
 msgstr ""
 
-#: includes/Admin/Admin.php:1511
+#: includes/Admin/Admin.php:1553
 #: includes/Mail/ImapClient.php:403
 #: includes/Mail/MailFetcher.php:366
 msgid "The mail server does not support safe UID-specific deletion."
@@ -2802,7 +2851,7 @@ msgstr ""
 msgid "The mail server supports neither UID MOVE nor safe UID-specific deletion."
 msgstr ""
 
-#: includes/Admin/Admin.php:1507
+#: includes/Admin/Admin.php:1549
 msgid "The mailbox connection failed. Please check the settings."
 msgstr ""
 
@@ -2820,8 +2869,8 @@ msgstr ""
 msgid "The mailbox name must not contain line breaks or null bytes."
 msgstr ""
 
-#: includes/Admin/Admin.php:1521
-#: includes/Admin/Admin.php:1526
+#: includes/Admin/Admin.php:1563
+#: includes/Admin/Admin.php:1568
 msgid "The mailbox was changed, but the audit entry could not be saved."
 msgstr ""
 
@@ -2956,7 +3005,7 @@ msgstr ""
 msgid "The primary correspondent could not be saved. Reload and check the document before retrying."
 msgstr ""
 
-#: includes/Admin/Admin.php:1007
+#: includes/Admin/Admin.php:1049
 #: includes/Rest/Api.php:654
 msgid "The primary correspondent was changed, but its audit entry could not be saved. Contact an administrator before retrying."
 msgstr ""
@@ -2977,7 +3026,7 @@ msgstr ""
 msgid "The request failed. Please try again."
 msgstr ""
 
-#: includes/Admin/Admin.php:678
+#: includes/Admin/Admin.php:720
 #: includes/Mail/PersonalMailbox.php:193
 msgid "The requested mailbox page is invalid."
 msgstr ""
@@ -3014,11 +3063,11 @@ msgstr ""
 msgid "The selected message cannot be verified. Reload the mailbox and select it again."
 msgstr ""
 
-#: includes/Admin/Admin.php:1220
+#: includes/Admin/Admin.php:1262
 msgid "The settings could not be saved."
 msgstr ""
 
-#: includes/Admin/Admin.php:1497
+#: includes/Admin/Admin.php:1539
 msgid "The settings were saved, but their audit entry could not be saved."
 msgstr ""
 
@@ -3078,7 +3127,7 @@ msgstr ""
 msgid "These import settings are saved for a future feature and currently have no effect."
 msgstr ""
 
-#: includes/Admin/Admin.php:1484
+#: includes/Admin/Admin.php:1526
 #. translators: 1: shared documents checked in this batch, 2: documents needing attention
 msgid "This batch checked %1$d shared document(s); %2$d need attention."
 msgstr ""
@@ -3096,7 +3145,7 @@ msgstr ""
 msgid "This document is protected by a retention period until %s and cannot be deleted permanently before that date."
 msgstr ""
 
-#: includes/Admin/Admin.php:1495
+#: includes/Admin/Admin.php:1537
 #: includes/Rest/Api.php:860
 msgid "This document is protected by its retention period and cannot be deleted permanently yet."
 msgstr ""
@@ -3111,7 +3160,7 @@ msgstr ""
 msgid "This is a read-only preview. It does not create folders or change document assignments."
 msgstr ""
 
-#: includes/Admin/Admin.php:1512
+#: includes/Admin/Admin.php:1554
 msgid "This mailbox matches another central mailbox. Check the configurations before fetching."
 msgstr ""
 
@@ -3147,7 +3196,7 @@ msgstr ""
 msgid "Title template"
 msgstr ""
 
-#: includes/Admin/Admin.php:1475
+#: includes/Admin/Admin.php:1517
 #: includes/Mail/PersonalMailbox.php:171
 #: includes/Mail/PersonalMailbox.php:201
 #: includes/Mail/PersonalMailbox.php:240
@@ -3190,7 +3239,7 @@ msgstr ""
 msgid "Uninstall"
 msgstr ""
 
-#: includes/Admin/Admin.php:1183
+#: includes/Admin/Admin.php:1225
 msgid "Unknown action."
 msgstr ""
 
@@ -3239,7 +3288,7 @@ msgstr ""
 msgid "Upload without JavaScript"
 msgstr ""
 
-#: includes/Admin/Admin.php:275
+#: includes/Admin/Admin.php:284
 msgid "Uploading…"
 msgstr ""
 
@@ -3268,6 +3317,10 @@ msgstr ""
 msgid "Watched inbox directory"
 msgstr ""
 
+#: includes/Admin/Admin.php:325
+msgid "Web server software"
+msgstr ""
+
 #: includes/Privacy.php:243
 #: templates/mailboxes-page.php:193
 #: templates/personal-mail-page.php:143
@@ -3276,6 +3329,22 @@ msgstr ""
 
 #: templates/types-page.php:201
 msgid "Without the visual editor, enter a JSON list of filing rules. Existing rules are preserved."
+msgstr ""
+
+#: includes/Admin/Admin.php:319
+msgid "WordPress environment type"
+msgstr ""
+
+#: includes/Admin/Admin.php:320
+msgid "WordPress timezone"
+msgstr ""
+
+#: includes/Admin/Admin.php:328
+msgid "WordPress upload limit"
+msgstr ""
+
+#: includes/Admin/Admin.php:318
+msgid "WordPress version"
 msgstr ""
 
 #: templates/types-page.php:86
@@ -3287,7 +3356,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/Admin/Admin.php:1594
+#: includes/Admin/Admin.php:1636
 #: includes/Mail/PersonalMailbox.php:81
 msgid "You are not allowed to access this page."
 msgstr ""

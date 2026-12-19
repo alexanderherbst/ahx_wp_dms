@@ -11,6 +11,57 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ahx-wp-dms\n"
 
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "AHX DMS Dashboard"
+msgstr "AHX DMS Dashboard"
+
+msgid "Server details describe the server handling this request and may vary between requests."
+msgstr "Die Serverangaben beziehen sich auf den Server, der diese Anfrage verarbeitet. Sie können sich zwischen Anfragen unterscheiden."
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Site domain"
+msgstr "Website-Domain"
+
+msgid "AHX DMS version"
+msgstr "AHX-DMS-Version"
+
+msgid "WordPress version"
+msgstr "WordPress-Version"
+
+msgid "WordPress environment type"
+msgstr "WordPress-Umgebungstyp"
+
+msgid "WordPress timezone"
+msgstr "WordPress-Zeitzone"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Server hostname"
+msgstr "Server-Hostname"
+
+msgid "Web server software"
+msgstr "Webserver-Software"
+
+msgid "PHP version"
+msgstr "PHP-Version"
+
+msgid "Database server version"
+msgstr "Datenbankserver-Version"
+
+msgid "WordPress upload limit"
+msgstr "WordPress-Upload-Grenze"
+
+msgid "DMS upload limit"
+msgstr "DMS-Upload-Grenze"
+
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
 msgid "The scheduled mail run status could not be saved."
 msgstr "Der Status des geplanten E-Mail-Abrufs konnte nicht gespeichert werden."
 
