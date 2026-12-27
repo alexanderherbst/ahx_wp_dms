@@ -7,6 +7,12 @@ Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 - Die versteckte Dokumentdetailseite setzt ihren Titel vor dem WordPress-Admin-Header und vermeidet dadurch PHP-Deprecated- und Folge-Warnungen.
 
 ### Verbessert
+- Frontend: Ordner und Unterordner werden durch verbundene Ordnersymbole als kompakt eingerückter Baum dargestellt. Unterordner lassen sich ein- und ausklappen; tiefe Strukturen bleiben horizontal scrollbar.
+- Frontend (in Erprobung): Responsive Oberflächen mit klaren Auswahlzuständen, Tastaturfokus und zugänglicher Ladeanzeige für die Dokumentliste. Der äußere Rahmen und die sichtbare Archivüberschrift entfallen; der Pflichtfeldhinweis steht unter dem Ordnerbereich.
+- Der Status geplanter Mailabrufe und der externe Endpunkt zeigen aggregierte Momentaufnahmen ungelesener Nachrichten; der lokale Monitor kann sie protokollieren.
+- Dokumentliste und E-Mail-Archiv können nach veröffentlichten Dokumenten mit mindestens einer fehlgeschlagenen Version gefiltert werden.
+- Fehlgeschlagene Versionen veröffentlichter Dokumente können von berechtigten Bearbeitern im Backend einzeln zur späteren Indizierung eingereiht werden.
+- Die Backend-Dokumentdetailseite zeigt den Indizierungsstatus jeder Version und verlinkt EML-Dateien auf die geschützte Textvorschau.
 - Die Indizierungswarteschlange setzt nach ausstehenden Fehlversuchen bei späteren Versionen fort und versucht ältere Einträge nach einem Umlauf erneut; neu eingehende Versionen verlängern den aktuellen Umlauf nicht.
 - Die EML-Vorschau behält dekodierte Anhangsinhalte nicht mehr im Parserergebnis; die reguläre Importverarbeitung bleibt unverändert.
 - EML-Dateien werden im Frontend als geschützte Textvorschau mit ausgewählten Kopfzeilen und Anhangsnamen angezeigt; der Originaldownload bleibt erhalten.

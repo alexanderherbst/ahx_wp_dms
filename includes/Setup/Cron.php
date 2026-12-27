@@ -131,7 +131,7 @@ final class Cron {
 	/**
 	 * Fetches messages from enabled central mailboxes.
 	 *
-	 * @return array{mailboxes:int,fetched:int,documents:int,failed:int,unprotected:int}|\WP_Error
+	 * @return array{mailboxes:int,fetched:int,documents:int,failed:int,unprotected:int,observed_mailboxes:int,unseen_at_start:int}|\WP_Error
 	 */
 	public function run_mail() {
 		$lock = $this->plugin->storage()->lock( LOCK_EX, 'mail-cron' );
@@ -150,6 +150,8 @@ final class Cron {
 				'documents'   => 0,
 				'failed'      => 0,
 				'unprotected' => 0,
+				'observed_mailboxes' => 0,
+				'unseen_at_start' => 0,
 			);
 			if ( ! $this->write_mail_status( $status ) ) {
 				$this->log_mail_failure( 'Scheduled central mailbox run could not record its start.' );
@@ -197,6 +199,16 @@ final class Cron {
 			if ( ! isset( $status[ $key ] ) || ! is_int( $status[ $key ] ) || $status[ $key ] < 0 ) {
 				return $error;
 			}
+			if ( array_key_exists( 'observed_mailboxes', $status ) || array_key_exists( 'unseen_at_start', $status ) ) {
+				foreach ( array( 'observed_mailboxes', 'unseen_at_start' ) as $key ) {
+					if ( ! isset( $status[ $key ] ) || ! is_int( $status[ $key ] ) || $status[ $key ] < 0 ) {
+						return $error;
+					}
+				}
+				if ( $status['observed_mailboxes'] > $status['mailboxes'] ) {
+					return $error;
+				}
+			}
 		}
 		if ( 0 === $status['started_at'] || ( 'running' === $status['state'] && 0 !== $status['finished_at'] ) ||
 			( 'running' !== $status['state'] && $status['finished_at'] < $status['started_at'] ) ) {
@@ -220,7 +232,7 @@ final class Cron {
 	/**
 	 * Processes enabled mailboxes inside the scheduled-run lock.
 	 *
-	 * @return array{mailboxes:int,fetched:int,documents:int,failed:int,unprotected:int}|\WP_Error
+	 * @return array{mailboxes:int,fetched:int,documents:int,failed:int,unprotected:int,observed_mailboxes:int,unseen_at_start:int}|\WP_Error
 	 */
 	private function run_mailboxes() {
 		$summary = array(
@@ -229,6 +241,8 @@ final class Cron {
 			'documents'   => 0,
 			'failed'      => 0,
 			'unprotected' => 0,
+			'observed_mailboxes' => 0,
+			'unseen_at_start' => 0,
 		);
 		if ( $this->plugin->options()->get( 'mail_enabled' ) ) {
 			++$summary['mailboxes'];
@@ -240,6 +254,8 @@ final class Cron {
 					return $summary;
 				}
 			} else {
+				++$summary['observed_mailboxes'];
+				$summary['unseen_at_start'] += $result['unseen_at_start'];
 				$summary['fetched']     += (int) $result['fetched'];
 				$summary['documents']   += (int) $result['documents'];
 				$summary['failed']      += (int) $result['failed'];
@@ -270,6 +286,8 @@ final class Cron {
 					break;
 				}
 			} else {
+				++$summary['observed_mailboxes'];
+				$summary['unseen_at_start'] += $result['unseen_at_start'];
 				$summary['fetched']     += (int) $result['fetched'];
 				$summary['documents']   += (int) $result['documents'];
 				$summary['failed']      += (int) $result['failed'];

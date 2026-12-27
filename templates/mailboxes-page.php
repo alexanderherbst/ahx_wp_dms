@@ -82,6 +82,18 @@ $ahx_dms_page_url     = add_query_arg( 'page', Admin::PAGE_MAILBOXES, admin_url(
 					);
 					?>
 				</p>
+				<?php if ( isset( $mail_run_status['observed_mailboxes'], $mail_run_status['unseen_at_start'] ) ) : ?>
+					<p>
+						<?php
+						printf(
+							/* translators: 1: unread messages at search time, 2: mailboxes returning a result */
+							esc_html__( 'Unread messages at search time: %1$d across %2$d mailboxes that returned a result. This is not the current remaining count.', 'ahx-wp-dms' ),
+							(int) $mail_run_status['unseen_at_start'],
+							(int) $mail_run_status['observed_mailboxes']
+						);
+						?>
+					</p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>

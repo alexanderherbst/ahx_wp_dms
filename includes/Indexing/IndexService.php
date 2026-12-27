@@ -10,6 +10,7 @@ namespace AHX\DMS\Indexing;
 use AHX\DMS\Audit\AuditLogger;
 use AHX\DMS\Domain\VersionRepository;
 use AHX\DMS\Plugin;
+use AHX\DMS\Security\Capabilities;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -54,6 +55,45 @@ final class IndexService {
 	 */
 	public function content(): ContentRepository {
 		return $this->content;
+	}
+
+	/**
+	 * Requeues one failed version without changing its stored content.
+	 *
+	 * @return true|\WP_Error
+	 */
+	public function retry_failed( int $document_id, int $version_id ) {
+		if ( ! current_user_can( Capabilities::READ ) || ! current_user_can( Capabilities::EDIT ) ) {
+			return new \WP_Error( 'ahx_dms_index_retry_forbidden', __( 'You are not allowed to perform this action.', 'ahx-wp-dms' ) );
+		}
+		$storage = $this->plugin->storage();
+		$locked  = $storage->begin_write();
+		if ( is_wp_error( $locked ) ) {
+			return $locked;
+		}
+		return $storage->with_folder_write_lock(
+			function () use ( $document_id, $version_id ) {
+				if (
+					! $this->plugin->documents()->is_document( $document_id ) ||
+					! $this->plugin->document_access()->can_read( $document_id ) ||
+					'publish' !== get_post_status( $document_id )
+				) {
+					return new \WP_Error( 'ahx_dms_index_retry_document', __( 'Document not found.', 'ahx-wp-dms' ) );
+				}
+				$updated = $this->plugin->versions()->requeue_failed( $document_id, $version_id );
+				if ( is_wp_error( $updated ) ) {
+					return $updated;
+				}
+				if ( 1 !== $updated ) {
+					return new \WP_Error( 'ahx_dms_index_retry_conflict', __( 'The version is no longer eligible for retry. Reload the document.', 'ahx-wp-dms' ) );
+				}
+				if ( ! $this->plugin->audit()->log( AuditLogger::ACTION_INDEX_RETRY, $document_id, $version_id ) ) {
+					$this->log_failure( sprintf( 'Index retry audit entry could not be saved for version %d.', $version_id ) );
+					return new \WP_Error( 'ahx_dms_index_retry_audit', __( 'The version was queued, but its audit entry could not be saved. Check the version before trying again.', 'ahx-wp-dms' ) );
+				}
+				return true;
+			}
+		);
 	}
 
 	/**

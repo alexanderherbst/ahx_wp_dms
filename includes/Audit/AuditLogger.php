@@ -26,6 +26,7 @@ final class AuditLogger {
 	public const ACTION_RESTORED        = 'restored';
 	public const ACTION_DELETED         = 'deleted';
 	public const ACTION_INDEXED         = 'indexed';
+	public const ACTION_INDEX_RETRY     = 'index_retry';
 	public const ACTION_IMPORTED        = 'imported';
 	public const ACTION_MAIL_FETCHED    = 'mail_fetched';
 	public const ACTION_MAIL_RELEASED   = 'mail_released';

@@ -1,13 +1,14 @@
 ( function () {
 	'use strict';
 
-	document.querySelectorAll( '.ahx-dms-browser' ).forEach( function ( root ) {
+	document.querySelectorAll( '.ahx-dms-browser' ).forEach( function ( root, instance ) {
 		const $ = ( selector ) => root.querySelector( selector );
 		const strings = $( '.ahx-strings' ).dataset;
 		const status = $( '.ahx-dms-status' );
 		const state = { folder: 0, view: 'documents', page: 1, pages: 0, search: '', filters: {}, folders: [], fields: [], types: {}, typeRevisions: {}, terms: {}, documents: [], selected: null, request: 0 };
 		const metadata = [ 'title', 'doc_date', 'reference', 'amount', 'currency', 'due_date', 'notes' ];
 		const termKinds = { category: 'categories', tag: 'tags', correspondent: 'correspondents' };
+		const collapsedFolders = new Set();
 		let session;
 		let uploading = false;
 		let previewRequest = 0;
@@ -176,8 +177,11 @@
 					}
 					visited.add( folder.id );
 					const item = document.createElement( 'li' );
+					const row = document.createElement( 'div' );
+					row.className = 'ahx-folder-row';
 					const button = document.createElement( 'button' );
 					button.type = 'button';
+					button.className = 'ahx-folder-select';
 					button.textContent = folder.name;
 					if ( folder.id === state.folder ) {
 						button.setAttribute( 'aria-current', 'true' );
@@ -207,7 +211,8 @@
 							}
 						} );
 					}
-					item.append( button );
+					row.append( button );
+					item.append( row );
 					const option = document.createElement( 'option' );
 					option.value = String( folder.id );
 					option.textContent = '\u00a0\u00a0'.repeat( depth ) + folder.name;
@@ -215,6 +220,29 @@
 					const children = document.createElement( 'ul' );
 					appendChildren( folder.id, children, depth + 1 );
 					if ( children.children.length ) {
+						const toggle = document.createElement( 'button' );
+						const expanded = ! collapsedFolders.has( folder.id );
+						children.id = `ahx-dms-folder-children-${ instance }-${ folder.id }`;
+						children.hidden = ! expanded;
+						row.dataset.expanded = String( expanded );
+						button.classList.add( 'ahx-has-children' );
+						toggle.type = 'button';
+						toggle.className = 'ahx-folder-toggle';
+						toggle.setAttribute( 'aria-label', strings.subfolders.replace( '%s', () => folder.name ) );
+						toggle.setAttribute( 'aria-controls', children.id );
+						toggle.setAttribute( 'aria-expanded', String( expanded ) );
+						toggle.addEventListener( 'click', () => {
+							const isExpanded = toggle.getAttribute( 'aria-expanded' ) === 'true';
+							children.hidden = isExpanded;
+							toggle.setAttribute( 'aria-expanded', String( ! isExpanded ) );
+							row.dataset.expanded = String( ! isExpanded );
+							if ( isExpanded ) {
+								collapsedFolders.add( folder.id );
+							} else {
+								collapsedFolders.delete( folder.id );
+							}
+						} );
+						row.append( toggle );
 						item.append( children );
 					}
 					list.append( item );
@@ -238,6 +266,11 @@
 		async function loadFolders() {
 			const result = await request( 'folders' );
 			state.folders = result.folders;
+			collapsedFolders.forEach( ( id ) => {
+				if ( ! state.folders.some( ( folder ) => folder.id === id ) ) {
+					collapsedFolders.delete( id );
+				}
+			} );
 			if ( state.folder && ! state.folders.some( ( folder ) => folder.id === state.folder ) ) {
 				state.folder = 0;
 			}
@@ -298,17 +331,28 @@
 
 		async function loadDocuments() {
 			const sequence = ++state.request;
+			const list = $( '.ahx-documents' );
+			const loading = $( '.ahx-list-loading' );
 			state.documents = [];
-			$( '.ahx-documents' ).replaceChildren();
+			list.replaceChildren();
+			list.setAttribute( 'aria-busy', 'true' );
+			loading.hidden = false;
 			$( '.ahx-previous' ).disabled = true;
 			$( '.ahx-next' ).disabled = true;
-			const result = await request( 'documents', {}, { folder: state.folder, view: state.view, paged: state.page, per_page: 20, status: 'publish', q: state.search, ...state.filters } );
+			let result;
+			try {
+				result = await request( 'documents', {}, { folder: state.folder, view: state.view, paged: state.page, per_page: 20, status: 'publish', q: state.search, ...state.filters } );
+			} finally {
+				if ( sequence === state.request ) {
+					list.setAttribute( 'aria-busy', 'false' );
+					loading.hidden = true;
+				}
+			}
 			if ( sequence !== state.request ) {
 				return;
 			}
 			state.documents = result.documents;
 			state.pages = result.pages;
-			const list = $( '.ahx-documents' );
 			list.replaceChildren();
 			if ( ! result.documents.length ) {
 				const item = document.createElement( 'li' );
@@ -709,6 +753,7 @@
 			const form = event.currentTarget;
 			try {
 				await request( 'folders', json( 'POST', { name: form.elements.name.value, parent: state.folder } ) );
+				collapsedFolders.delete( state.folder );
 				form.reset();
 				await loadFolders();
 				message( strings.saved, feedback( form ) );

@@ -413,6 +413,8 @@ final class Api {
 				'documents'   => $result['documents'],
 				'failed'      => $result['failed'],
 				'unprotected' => $result['unprotected'],
+				'observed_mailboxes' => $result['observed_mailboxes'],
+				'unseen_at_start' => $result['unseen_at_start'],
 			),
 			200
 		);

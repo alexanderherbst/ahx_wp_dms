@@ -7,9 +7,11 @@
 
 namespace AHX\DMS\Admin;
 
+use AHX\DMS\Database\Schema;
 use AHX\DMS\Domain\DocumentRepository;
 use AHX\DMS\Domain\FilingService;
 use AHX\DMS\Domain\PostTypes;
+use AHX\DMS\Domain\VersionRepository;
 use AHX\DMS\Mail\OriginalMessage;
 use AHX\DMS\Plugin;
 use AHX\DMS\Security\Capabilities;
@@ -198,7 +200,9 @@ final class DocumentsListTable extends \WP_List_Table {
 			$args['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering is the core feature here.
 		}
 
-		$query       = new \WP_Query( $args );
+		$query       = 'publish' === $this->current_status() && $this->index_failed_only()
+			? $this->query_with_failed_versions( $args )
+			: new \WP_Query( $args );
 		$this->items = $query->posts;
 
 		$this->set_pagination_args(
@@ -210,6 +214,48 @@ final class DocumentsListTable extends \WP_List_Table {
 		);
 
 		$this->_column_headers = array( $this->get_columns(), array(), $this->get_sortable_columns() );
+	}
+
+	/**
+	 * Restricts this list query to documents with at least one failed version.
+	 *
+	 * @param array<string, mixed> $args Document query arguments.
+	 */
+	private function query_with_failed_versions( array $args ): \WP_Query {
+		global $wpdb;
+		$query = new \WP_Query();
+		$table = Schema::table( 'versions' );
+		// Version status changes do not invalidate WordPress post-query caches.
+		$args['cache_results'] = false;
+		$where = static function ( $sql, $current ) use ( $query, $table, $wpdb ) {
+			if ( $current === $query ) {
+				$sql .= $wpdb->prepare(
+					" AND EXISTS (SELECT 1 FROM {$table} ahx_failed_version WHERE ahx_failed_version.document_id = {$wpdb->posts}.ID AND ahx_failed_version.index_status = %s)",
+					VersionRepository::INDEX_FAILED
+				);
+			}
+			return $sql;
+		};
+		$split = static fn( $value, $current ) => $current === $query ? false : $value;
+		$check_error = static function ( $value, $current ) use ( $query, $wpdb ) {
+			if ( $current === $query && '' !== $wpdb->last_error ) {
+				wp_die( esc_html__( 'Documents with failed indexing could not be loaded.', 'ahx-wp-dms' ), '', array( 'response' => 500 ) );
+			}
+			return $value;
+		};
+		add_filter( 'posts_where', $where, 10, 2 );
+		add_filter( 'split_the_query', $split, 10, 2 );
+		add_filter( 'found_posts_query', $check_error, 10, 2 );
+		add_filter( 'posts_results', $check_error, 10, 2 );
+		try {
+			$query->query( $args );
+		} finally {
+			remove_filter( 'posts_where', $where, 10 );
+			remove_filter( 'split_the_query', $split, 10 );
+			remove_filter( 'found_posts_query', $check_error, 10 );
+			remove_filter( 'posts_results', $check_error, 10 );
+		}
+		return $query;
 	}
 
 	/**
@@ -284,6 +330,11 @@ final class DocumentsListTable extends \WP_List_Table {
 			echo '<select id="ahx-dms-filing-filter" name="filing_attention">';
 			echo '<option value="">' . esc_html__( 'All filing statuses', 'ahx-wp-dms' ) . '</option>';
 			echo '<option value="1"' . selected( $this->filing_attention_only(), true, false ) . '>' . esc_html__( 'Automatic filing needs attention', 'ahx-wp-dms' ) . '</option>';
+			echo '</select>';
+			echo '<label class="screen-reader-text" for="ahx-dms-index-filter">' . esc_html__( 'Indexing status', 'ahx-wp-dms' ) . '</label>';
+			echo '<select id="ahx-dms-index-filter" name="index_failed">';
+			echo '<option value="">' . esc_html__( 'All indexing statuses', 'ahx-wp-dms' ) . '</option>';
+			echo '<option value="1"' . selected( $this->index_failed_only(), true, false ) . '>' . esc_html__( 'At least one failed version', 'ahx-wp-dms' ) . '</option>';
 			echo '</select>';
 		}
 		submit_button( __( 'Filter', 'ahx-wp-dms' ), '', 'filter_action', false );
@@ -473,6 +524,14 @@ final class DocumentsListTable extends \WP_List_Table {
 	private function filing_attention_only(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter.
 		return isset( $_GET['filing_attention'] ) && is_string( $_GET['filing_attention'] ) && '1' === wp_unslash( $_GET['filing_attention'] );
+	}
+
+	/**
+	 * Whether the read-only failed indexing filter is active.
+	 */
+	private function index_failed_only(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter.
+		return isset( $_GET['index_failed'] ) && is_string( $_GET['index_failed'] ) && '1' === wp_unslash( $_GET['index_failed'] );
 	}
 
 	/**

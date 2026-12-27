@@ -78,6 +78,7 @@ final class Admin {
 			'ahx_dms_upload'          => 'handle_upload',
 			'ahx_dms_save_document'   => 'handle_save_document',
 			'ahx_dms_save_primary'    => 'handle_save_primary',
+			'ahx_dms_retry_index'     => 'handle_retry_index',
 			'ahx_dms_reconcile_filing' => 'handle_reconcile_filing',
 			'ahx_dms_release_filing_exception' => 'handle_release_filing_exception',
 			'ahx_dms_reconcile_filing_batch' => 'handle_reconcile_filing_batch',
@@ -415,6 +416,11 @@ final class Admin {
 				$filing_preview       = array();
 			}
 		}
+		global $wpdb;
+		$versions = $this->plugin->versions()->for_document( $document_id );
+		if ( '' !== $wpdb->last_error ) {
+			wp_die( esc_html__( 'The file versions could not be loaded.', 'ahx-wp-dms' ), '', array( 'response' => 500 ) );
+		}
 		$this->render_template(
 			'document-edit-page',
 			array(
@@ -422,7 +428,7 @@ final class Admin {
 				'primary_correspondent' => $primary,
 				'types'        => $document_types,
 				'type_revisions' => $type_revisions,
-				'versions'     => $this->plugin->versions()->for_document( $document_id ),
+				'versions'     => $versions,
 				'audit'        => $audit['rows'],
 				'categories'   => $this->term_choices( PostTypes::TAX_CATEGORY ),
 				'fields'       => $this->plugin->fields()->all( true ),
@@ -1076,6 +1082,27 @@ final class Admin {
 	}
 
 	/**
+	 * Requeues a failed version for a later index run.
+	 */
+	public function handle_retry_index(): void {
+		$this->require_cap( Capabilities::READ );
+		$this->require_cap( Capabilities::EDIT );
+		$document_id = isset( $_POST['document_id'] ) && is_string( $_POST['document_id'] ) ? absint( $_POST['document_id'] ) : 0;
+		$version_id  = isset( $_POST['version_id'] ) && is_string( $_POST['version_id'] ) ? absint( $_POST['version_id'] ) : 0;
+		if ( $document_id < 1 || $version_id < 1 ) {
+			wp_die( esc_html__( 'Document not found.', 'ahx-wp-dms' ), '', array( 'response' => 404 ) );
+		}
+		check_admin_referer( 'ahx_dms_retry_index_' . $document_id . '_' . $version_id, 'ahx_dms_index_nonce' );
+		$result = $this->plugin->index()->retry_failed( $document_id, $version_id );
+		if ( is_wp_error( $result ) ) {
+			$code = $result->get_error_code();
+			$status = 'ahx_dms_index_retry_document' === $code ? 404 : ( in_array( $code, array( 'ahx_dms_index_retry_conflict', 'ahx_dms_lock_busy' ), true ) ? 409 : 500 );
+			wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => $status, 'back_link' => true ) );
+		}
+		$this->redirect_with( self::PAGE_DOCUMENT, 'index_queued', array( 'doc' => $document_id ) );
+	}
+
+	/**
 	 * Reconciles filing rules for one shared document without changing metadata.
 	 */
 	public function handle_reconcile_filing(): void {
@@ -1557,6 +1584,7 @@ final class Admin {
 			'no_file'                   => array( 'error', __( 'No file was selected.', 'ahx-wp-dms' ) ),
 			'rate_limited'              => array( 'error', __( 'Too many requests. Please wait a moment.', 'ahx-wp-dms' ) ),
 			'saved'                     => array( 'success', __( 'Document saved.', 'ahx-wp-dms' ) ),
+			'index_queued'              => array( 'success', __( 'The version was queued for indexing. Processing may take some time.', 'ahx-wp-dms' ) ),
 			'filing_checked'            => array( 'success', __( 'Automatic filing was checked for this document.', 'ahx-wp-dms' ) ),
 			'filing_exception_released' => array( 'success', __( 'The filing exception was removed and automatic filing was checked.', 'ahx-wp-dms' ) ),
 			'filing_failed'             => array( 'error', __( 'Automatic filing could not be completed. Review the document and its folders.', 'ahx-wp-dms' ) ),

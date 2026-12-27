@@ -125,6 +125,34 @@ final class VersionRepository {
 	}
 
 	/**
+	 * Requeues a failed version if it still belongs to the published document.
+	 *
+	 * @return int|\WP_Error Number of changed rows or a database error.
+	 */
+	public function requeue_failed( int $document_id, int $version_id ) {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin and WordPress table names are controlled; values are bound.
+		$result = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$table} v INNER JOIN {$wpdb->posts} p ON p.ID = v.document_id
+				SET v.index_status = %s
+				WHERE v.id = %d AND v.document_id = %d AND v.index_status = %s AND p.post_type = %s AND p.post_status = %s",
+				self::INDEX_PENDING,
+				$version_id,
+				$document_id,
+				self::INDEX_FAILED,
+				PostTypes::POST_TYPE,
+				'publish'
+			)
+		);
+		if ( false === $result ) {
+			return new \WP_Error( 'ahx_dms_index_retry_write', __( 'The retry could not be confirmed. Reload and check the version before trying again.', 'ahx-wp-dms' ) );
+		}
+		return $result;
+	}
+
+	/**
 	 * Returns pending versions for the index queue.
 	 *
 	 * @param int      $limit      Maximum rows.

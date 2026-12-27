@@ -182,7 +182,7 @@ final class MailFetcher {
 	 *
 	 * @param string $mailbox_id Additional central mailbox identifier, or empty for the legacy mailbox.
 	 * @param bool   $require_enabled Require the mailbox still to be enabled after locking.
-	 * @return array{fetched: int, documents: int, failed: int, unprotected?: int}|\WP_Error
+	 * @return array{fetched: int, documents: int, failed: int, unseen_at_start: int, unprotected?: int}|\WP_Error
 	 */
 	public function run( string $mailbox_id = '', bool $require_enabled = false ) {
 		$mail_lock = $this->plugin->storage()->lock( LOCK_EX, 'mail' );
@@ -357,6 +357,7 @@ final class MailFetcher {
 			$client->logout();
 			return $uids;
 		}
+		$result['unseen_at_start'] = count( $uids );
 
 		$after = (string) $settings['mail_after'];
 		if ( 'delete' === $after ) {

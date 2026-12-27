@@ -9,34 +9,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="ahx-dms-browser" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
-	<h2><?php esc_html_e( 'Document archive', 'ahx-wp-dms' ); ?></h2>
-	<p class="ahx-required-legend"><?php esc_html_e( '* Required field', 'ahx-wp-dms' ); ?></p>
+<section class="ahx-dms-browser" aria-label="<?php esc_attr_e( 'Document archive', 'ahx-wp-dms' ); ?>" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
 	<p class="ahx-dms-status" role="status" aria-live="polite"><?php esc_html_e( 'Loading document archive...', 'ahx-wp-dms' ); ?></p>
 	<noscript><p><?php esc_html_e( 'JavaScript is required for the document archive.', 'ahx-wp-dms' ); ?></p></noscript>
 	<div class="ahx-dms-content" hidden>
 		<div class="ahx-dms-layout">
-			<aside>
-				<h3><?php esc_html_e( 'Folders', 'ahx-wp-dms' ); ?></h3>
-				<button type="button" class="ahx-all"><?php esc_html_e( 'All documents', 'ahx-wp-dms' ); ?></button>
-				<button type="button" class="ahx-emails"><?php esc_html_e( 'E-mail archive', 'ahx-wp-dms' ); ?></button>
-				<nav class="ahx-folders" aria-label="<?php esc_attr_e( 'Folders', 'ahx-wp-dms' ); ?>"></nav>
-				<p class="ahx-folder-feedback" role="status"></p>
-				<details class="ahx-folder-actions" hidden>
-					<summary><?php esc_html_e( 'Folder actions', 'ahx-wp-dms' ); ?></summary>
-					<form class="ahx-create-folder">
-						<label><?php esc_html_e( 'New folder name', 'ahx-wp-dms' ); ?> <span aria-hidden="true"> *</span> <input name="name" required maxlength="200"></label>
-						<button type="submit"><?php esc_html_e( 'Create in selected folder', 'ahx-wp-dms' ); ?></button>
-						<p class="ahx-feedback" role="status"></p>
-					</form>
-					<form class="ahx-rename-folder">
-						<label><?php esc_html_e( 'Rename selected folder', 'ahx-wp-dms' ); ?> <span aria-hidden="true"> *</span> <input name="name" required maxlength="200"></label>
-						<button type="submit"><?php esc_html_e( 'Rename', 'ahx-wp-dms' ); ?></button>
-						<p class="ahx-feedback" role="status"></p>
-					</form>
-					<button type="button" class="ahx-delete-folder" hidden><?php esc_html_e( 'Delete selected empty folder', 'ahx-wp-dms' ); ?></button>
-				</details>
-			</aside>
+			<div class="ahx-sidebar">
+				<aside>
+					<h3><?php esc_html_e( 'Folders', 'ahx-wp-dms' ); ?></h3>
+					<button type="button" class="ahx-all"><?php esc_html_e( 'All documents', 'ahx-wp-dms' ); ?></button>
+					<button type="button" class="ahx-emails"><?php esc_html_e( 'E-mail archive', 'ahx-wp-dms' ); ?></button>
+					<nav class="ahx-folders" aria-label="<?php esc_attr_e( 'Folders', 'ahx-wp-dms' ); ?>"></nav>
+					<p class="ahx-folder-feedback" role="status"></p>
+					<details class="ahx-folder-actions" hidden>
+						<summary><?php esc_html_e( 'Folder actions', 'ahx-wp-dms' ); ?></summary>
+						<form class="ahx-create-folder">
+							<label><?php esc_html_e( 'New folder name', 'ahx-wp-dms' ); ?> <span aria-hidden="true"> *</span> <input name="name" required maxlength="200"></label>
+							<button type="submit"><?php esc_html_e( 'Create in selected folder', 'ahx-wp-dms' ); ?></button>
+							<p class="ahx-feedback" role="status"></p>
+						</form>
+						<form class="ahx-rename-folder">
+							<label><?php esc_html_e( 'Rename selected folder', 'ahx-wp-dms' ); ?> <span aria-hidden="true"> *</span> <input name="name" required maxlength="200"></label>
+							<button type="submit"><?php esc_html_e( 'Rename', 'ahx-wp-dms' ); ?></button>
+							<p class="ahx-feedback" role="status"></p>
+						</form>
+						<button type="button" class="ahx-delete-folder" hidden><?php esc_html_e( 'Delete selected empty folder', 'ahx-wp-dms' ); ?></button>
+					</details>
+				</aside>
+				<p class="ahx-required-legend"><?php esc_html_e( '* Required field', 'ahx-wp-dms' ); ?></p>
+			</div>
 			<div class="ahx-dms-main">
 				<h3 class="ahx-heading" tabindex="-1"><?php esc_html_e( 'All documents', 'ahx-wp-dms' ); ?></h3>
 				<a class="ahx-personal-mail" href="<?php echo esc_url( admin_url( 'admin.php?page=ahx-dms-personal-mail' ) ); ?>" hidden><?php esc_html_e( 'Personal mailbox', 'ahx-wp-dms' ); ?></a>
@@ -76,7 +77,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</form>
 				</details>
 				<p class="ahx-list-feedback" role="status"></p>
-				<ul class="ahx-documents"></ul>
+				<p class="ahx-list-loading" role="status" hidden><?php esc_html_e( 'Loading documents...', 'ahx-wp-dms' ); ?></p>
+				<ul class="ahx-documents" aria-busy="false"></ul>
 				<div class="ahx-pagination">
 					<button type="button" class="ahx-previous"><?php esc_html_e( 'Previous page', 'ahx-wp-dms' ); ?></button>
 					<span class="ahx-page"></span>
@@ -164,6 +166,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="ahx-strings" hidden
 		data-all="<?php esc_attr_e( 'All documents', 'ahx-wp-dms' ); ?>"
 		data-emails="<?php esc_attr_e( 'E-mail archive', 'ahx-wp-dms' ); ?>"
+		<?php /* translators: %s: folder name. */ ?>
+		data-subfolders="<?php esc_attr_e( 'Subfolders of %s', 'ahx-wp-dms' ); ?>"
 		data-search-documents="<?php esc_attr_e( 'Search documents', 'ahx-wp-dms' ); ?>"
 		data-search-emails="<?php esc_attr_e( 'Search archived e-mails', 'ahx-wp-dms' ); ?>"
 		data-preview-select="<?php esc_attr_e( 'Select a document to view its preview.', 'ahx-wp-dms' ); ?>"

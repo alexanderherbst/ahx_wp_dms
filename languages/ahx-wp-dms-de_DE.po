@@ -11,6 +11,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ahx-wp-dms\n"
 
+msgid "Subfolders of %s"
+msgstr "Unterordner von %s"
+
 msgid "To"
 msgstr "An"
 
@@ -1811,6 +1814,9 @@ msgstr "Für das Dokumentenarchiv ist JavaScript erforderlich."
 msgid "Loading document archive..."
 msgstr "Dokumentenarchiv wird geladen..."
 
+msgid "Loading documents..."
+msgstr "Dokumente werden geladen..."
+
 msgid "New folder name"
 msgstr "Name des neuen Ordners"
 
@@ -2355,3 +2361,63 @@ msgstr "Die automatische Ablage wurde angewendet, ihr Prüfstatus konnte jedoch 
 
 msgid "Automatic filing was applied, but its audit entry could not be saved. Contact an administrator before retrying."
 msgstr "Die automatische Ablage wurde angewendet, ihr Protokolleintrag konnte jedoch nicht gespeichert werden. Wenden Sie sich an einen Administrator, bevor Sie es erneut versuchen."
+
+msgid "The file versions could not be loaded."
+msgstr "Die Dateiversionen konnten nicht geladen werden."
+
+msgid "Awaiting indexing"
+msgstr "Indizierung ausstehend"
+
+msgid "Indexed"
+msgstr "Indiziert"
+
+msgid "Indexing failed"
+msgstr "Indizierung fehlgeschlagen"
+
+msgid "Indexing not supported"
+msgstr "Indizierung nicht unterstützt"
+
+msgid "Index status"
+msgstr "Indizierungsstatus"
+
+msgid "Unknown indexing status"
+msgstr "Unbekannter Indizierungsstatus"
+
+msgid "The retry could not be confirmed. Reload and check the version before trying again."
+msgstr "Die erneute Einreihung konnte nicht bestätigt werden. Laden Sie die Seite neu und prüfen Sie die Version, bevor Sie es erneut versuchen."
+
+msgid "The version is no longer eligible for retry. Reload the document."
+msgstr "Die Version kann nicht mehr erneut eingereiht werden. Laden Sie das Dokument neu."
+
+msgid "The version was queued, but its audit entry could not be saved. Check the version before trying again."
+msgstr "Die Version wurde eingereiht, aber ihr Protokolleintrag konnte nicht gespeichert werden. Prüfen Sie die Version, bevor Sie es erneut versuchen."
+
+msgid "The version was queued for indexing. Processing may take some time."
+msgstr "Die Version wurde zur Indizierung eingereiht. Die Verarbeitung kann einige Zeit dauern."
+
+msgid "Retry indexing"
+msgstr "Indizierung erneut versuchen"
+
+msgid "Retry indexing version %d"
+msgstr "Indizierung der Version %d erneut versuchen"
+
+msgid "Indexing retry requested"
+msgstr "Erneute Indizierung angefordert"
+
+msgid "Retrying indexing does not save metadata changes. Save any changes first."
+msgstr "Das erneute Einreihen zur Indizierung speichert keine Metadatenänderungen. Speichern Sie Änderungen zuerst."
+
+msgid "Documents with failed indexing could not be loaded."
+msgstr "Dokumente mit fehlgeschlagener Indizierung konnten nicht geladen werden."
+
+msgid "Indexing status"
+msgstr "Indizierungsstatus"
+
+msgid "All indexing statuses"
+msgstr "Alle Indizierungsstatus"
+
+msgid "At least one failed version"
+msgstr "Mindestens eine fehlgeschlagene Version"
+
+msgid "Unread messages at search time: %1$d across %2$d mailboxes that returned a result. This is not the current remaining count."
+msgstr "Ungelesene Nachrichten zum Suchzeitpunkt: %1$d in %2$d Postfächern mit einem Ergebnis. Dies ist nicht der aktuelle Restbestand."

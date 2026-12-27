@@ -16,6 +16,7 @@
  */
 
 use AHX\DMS\Admin\Admin;
+use AHX\DMS\Domain\VersionRepository;
 use AHX\DMS\Security\Capabilities;
 use AHX\DMS\Storage\DownloadController;
 
@@ -345,6 +346,17 @@ $ahx_dms_required_marker = static function ( string $field ) use ( $ahx_dms_type
 
 		<div class="ahx-dms-col-side">
 			<h2><?php esc_html_e( 'File versions', 'ahx-wp-dms' ); ?></h2>
+			<?php
+			$ahx_dms_index_labels = array(
+				VersionRepository::INDEX_PENDING     => __( 'Awaiting indexing', 'ahx-wp-dms' ),
+				VersionRepository::INDEX_DONE        => __( 'Indexed', 'ahx-wp-dms' ),
+				VersionRepository::INDEX_FAILED      => __( 'Indexing failed', 'ahx-wp-dms' ),
+				VersionRepository::INDEX_UNSUPPORTED => __( 'Indexing not supported', 'ahx-wp-dms' ),
+			);
+			?>
+			<?php if ( $ahx_dms_can_edit && 'publish' === $document['status'] && array_filter( $versions, static fn( $version ) => VersionRepository::INDEX_FAILED === $version['index_status'] ) ) : ?>
+				<p class="description"><?php esc_html_e( 'Retrying indexing does not save metadata changes. Save any changes first.', 'ahx-wp-dms' ); ?></p>
+			<?php endif; ?>
 			<table class="widefat striped">
 				<thead>
 					<tr>
@@ -352,6 +364,7 @@ $ahx_dms_required_marker = static function ( string $field ) use ( $ahx_dms_type
 						<th scope="col"><?php esc_html_e( 'File', 'ahx-wp-dms' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Size', 'ahx-wp-dms' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Captured', 'ahx-wp-dms' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Index status', 'ahx-wp-dms' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Actions', 'ahx-wp-dms' ); ?></th>
 					</tr>
 				</thead>
@@ -362,10 +375,34 @@ $ahx_dms_required_marker = static function ( string $field ) use ( $ahx_dms_type
 							<td><?php echo esc_html( (string) $ahx_dms_version['original_filename'] ); ?></td>
 							<td><?php echo esc_html( size_format( (int) $ahx_dms_version['file_size'] ) ); ?></td>
 							<td><?php echo esc_html( get_date_from_gmt( (string) $ahx_dms_version['created_at'], get_option( 'date_format' ) . ' H:i' ) ); ?></td>
+							<td><?php echo esc_html( $ahx_dms_index_labels[ $ahx_dms_version['index_status'] ] ?? __( 'Unknown indexing status', 'ahx-wp-dms' ) ); ?></td>
 							<td>
 								<a href="<?php echo esc_url( DownloadController::url( (int) $ahx_dms_version['id'] ) ); ?>"><?php esc_html_e( 'Download', 'ahx-wp-dms' ); ?></a>
-								<?php if ( in_array( (string) $ahx_dms_version['mime_type'], array( 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' ), true ) ) : ?>
+								<?php if ( 'eml' === strtolower( pathinfo( (string) $ahx_dms_version['original_filename'], PATHINFO_EXTENSION ) ) || in_array( (string) $ahx_dms_version['mime_type'], array( 'application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain' ), true ) ) : ?>
 									· <a href="<?php echo esc_url( DownloadController::url( (int) $ahx_dms_version['id'], true ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Preview', 'ahx-wp-dms' ); ?></a>
+								<?php endif; ?>
+								<?php if ( $ahx_dms_can_edit && 'publish' === $document['status'] && VersionRepository::INDEX_FAILED === $ahx_dms_version['index_status'] ) : ?>
+									<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+										<input type="hidden" name="action" value="ahx_dms_retry_index" />
+										<input type="hidden" name="document_id" value="<?php echo (int) $ahx_dms_doc_id; ?>" />
+										<input type="hidden" name="version_id" value="<?php echo (int) $ahx_dms_version['id']; ?>" />
+										<?php wp_nonce_field( 'ahx_dms_retry_index_' . $ahx_dms_doc_id . '_' . (int) $ahx_dms_version['id'], 'ahx_dms_index_nonce' ); ?>
+										<?php
+										submit_button(
+											__( 'Retry indexing', 'ahx-wp-dms' ),
+											'secondary',
+											'submit',
+											false,
+											array(
+												'aria-label' => sprintf(
+													/* translators: %d: version number */
+													__( 'Retry indexing version %d', 'ahx-wp-dms' ),
+													(int) $ahx_dms_version['version_no']
+												),
+											)
+										);
+										?>
+									</form>
 								<?php endif; ?>
 							</td>
 						</tr>
@@ -401,7 +438,7 @@ $ahx_dms_required_marker = static function ( string $field ) use ( $ahx_dms_type
 								echo esc_html( $ahx_dms_user ? $ahx_dms_user->display_name : __( 'System', 'ahx-wp-dms' ) );
 								?>
 							</td>
-							<td><?php echo esc_html( (string) $ahx_dms_entry['action'] ); ?></td>
+							<td><?php echo 'index_retry' === $ahx_dms_entry['action'] ? esc_html__( 'Indexing retry requested', 'ahx-wp-dms' ) : esc_html( (string) $ahx_dms_entry['action'] ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>

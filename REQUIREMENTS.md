@@ -2,6 +2,9 @@
 
 Abgestimmter Funktionsumfang (Befragung vom 05.12.2025). Status: A = abgenommen.
 
+## Entwicklungsübersicht
+- Offene AHX-DMS-Haupt- und Unterthemen sind in AHX WP GitHub für Administratoren schreibgeschützt mit Umsetzungsstatus statt Prozentangabe sichtbar. Die Ansicht liest unmittelbar markierte Roadmap-Einträge und die bekannten Limitationen der README; eine separate Themendatei und GitHub-Issues sind keine Datenquelle.
+
 ## R-01 Grundlagen
 - **R-01.1 (A)** WordPress-Plugin `ahx_wp_dms`, Anzeigename „AHX DMS“, Textdomain `ahx-wp-dms`, GPL-2.0-or-later, Version 0.1.0, Autor Alexander Herbst, keine Author-URI.
 - **R-01.2 (A)** Zielumgebung: WP ≥ 7.0, PHP ≥ 8.3, MySQL ≥ 8.0 / MariaDB ≥ 10.6, aktuelle Browser.
@@ -34,6 +37,7 @@ Abgestimmter Funktionsumfang (Befragung vom 05.12.2025). Status: A = abgenommen.
 - **R-03.4 (Ergänzung)** Gespeicherte EML-Dateien können berechtigte Benutzer als Text mit ausgewählten Kopfzeilen und Anhangsnamen in der Vorschau lesen; der Download bleibt die Originaldatei.
 - **R-03.5 (A)** Nur leere Ordner dürfen gelöscht werden. Zunächst gelten die vorhandenen DMS-Rollen und -Rechte; eigene Ordnerrechte sind nicht vorgesehen.
 - **R-03.6 (A)** Das Frontend warnt vor dem Verwerfen ungespeicherter Dokumentmetadaten und Zuordnungen, zeigt angewendete Filter und aussagekräftige Listeninformationen, erleichtert Rechnungs- und Pflichtfelder sowie mobile Navigation und meldet das Ergebnis nahe der jeweiligen Aktion.
+- **R-03.7 (A, in Erprobung)** Die JavaScript-unterstützte Frontend-Ansicht erhält eine moderne, responsive Gestaltung mit klar unterscheidbaren Arbeitsbereichen und Auswahlzuständen. Die Dokumentliste zeigt während laufender Anfragen ihren Ladezustand auch für assistive Technologien; bestehende Funktionen und Berechtigungen bleiben erhalten.
 - **R-03.6 (A, teilweise)** Browser-, Admin- und REST-Datei-Uploads unterstützen bereits die Sichtbarkeitswahl mit Eigentümerbindung bei der Erstellung. Beim persönlichen E-Mail-Import muss die Wahl ebenfalls verfügbar sein; private Dokumente sind nur für den importierenden Benutzer und berechtigte Administratoren zugänglich, auch indirekte Zugriffe und Metadaten dürfen diese Grenze nicht umgehen.
 
 ## R-04 Dateitypen
