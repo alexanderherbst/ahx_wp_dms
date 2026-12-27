@@ -114,6 +114,7 @@ delete_option( \AHX\DMS\Domain\DocumentTypes::OPTION );
 delete_option( \AHX\DMS\Mail\CentralMailboxes::OPTION );
 delete_option( \AHX\DMS\Mail\CentralMailboxes::CRON_SECRET_OPTION );
 delete_option( \AHX\DMS\Setup\Cron::MAIL_STATUS_OPTION );
+delete_option( \AHX\DMS\Indexing\IndexService::CURSOR_OPTION );
 delete_option( \AHX\DMS\Storage\FileStorage::LOCATION_OPTION );
 delete_option( 'ahx_dms_db_version' );
 delete_option( 'ahx_dms_retention_review' );

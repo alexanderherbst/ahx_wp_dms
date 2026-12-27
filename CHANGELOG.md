@@ -7,6 +7,8 @@ Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 - Die versteckte Dokumentdetailseite setzt ihren Titel vor dem WordPress-Admin-Header und vermeidet dadurch PHP-Deprecated- und Folge-Warnungen.
 
 ### Verbessert
+- Die Indizierungswarteschlange setzt nach ausstehenden Fehlversuchen bei späteren Versionen fort und versucht ältere Einträge nach einem Umlauf erneut; neu eingehende Versionen verlängern den aktuellen Umlauf nicht.
+- Die EML-Vorschau behält dekodierte Anhangsinhalte nicht mehr im Parserergebnis; die reguläre Importverarbeitung bleibt unverändert.
 - EML-Dateien werden im Frontend als geschützte Textvorschau mit ausgewählten Kopfzeilen und Anhangsnamen angezeigt; der Originaldownload bleibt erhalten.
 - Die Einstellungen zeigen bei erkanntem Apache den Status der `.htaccess` und erlauben das Anlegen einer fehlenden Schutzdatei; eine unabhängige Wirksamkeitsprüfung bleibt erforderlich.
 - Ein Administrator-Dashboard zeigt zentrale Installations- und Serverinformationen.

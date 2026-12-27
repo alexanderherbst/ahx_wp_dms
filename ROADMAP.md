@@ -43,6 +43,7 @@ Ein separat zu übertragender Windows-Monitor kann den Cron-Endpunkt auslösen u
 - Überwachtes Import-Verzeichnis (Cron + manuell)
 - Mediathek-Import
 - Indextext wird atomar je Versionsschlüssel geschrieben; Fehler beim Lesen der Warteschlange und einzelner Versionen sowie beim Schreiben von Index, Status oder Audit werden protokolliert. Die reguläre Dokumentlöschung und parallele Indexläufe werden über gemeinsame Sperren koordiniert; veraltete Einträge werden erneut geprüft. Isolierte WordPress-/MySQL- und Unit-Tests prüfen unter anderem Schreibfehler, Wiederholung, veraltete Einträge und Sperrfreigabe. Transaktionale Auditierung und die Abstimmung mit externen Datenbank-/Dateizugriffen oder der Opt-in-Deinstallation bleiben offen.
+- Ein gespeicherter Fortschrittszeiger und eine feste obere Versions-ID je Umlauf lassen spätere ausstehende Versionen trotz einzelner wiederholter Fehler an die Reihe kommen; neue Versionen verlängern den laufenden Umlauf nicht. Isolierte WordPress-/MySQL-Tests prüfen fünf fehlgeschlagene Einträge, nachfolgende erfolgreiche Einträge, Wiederaufnahme trotz neu eintreffender Versionen, fehlerhafte Zustands- und Grenzwertzugriffe sowie Sperrkonkurrenz. Große Rückstände und ausbleibende Cron-Läufe können die Rückkehr verzögern; als `failed` markierte Versionen werden nicht automatisch wiederholt.
 
 ## Phase 3 – E-Mail & Aufbewahrung (implementiert, Tests und Absicherung offen)
 - IMAP-Abruf (eigener TLS-Socket-Client), verschlüsselte Zugangsdaten (libsodium)
@@ -74,6 +75,7 @@ Ein separat zu übertragender Windows-Monitor kann den Cron-Endpunkt auslösen u
 ## Virtuelle Ordner und Frontend (teilweise implementiert)
 - Hierarchische virtuelle Ordner, Mehrfachzuordnung, geschützte REST-API und Shortcode `[ahx_dms]`.
 - Ordnerbaum, Suche, Ordner- und Taxonomiefilter, Upload, Metadaten und aktive Zusatzfelder, Vorschau, Drag-and-drop und alternative Zuordnung implementiert; selten genutzte Funktionen sind in nativen aufklappbaren Bereichen gruppiert. Die Vorschau wird bei Dokumentauswahl direkt und bei ausreichender Breite rechts angezeigt.
+- Die EML-Textvorschau behält dekodierte Anhänge nicht im Parserergebnis. Bei einem lokalen synthetischen Test mit vier je 3 MiB großen Base64-Anhängen sank der PHP-Spitzenspeicher des Parsers von 98 auf 80 MiB. Andere MIME-Strukturen und PHP-Konfigurationen können abweichen; die Verarbeitung ist nicht speicherbegrenzt.
 - Das Frontend schützt ungespeicherte Dokumenteingaben beim Wechsel, zeigt aktive Filter und zusätzliche Listeninformationen, bietet Checkbox-Zuordnungen und direkte Pflichtfelder sowie eine mobile Navigation. Ein automatischer Entwurfspeicher ist nicht vorhanden.
 - Ordner- und Termzuordnungsänderungen werden protokolliert; begrenzte Konfliktprüfung und Teilfehlerbehandlung sind implementiert.
 - Ordnerlöschungen und die nativen Verwaltungsbildschirme für Kategorien, Schlagwörter und Korrespondenten sind auf Website-Administratoren beschränkt, damit private-only Begriffe nicht über direkte Term-ID-Abfragen offengelegt oder verändert werden. DMS-Benutzer können sichtbare Begriffe weiterhin über die geprüften DMS-Oberflächen zuordnen.

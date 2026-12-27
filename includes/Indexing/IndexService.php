@@ -23,6 +23,8 @@ final class IndexService {
 	private const BATCH_SIZE       = 5;
 	private const TIME_BUDGET_SECS = 20;
 
+	public const CURSOR_OPTION = 'ahx_dms_index_cursor';
+
 	/**
 	 * Plugin container.
 	 *
@@ -58,18 +60,93 @@ final class IndexService {
 	 * Processes a batch of pending versions (cron callback).
 	 */
 	public function process_queue(): void {
-		$started = time();
-		$pending = $this->plugin->versions()->pending( self::BATCH_SIZE );
-		if ( is_wp_error( $pending ) ) {
-			$this->log_failure( 'Indexing queue could not be read.' );
+		$lock = $this->plugin->storage()->lock( LOCK_EX, 'index-queue' );
+		if ( is_wp_error( $lock ) ) {
+			$this->log_failure( 'Indexing queue lock unavailable.' );
 			return;
 		}
-		foreach ( $pending as $version ) {
-			if ( ( time() - $started ) > self::TIME_BUDGET_SECS ) {
-				break;
+		try {
+			wp_cache_delete( self::CURSOR_OPTION, 'options' );
+			$state = $this->read_cursor();
+			if ( is_wp_error( $state ) ) {
+				$this->log_failure( 'Indexing queue cursor could not be read: ' . $state->get_error_code() );
+				return;
 			}
-			$this->index_version( $version );
+			$started = time();
+			if ( 0 === $state['through'] ) {
+				$state['through'] = $this->plugin->versions()->highest_pending_id();
+				if ( is_wp_error( $state['through'] ) ) {
+					$this->log_failure( 'Indexing queue could not be read.' );
+					return;
+				}
+				if ( $state['cursor'] > $state['through'] ) {
+					$state['cursor'] = 0;
+				}
+			}
+			$pending = $this->plugin->versions()->pending( self::BATCH_SIZE, $state['cursor'], $state['through'] );
+			if ( is_wp_error( $pending ) ) {
+				$this->log_failure( 'Indexing queue could not be read.' );
+				return;
+			}
+			if ( array() === $pending && 0 !== $state['cursor'] ) {
+				$state = array(
+					'cursor'  => 0,
+					'through' => $this->plugin->versions()->highest_pending_id(),
+				);
+				if ( is_wp_error( $state['through'] ) ) {
+					$this->log_failure( 'Indexing queue could not be read.' );
+					return;
+				}
+				$pending = $this->plugin->versions()->pending( self::BATCH_SIZE, 0, $state['through'] );
+				if ( is_wp_error( $pending ) ) {
+					$this->log_failure( 'Indexing queue could not be read.' );
+					return;
+				}
+			}
+			foreach ( $pending as $version ) {
+				if ( ( time() - $started ) > self::TIME_BUDGET_SECS ) {
+					break;
+				}
+				$version_id = (int) $version['id'];
+				$state['cursor'] = $version_id;
+				update_option( self::CURSOR_OPTION, $state['cursor'] . ':' . $state['through'], false );
+				$saved_cursor = $this->read_cursor();
+				if ( is_wp_error( $saved_cursor ) || $saved_cursor !== $state ) {
+					$this->log_failure( 'Indexing queue cursor could not be saved.' );
+					return;
+				}
+				$this->index_version( $version );
+			}
+		} finally {
+			flock( $lock, LOCK_UN );
+			fclose( $lock ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the queue lock.
 		}
+	}
+
+	/**
+	 * Reads and validates the persisted cycle state, including legacy numeric cursors.
+	 *
+	 * @return array{cursor:int, through:int}|\WP_Error
+	 */
+	private function read_cursor() {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- The queue needs to distinguish an absent option from a read failure.
+		$value = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::CURSOR_OPTION ) );
+		if ( '' !== $wpdb->last_error ) {
+			return new \WP_Error( 'ahx_dms_index_cursor_read' );
+		}
+		if ( null === $value ) {
+			return array( 'cursor' => 0, 'through' => 0 );
+		}
+		if ( ! is_string( $value ) || ! preg_match( '/^(0|[1-9][0-9]*)(?::(0|[1-9][0-9]*))?$/D', $value, $matches ) ) {
+			return new \WP_Error( 'ahx_dms_index_cursor_invalid' );
+		}
+		$cursor  = (int) $matches[1];
+		$through = isset( $matches[2] ) ? (int) $matches[2] : 0;
+		if ( (string) $cursor !== $matches[1] || ( isset( $matches[2] ) && ( (string) $through !== $matches[2] || $cursor > $through ) ) ) {
+			return new \WP_Error( 'ahx_dms_index_cursor_invalid' );
+		}
+		return array( 'cursor' => $cursor, 'through' => $through );
 	}
 
 	/**

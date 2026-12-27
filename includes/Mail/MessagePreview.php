@@ -39,7 +39,8 @@ final class MessagePreview {
 		if ( strlen( $raw ) > self::MAX_BYTES ) {
 			return new \WP_Error( 'ahx_dms_eml_preview_large', __( 'This e-mail is too large for the preview. Download the original file to view it.', 'ahx-wp-dms' ), array( 'status' => 413 ) );
 		}
-		$message = ( new MimeMessageParser() )->parse( $raw );
+		$message = ( new MimeMessageParser() )->parse_for_preview( $raw );
+		unset( $raw );
 		$lines   = array();
 		if ( $message['errors'] ) {
 			$lines[] = __( 'The e-mail could not be fully interpreted. The preview may be incomplete; download the original to check it.', 'ahx-wp-dms' );

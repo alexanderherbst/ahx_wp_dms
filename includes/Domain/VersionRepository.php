@@ -127,18 +127,45 @@ final class VersionRepository {
 	/**
 	 * Returns pending versions for the index queue.
 	 *
-	 * @param int $limit Maximum rows.
+	 * @param int      $limit      Maximum rows.
+	 * @param int      $after_id   Return versions after this id.
+	 * @param int|null $through_id Optional inclusive upper id.
 	 * @return array<int, array<string, mixed>>|\WP_Error
 	 */
-	public function pending( int $limit = 5 ) {
+	public function pending( int $limit = 5, int $after_id = 0, ?int $through_id = null ) {
 		global $wpdb;
 		$table = Schema::table( 'versions' );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table name, values prepared.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE index_status = %s ORDER BY id ASC LIMIT %d", self::INDEX_PENDING, $limit ), ARRAY_A );
+		$query = null === $through_id
+			? $wpdb->prepare( "SELECT * FROM {$table} WHERE index_status = %s AND id > %d ORDER BY id ASC LIMIT %d", self::INDEX_PENDING, $after_id, $limit )
+			: $wpdb->prepare( "SELECT * FROM {$table} WHERE index_status = %s AND id > %d AND id <= %d ORDER BY id ASC LIMIT %d", self::INDEX_PENDING, $after_id, $through_id, $limit );
+		$rows = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.NotPrepared -- Both branches use prepared SQL.
 		if ( '' !== $wpdb->last_error || ! is_array( $rows ) ) {
 			return new \WP_Error( 'ahx_dms_index_queue_read', __( 'The indexing queue could not be read.', 'ahx-wp-dms' ) );
 		}
 		return $rows;
+	}
+
+	/**
+	 * Returns the greatest currently pending version id, or zero when the queue is empty.
+	 *
+	 * @return int|\WP_Error
+	 */
+	public function highest_pending_id() {
+		global $wpdb;
+		$table = Schema::table( 'versions' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is controlled, status is bound.
+		$value = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(id) FROM {$table} WHERE index_status = %s", self::INDEX_PENDING ) );
+		if ( '' !== $wpdb->last_error ) {
+			return new \WP_Error( 'ahx_dms_index_queue_read', __( 'The indexing queue could not be read.', 'ahx-wp-dms' ) );
+		}
+		if ( null === $value ) {
+			return 0;
+		}
+		if ( ! is_string( $value ) || ! preg_match( '/^[1-9][0-9]*$/D', $value ) || (string) (int) $value !== $value ) {
+			return new \WP_Error( 'ahx_dms_index_queue_read', __( 'The indexing queue could not be read.', 'ahx-wp-dms' ) );
+		}
+		return (int) $value;
 	}
 
 	/**

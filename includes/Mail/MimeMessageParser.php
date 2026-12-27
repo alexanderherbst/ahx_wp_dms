@@ -61,17 +61,30 @@ final class MimeMessageParser {
 	 * }
 	 */
 	public function parse( string $raw ): array {
-		return $this->parse_message( $raw, 0 );
+		return $this->parse_message( $raw, 0, true );
+	}
+
+	/**
+	 * Parses a message without retaining decoded attachment contents.
+	 *
+	 * Attachment bodies are still decoded to detect transfer-encoding errors.
+	 *
+	 * @param string $raw Raw RFC 822 message.
+	 * @return array<string, mixed>
+	 */
+	public function parse_for_preview( string $raw ): array {
+		return $this->parse_message( $raw, 0, false );
 	}
 
 	/**
 	 * Parses a message while preserving the nesting limit across embedded messages.
 	 *
-	 * @param string $raw Raw RFC 822 message.
-	 * @param int    $depth Current nesting depth.
+	 * @param string $raw                Raw RFC 822 message.
+	 * @param int    $depth              Current nesting depth.
+	 * @param bool   $retain_attachments Whether to retain decoded attachment contents.
 	 * @return array<string, mixed>
 	 */
-	private function parse_message( string $raw, int $depth ): array {
+	private function parse_message( string $raw, int $depth, bool $retain_attachments ): array {
 		list( $header_block, $body ) = $this->split_headers_body( $raw );
 		$headers                     = $this->parse_headers( $header_block );
 
@@ -91,7 +104,7 @@ final class MimeMessageParser {
 			$result['errors'][] = 'message_headers';
 			return $result;
 		}
-		$this->walk_part( $headers, $body, $result, $depth );
+		$this->walk_part( $headers, $body, $result, $depth, $retain_attachments );
 
 		return $result;
 	}
@@ -103,8 +116,9 @@ final class MimeMessageParser {
 	 * @param string                $body    Part body (still transfer-encoded).
 	 * @param array<string, mixed>  $result  Aggregated result (by reference).
 	 * @param int                   $depth Current nesting depth.
+	 * @param bool                  $retain_attachments Whether to retain decoded attachment contents.
 	 */
-	private function walk_part( array $headers, string $body, array &$result, int $depth ): void {
+	private function walk_part( array $headers, string $body, array &$result, int $depth, bool $retain_attachments ): void {
 		if ( $depth > self::MAX_NESTING_DEPTH ) {
 			$result['errors'][] = 'mime_depth';
 			return;
@@ -129,7 +143,7 @@ final class MimeMessageParser {
 				}
 				list( $part_header_block, $part_body ) = $this->split_headers_body( $part_raw );
 				$part_headers                          = $this->parse_headers( $part_header_block );
-				$this->walk_part( $part_headers, $part_body, $result, $depth + 1 );
+				$this->walk_part( $part_headers, $part_body, $result, $depth + 1, $retain_attachments );
 			}
 			return;
 		}
@@ -152,7 +166,7 @@ final class MimeMessageParser {
 			$result['attachments'][] = array(
 				'filename' => '' !== $filename ? $filename : 'attachment.bin',
 				'mime'     => $type,
-				'content'  => $decoded,
+				'content'  => $retain_attachments ? $decoded : '',
 			);
 			return;
 		}
@@ -166,7 +180,7 @@ final class MimeMessageParser {
 			return;
 		}
 		if ( 'message/rfc822' === $type ) {
-			$nested           = $this->parse_message( $decoded, $depth + 1 );
+			$nested           = $this->parse_message( $decoded, $depth + 1, $retain_attachments );
 			$result['text']  .= ( '' !== $result['text'] ? "\n" : '' ) . $nested['text'];
 			$result['errors'] = array_merge( $result['errors'], $nested['errors'] );
 			foreach ( $nested['attachments'] as $attachment ) {

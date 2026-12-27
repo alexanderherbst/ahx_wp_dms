@@ -122,11 +122,11 @@ final class FileStorage {
 	 * Acquires a non-blocking lock in a stable location shared by all requests.
 	 *
 	 * @param int    $mode LOCK_SH or LOCK_EX.
-	 * @param string $purpose Storage, mail, mail-cron or folder lock.
+	 * @param string $purpose Storage, mail, mail-cron, index-queue or folder lock.
 	 * @return resource|\WP_Error
 	 */
 	public function lock( int $mode, string $purpose = 'storage' ) {
-		if ( ! in_array( $purpose, array( 'storage', 'mail', 'mail-cron', 'folders' ), true ) || ! in_array( $mode, array( LOCK_SH, LOCK_EX ), true ) ) {
+		if ( ! in_array( $purpose, array( 'storage', 'mail', 'mail-cron', 'index-queue', 'folders' ), true ) || ! in_array( $mode, array( LOCK_SH, LOCK_EX ), true ) ) {
 			return new \WP_Error( 'ahx_dms_lock_failed', __( 'The storage lock is unavailable.', 'ahx-wp-dms' ) );
 		}
 		$uploads = wp_upload_dir( null, false );
